@@ -2,7 +2,7 @@
 (()=>{
  'use strict';
  function draw(o){
-  const {canvas,rows,metric,ranks,annual,streak,liveEntity,liveYear,liveScope,chart,title,model,context,accent,pageIndex,pages,rowArtwork,artwork,resultUnit}=o;
+  const {canvas,rows,metric,ranks,annual,streak,liveEntity,liveYear,liveScope,chart,title,model,context,accent,pageIndex,pages,rowArtwork,artwork,resultUnit,movementForRow,drawRankArrow}=o;
   const header=document.createElement('canvas');header.width=canvas.width;header.height=490;header.getContext('2d').drawImage(canvas,0,0);
   const W=1800,H=2400,cols=5,left=96,pitch=1608/cols,compact=rows.length>20,start=compact?280:535,nRows=Math.max(compact?5:4,Math.ceil(rows.length/cols)),rowHeight=(2220-start)/nRows;
   // Keep the same gutters in all five columns; size artwork from the remaining text space.
@@ -37,7 +37,8 @@
    if(!artwork?.paint(ctx,art,x,y,imageSize)){round(x,y,imageSize,imageSize,'#e8ebee',7);text('画像未取得',x+25,y+imageSize/2-12,20,muted,false,imageSize-45);}
    // Rank crosses only the lower-right edge; the count occupies the left gap.
    const rankSize=compact?(rank<10?84:72):(rank<10?100:84),rightEdge=x+imageSize+4,bottom=y+imageSize+(compact?45:54);
-   ctx.save();ctx.globalAlpha=.84;ctx.fillStyle=rankColor;ctx.font=`italic 900 ${rankSize}px Impact,"Arial Narrow",Arial,sans-serif`;ctx.textAlign='right';ctx.textBaseline='alphabetic';ctx.fillText(String(rank),rightEdge,bottom);ctx.restore();ctx.textBaseline='top';ctx.textAlign='left';
+   ctx.save();ctx.globalAlpha=.84;ctx.fillStyle=rankColor;ctx.font=`italic 900 ${rankSize}px Impact,"Arial Narrow",Arial,sans-serif`;ctx.textAlign='right';ctx.textBaseline='alphabetic';ctx.fillText(String(rank),rightEdge,bottom);const rankWidth=ctx.measureText(String(rank)).width;ctx.restore();ctx.textBaseline='top';ctx.textAlign='left';
+   drawRankArrow(ctx,movementForRow.get(r),rightEdge-rankWidth-12,bottom-13,compact?25:30);
    ctx.font=`700 ${compact?29:33}px Arial`;ctx.fillStyle=color;const number=value.toLocaleString();ctx.fillText(number,x,y+imageSize+14);const numberW=ctx.measureText(number).width;text(resultUnit,x+numberW+5,y+imageSize+26,compact?17:19,color,true,32);
    let name=String(r[1]||'');if(!annual&&name.startsWith('Yes! 東京 (feat.'))name='Yes! 東京';if(!annual&&name==='罪と罰と雨とキス (佐野勇斗&吉田仁人)')name='罪と罰と雨とキス';
    const titleY=y+imageSize+(compact?63:60),labelY=y+imageSize+(compact?94:92);

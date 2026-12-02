@@ -25,3 +25,5 @@
 @media(max-width:700px){.stats-box-card{padding:24px 0 20px}.stats-box-scroll{margin-top:16px}.stats-box-scroll svg{min-width:1060px}.box-song-legend{gap:12px 18px;padding:14px 2px 16px}.box-song-item{font-size:13px;line-height:1.8}.stats-box-head{align-items:flex-start}.stats-box-head h4{font-size:18px}.stats-box-head p strong{font-size:27px}}
 
 .linked-record-page-label{margin:22px 0 12px;font-size:14px;font-weight:600;color:#515158}.linked-record-page-label:first-child{margin-top:0}
+
+.stat-rank-move{display:inline-block;margin-inline-start:4px;color:#247153;font-family:"Segoe UI Symbol",sans-serif;font-weight:700}.stat-rank-move[data-rank-move="down"]{color:#9b4b3f}
