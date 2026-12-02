@@ -11,7 +11,7 @@
   if(typeof module==='object'&&module.exports){module.exports=core;return;}
   const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='open.spotify.com'?u.href:'';}catch{return '';}};
-  const coverUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='i.scdn.co'?u.href:'';}catch{return '';}};
+  const coverUrl=s=>{if(/^jacket-assets\/releases\/[a-f0-9]{24}\.jpg$/.test(s||''))return s;try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='i.scdn.co'?u.href:'';}catch{return '';}};
   const typeNames={SINGLE:'シングル',EP:'EP',ALBUM:'アルバム',COMPILATION:'コンピレーション'};
   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());
   const params=new URLSearchParams(location.search);
@@ -164,7 +164,7 @@
       $('releaseArtist').value=state.artist;$('releaseType').value=state.type;$('releaseSearch').value=state.query;
       $('releaseSourceNote').textContent=data.meta.dateMeaning;
       $('releaseCoverageNote').textContent=`対象${data.meta.registeredGroups}組のうち、${data.meta.groupsWithReleases}組・${data.meta.releaseCount}作品を収集。${data.meta.coverageNote}`;
-      $('releaseCheckedAt').textContent='情報確認：'+data.meta.checkedAt.slice(0,10).replaceAll('-','.')+' · Spotify上の作品リリース日を表示';
+      $('releaseCheckedAt').textContent='情報確認：'+data.meta.checkedAt.slice(0,10).replaceAll('-','.')+' · 作品リリース日を表示';
       $('releaseLoading').hidden=true;$('releaseApp').hidden=false;renderMonth();
     }catch(error){console.error('Release calendar:',error);$('releaseLoading').hidden=true;$('releaseError').hidden=false;$('releaseApp').hidden=true;}
     finally{loading=false;}

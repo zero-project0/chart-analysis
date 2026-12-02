@@ -2,11 +2,13 @@
 (()=>{
   'use strict';
   const norm=v=>String(v||'').normalize('NFKC').replace(/\s/g,'').toLowerCase();
-  const photos=new Map((window.ARTIST_PHOTOS||[]).map(item=>[norm(item.artist),item]));
+  const spotifyArtwork=window.RECORD_SPOTIFY_ARTWORK||{};
+  const photos=new Map([...(spotifyArtwork.artists||[]),...(window.ARTIST_PHOTOS||[])].map(item=>[norm(item.artist),item]));
   const songKey=(artist,title)=>norm(artist)+'\u0000'+norm(title);
   const recordSongs=new Map((window.RECORD_SONG_ARTWORK||[]).map(item=>[
     songKey(item.artist,item.title),{...item,uri:'record-cover:'+item.image}
   ]));
+  for(const item of spotifyArtwork.songs||[])recordSongs.set(songKey(item.artist,item.title),item);
   const artist=name=>photos.get(norm(name));
   const song=(name,title)=>window.SongJackets?.get(name,title)||recordSongs.get(songKey(name,title));
   const ready=window.SongJackets?.ready;
@@ -28,7 +30,7 @@
       if(!item.url)return;
       const link=document.createElement('a');link.className='record-artwork-source';link.href=item.url;link.target='_blank';link.rel='noopener';
       if(item.uri.startsWith('spotify:')){
-        link.setAttribute('aria-label',item.artist+'をSpotifyで開く');
+        link.setAttribute('aria-label',(item.title||item.artist)+'をSpotifyで開く');
         const logo=document.createElement('img');logo.src='jacket-assets/spotify-logo.svg';logo.alt='Spotify';link.append(logo,document.createTextNode('で開く'));
       }else{
         link.textContent=item.source+' ↗';

@@ -57,7 +57,7 @@
   }
 
   async function releaseCover(release) {
-    const cover = /^https:\/\/i\.scdn\.co\/image\/[a-z0-9]+$/i.test(release.cover || '') ? release.cover : '';
+    const cover = /^(?:https:\/\/i\.scdn\.co\/image\/[a-z0-9]+|jacket-assets\/releases\/[a-f0-9]{24}\.jpg)$/i.test(release.cover || '') ? release.cover : '';
     const local = release.groups.map(name => jackets.get(norm(name) + '|' + norm(release.title))).find(Boolean);
     return await image(cover) || image(local);
   }
