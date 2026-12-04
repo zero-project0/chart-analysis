@@ -395,11 +395,14 @@
   };
 
   $('reviewStatus').textContent = 'グループ一覧を読み込み中…';
-  Promise.all([json('artists-registry.json'), json('release-calendar-data.json')]).then(([registry, releases]) => {
+  Promise.all([json('artists-registry.json'), json('release-calendar-data.json?v=release-credit-20261204')]).then(([registry, releases]) => {
     calendar = releases;
     const {artists, aliases} = registry.site.boys;
-    groups = artists.map(name => ({name, scope: 'boys', keys: [norm(name), ...(aliases[name] || []).map(norm)]}))
-      .sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+    const units = calendar.artists.filter(row => row.chartScope === 'all' && !artists.includes(row.name));
+    groups = [
+      ...artists.map(name => ({name, scope: 'boys', keys: [norm(name), ...(aliases[name] || []).map(norm)]})),
+      ...units.map(({name, chartScope}) => ({name, scope: chartScope, keys: [norm(name)]}))
+    ].sort((a, b) => a.name.localeCompare(b.name, 'ja'));
     $('reviewStatus').textContent = '';
     renderList();
     const artist = params.get('artist');

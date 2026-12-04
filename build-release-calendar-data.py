@@ -1,6 +1,24 @@
 """Build a portable release-calendar snapshot from the verified collection JSON."""
 import argparse,datetime,json,pathlib
 
+def apply_release_credits(snapshot):
+    overrides = json.loads(pathlib.Path(__file__).with_name('release-credit-overrides.json').read_text(encoding='utf-8'))
+    artists = {row['name']: row for row in snapshot['artists']}
+    for release in snapshot['releases']:
+        credit = next((overrides[version['id']] for version in release['versions'] if version['id'] in overrides), None)
+        if credit is None:
+            continue
+        name = credit['artist']
+        release['groups'] = [name]
+        release['creditSourceUrl'] = credit['sourceUrl']
+        if name not in artists:
+            artists[name] = {'name': name, 'idConfirmed': bool(credit.get('spotifyArtistUri')), 'chartScope': credit['chartScope']}
+            snapshot['artists'].append(artists[name])
+    snapshot['meta']['registeredGroups'] = len(artists)
+    snapshot['meta']['identifiedGroups'] = sum(row['idConfirmed'] for row in artists.values())
+    snapshot['meta']['groupsWithReleases'] = len({group for release in snapshot['releases'] for group in release['groups']})
+    return snapshot
+
 def build(source):
     data=json.loads(source.read_text(encoding='utf-8'))
     override_file=pathlib.Path(__file__).with_name('release-date-overrides.json')
@@ -21,7 +39,7 @@ def build(source):
     if len({r['id'] for r in rows})!=len(rows):raise ValueError('Duplicate release ID')
     m=data['metadata'];coverage=source.parent/'coverage.json'
     artists=[{'name':r['artist'],'idConfirmed':bool(r['spotify_uri'])} for r in json.loads(coverage.read_text(encoding='utf-8'))] if coverage.exists() else [{'name':n,'idConfirmed':True} for n in sorted({n for r in rows for n in r['groups']})]
-    return {'meta':{'checkedAt':m['collected_at'],'firstMonth':'2025-01','lastMonth':'2026-12','scope':'国内ボーイズグループ','registeredGroups':m['registry_groups'],'identifiedGroups':m['identified_groups'],'groupsWithReleases':m['groups_with_releases'],'releaseCount':len(rows),'source':'Spotify','dateMeaning':'Spotify上の作品リリース日を基本とし、公式の国内配信日が確認できる場合はそちらを優先します。初回配信日と異なる再発・特別版・ライブ盤なども含みます。','coverageNote':'検索・公開ページの表示上限があり、全作品の網羅は未確認です。未収集をリリースなしとは判定していません。'},'artists':artists,'releases':rows}
+    return apply_release_credits({'meta':{'checkedAt':m['collected_at'],'firstMonth':'2025-01','lastMonth':'2026-12','scope':'国内ボーイズグループ','releaseCount':len(rows),'source':'Spotify','dateMeaning':'Spotify上の作品リリース日を基本とし、公式の国内配信日が確認できる場合はそちらを優先します。初回配信日と異なる再発・特別版・ライブ盤なども含みます。','coverageNote':'検索・公開ページの表示上限があり、全作品の網羅は未確認です。未収集をリリースなしとは判定していません。'},'artists':artists,'releases':rows})
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--input',type=pathlib.Path,required=True);p.add_argument('--output',type=pathlib.Path,default=pathlib.Path(__file__).parent/'release-calendar-data.json');a=p.parse_args()

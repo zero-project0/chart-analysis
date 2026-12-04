@@ -22,4 +22,8 @@ assert.equal(core.pickDate('2026-11',core.filter(rows,state),'2026-11-17'),'2026
 assert.equal(core.pickDate('2026-12',[],'2026-11-17'),'2026-12-01');
 const targets=new Set(data.artists.map(a=>a.name));
 for(const r of data.releases){assert(core.validDate(r.date));assert(r.groups.every(n=>targets.has(n)));assert.equal(new URL(r.url).hostname,'open.spotify.com');for(const v of r.versions){assert(v.complete);assert.equal(v.tracks.length,v.trackCount);}}
+const scenery={month:'2026-05',query:'景色',type:''};
+assert.equal(core.filter(data.releases,{...scenery,artist:'JO1'}).filter(r=>r.title==='景色').length,0);
+assert.equal(core.filter(data.releases,{...scenery,artist:'INI'}).filter(r=>r.title==='景色').length,0);
+assert.deepEqual(core.filter(data.releases,{...scenery,artist:'JI BLUE'}).map(r=>r.title),['景色']);
 console.log('PASS: month boundaries, real dates, normalized search, combined filters, empty month, artist scope, links and complete tracklists');

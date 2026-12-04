@@ -19,31 +19,34 @@
   let data=null,loading=false;
   const state={month:initialMonth,date:params.get('date')||'',artist:params.get('artist')||'',type:params.get('type')||'',query:params.get('q')||''};
   let selectedRelease=params.get('release')||'';
-  const groupUrl=artist=>'index.html#'+new URLSearchParams({artist,scope:'boys',chart:'hot100'});
+  const chartScope=artist=>data?.artists.find(row=>row.name===artist)?.chartScope==='all'?'all':'boys';
+  const groupUrl=artist=>'index.html#'+new URLSearchParams({artist,scope:chartScope(artist),chart:'hot100'});
   const releaseUrl=row=>'releases.html?'+new URLSearchParams({month:row.date.slice(0,7),date:row.date,release:row.id});
   const charts={hot100:'Hot 100',stsongs:'Streaming',dlsongs:'Download'};
   const chartLoads=new Map();
-  function loadChart(code){
-    if(!chartLoads.has(code)){
-      const files=window.CHART_DATA_MANIFEST['boys|'+code];
+  function loadChart(scope,code){
+    const key=scope+'|'+code;
+    if(!chartLoads.has(key)){
+      const files=window.CHART_DATA_MANIFEST[key];
       const ready=files.reduce((pending,src)=>pending.then(()=>new Promise((resolve,reject)=>{
         const script=document.createElement('script');
         script.src=src;script.onload=resolve;script.onerror=()=>reject(Error(src));document.head.append(script);
-      })),Promise.resolve()).then(()=>window.CHART_DASHBOARDS.boys[code]);
-      chartLoads.set(code,ready.catch(error=>{chartLoads.delete(code);throw error;}));
+      })),Promise.resolve()).then(()=>window.CHART_DASHBOARDS[scope][code]);
+      chartLoads.set(key,ready.catch(error=>{chartLoads.delete(key);throw error;}));
     }
-    return chartLoads.get(code);
+    return chartLoads.get(key);
   }
   async function showTrackCharts(detail,groups,title){
     const output=detail.querySelector('.rc-track-charts');
     output.textContent='チャートを確認中…';
+    const scope=groups.some(group=>chartScope(group)==='all')?'all':'boys';
     const results=await Promise.allSettled(Object.keys(charts).map(async code=>{
-      const dashboard=await loadChart(code);
+      const dashboard=await loadChart(scope,code);
       return dashboard.artistDetails.filter(row=>groups.some(group=>norm(row.artist)===norm(group))).flatMap(artist=>{
         const song=(artist.allSongs||artist.songs||[]).find(row=>norm(row.title)===norm(title));
         if(!song)return [];
         const link=document.createElement('a');
-        link.href='index.html#'+new URLSearchParams({song:song.title,songArtist:artist.artist,scope:'boys',chart:code});
+        link.href='index.html#'+new URLSearchParams({song:song.title,songArtist:artist.artist,scope,chart:code});
         link.textContent=charts[code]+'の順位推移';
         return [link];
       });
@@ -74,7 +77,7 @@
     if(!data)return;
     const rows=filter(data.releases,state);chooseDay(rows);
     annualLink.hidden=!state.artist;
-    annualLink.href='annual-review.html?'+new URLSearchParams({artist:state.artist,scope:'boys',year:state.month.slice(0,4)});
+    annualLink.href='annual-review.html?'+new URLSearchParams({artist:state.artist,scope:chartScope(state.artist),year:state.month.slice(0,4)});
     $('releaseYear').value=state.month.slice(0,4);$('releaseMonth').value=state.month.slice(5);
     $('releaseMonthTitle').textContent=Number(state.month.slice(0,4))+'年'+Number(state.month.slice(5))+'月';
     const countArtists=new Set(rows.flatMap(r=>r.groups)).size;
@@ -156,7 +159,7 @@
   async function load(){
     if(loading)return;loading=true;$('releaseLoading').hidden=false;$('releaseError').hidden=true;
     try{
-      const response=await fetch('release-calendar-data.json',{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);
+      const response=await fetch('release-calendar-data.json?v=release-credit-20261204',{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);
       const result=await response.json();
       if(!result.meta||!Array.isArray(result.releases)||!Array.isArray(result.artists)||result.releases.some(r=>!validDate(r.date)||!Array.isArray(r.groups)||!Array.isArray(r.versions)))throw Error('Invalid release data');
       data=result;state.artist=data.artists.some(a=>a.name===state.artist)?state.artist:'';state.type=Object.hasOwn(typeNames,state.type)?state.type:'';
