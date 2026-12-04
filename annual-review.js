@@ -258,7 +258,7 @@
     label(year + '年', titleX, 131, 30, dark, {bold: true});
     line(48, 208, 1152, 208, edge);
     label('リリース', 48, 225, 19, blue, {bold: true});
-    const releaseNote = page.releaseCount ? page.releaseCount + '作品（確認済み）' : coverage?.idConfirmed ? '確認済みの作品情報はありません' : 'リリース情報は未確認';
+    const releaseNote = page.releaseCount ? page.releaseCount + '作品' : coverage?.idConfirmed ? '掲載作品なし' : 'リリース情報は未確認';
     label(releaseNote + (page.label ? '  ／  ' + page.label : ''), 136, 227, 16, muted);
     line(axis, top, axis, bottom, '#9aacc5');
     for (let month = 1; month <= 12; month++) {
