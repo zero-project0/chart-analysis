@@ -253,17 +253,13 @@
     if (cutoff) label(cutoff.replaceAll('-', '.') + ' 公開分まで', 1148, 48, 16, muted, {align: 'right'});
     if (portrait) picture(portrait, 48, 78, 94);
     const titleX = portrait ? 164 : 48;
-    if (yearEndEntries.length) {
-      const yearEndX = drawYearEnd(yearEndEntries);
-      label(group.name, titleX, 98, 40, blue, {bold: true, max: yearEndX - titleX - 16});
-    } else {
-      label(group.name, titleX, 79, 40, blue, {bold: true, max: 970});
-      label(year + '年 リリース日と週別ランクイン', titleX, 126, 34, dark, {bold: true});
-    }
-    const releaseNote = page.releaseCount ? page.releaseCount + '作品（確認済み）' : coverage?.idConfirmed ? '確認済みの作品情報はありません' : 'リリース情報は未確認';
-    label(releaseNote + (page.label ? '  ／  ' + page.label : ''), 48, 180, 17, muted);
+    const yearEndX = yearEndEntries.length ? drawYearEnd(yearEndEntries) : 1152;
+    label(group.name, titleX, 79, 40, blue, {bold: true, max: yearEndX - titleX - 16});
+    label(year + '年', titleX, 131, 30, dark, {bold: true});
     line(48, 208, 1152, 208, edge);
     label('リリース', 48, 225, 19, blue, {bold: true});
+    const releaseNote = page.releaseCount ? page.releaseCount + '作品（確認済み）' : coverage?.idConfirmed ? '確認済みの作品情報はありません' : 'リリース情報は未確認';
+    label(releaseNote + (page.label ? '  ／  ' + page.label : ''), 136, 227, 16, muted);
     line(axis, top, axis, bottom, '#9aacc5');
     for (let month = 1; month <= 12; month++) {
       const date = year + '-' + String(month).padStart(2, '0') + '-01';
