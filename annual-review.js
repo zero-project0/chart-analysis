@@ -3,6 +3,13 @@
   const $ = id => document.getElementById(id);
   const norm = value => String(value).normalize('NFKC').toLowerCase().replace(/[〜～]/g, '~').replace(/\s/g, '');
   const chartCodes = ['hot100', 'stsongs'];
+  const yearEndCharts = [
+    ['hot100', 'Hot 100', '曲'],
+    ['hot_albums', 'Hot Albums', '作品'],
+    ['artist', 'Artist 100', ''],
+    ['stsongs', 'Streaming', '曲'],
+    ['dlsongs', 'Download', '曲']
+  ];
   const photos = new Map((window.ARTIST_PHOTOS || []).map(item => [norm(item.artist), item.image]));
   const jackets = new Map((window.SONG_JACKETS || []).filter(item => item.album)
     .map(item => [norm(item.artist) + '|' + norm(item.album), item.image]));
@@ -19,6 +26,16 @@
     const response = await fetch(path, {cache: 'no-cache'});
     if (!response.ok) throw Error(path);
     return response.json();
+  }
+
+  let yearEndData;
+  function loadYearEnd() {
+    yearEndData ??= json('annual-review-year-end.json?v=2026').then(data => data.years).catch(error => {
+      console.error('Year End', error);
+      yearEndData = undefined;
+      return {};
+    });
+    return yearEndData;
   }
 
   function loadChart(scope, code) {
@@ -183,7 +200,41 @@
     return lines.slice(0, 3);
   }
 
-  function draw(page, portrait, covers) {
+  function yearEndCaption(title, width) {
+    ctx.font = '700 13px Meiryo, Arial, sans-serif';
+    if (ctx.measureText(title).width <= width) return title;
+    const letters = [...title];
+    while (ctx.measureText(letters.join('') + '…').width > width) letters.pop();
+    return letters.join('') + '…';
+  }
+
+  function drawYearEnd(entries) {
+    const column = 143;
+    const width = Math.max(187, entries.length * column + 9);
+    const x = 1152 - width, y = 74;
+    box(x, y, width, 127, '#f6f8f7', 12, '#d8ded9');
+    label('Year End', x + 14, y + 7, 17, '#11110f', {bold: true});
+    if (entries.length > 1) {
+      label('指標別の最高順位', 1138, y + 10, 12, '#64645f', {align: 'right'});
+    }
+    entries.forEach(({name, unit, record, cover}, index) => {
+      const cell = x + 4 + index * column;
+      const inset = cell + 10;
+      if (index) line(cell, y + 32, cell, y + 114, '#d8ded9');
+      label(name, inset, y + 30, 13, '#64645f', {max: column - 18});
+      if (cover) picture(cover, inset, y + 50, 54);
+      const rankX = inset + (cover ? 63 : 0);
+      label(record.rank + '位', rankX, y + 53, 26, '#00658e', {bold: true, max: cell + column - 8 - rankX});
+      if (unit) label(record.count + unit, rankX, y + 83, 12, '#64645f');
+      if (unit) {
+        const captionWidth = (entries.length === 1 ? width : column) - 24;
+        label(yearEndCaption(record.title, captionWidth), inset, y + 106, 13, '#11110f', {bold: true});
+      }
+    });
+    return x;
+  }
+
+  function draw(page, portrait, covers, yearEndEntries) {
     const {group, year, releases, charts, start, end, coverage} = page;
     const blue = '#00658e', muted = '#64645f', dark = '#11110f', edge = '#d8d8d0';
     const totals = charts.map(chart => [...chart.values()].reduce((sum, count) => sum + count, 0));
@@ -202,8 +253,13 @@
     if (cutoff) label(cutoff.replaceAll('-', '.') + ' 公開分まで', 1148, 48, 16, muted, {align: 'right'});
     if (portrait) picture(portrait, 48, 78, 94);
     const titleX = portrait ? 164 : 48;
-    label(group.name, titleX, 79, 40, blue, {bold: true, max: 970});
-    label(year + '年 リリース日と週別ランクイン', titleX, 126, 34, dark, {bold: true});
+    if (yearEndEntries.length) {
+      const yearEndX = drawYearEnd(yearEndEntries);
+      label(group.name, titleX, 98, 40, blue, {bold: true, max: yearEndX - titleX - 16});
+    } else {
+      label(group.name, titleX, 79, 40, blue, {bold: true, max: 970});
+      label(year + '年 リリース日と週別ランクイン', titleX, 126, 34, dark, {bold: true});
+    }
     const releaseNote = page.releaseCount ? page.releaseCount + '作品（確認済み）' : coverage?.idConfirmed ? '確認済みの作品情報はありません' : 'リリース情報は未確認';
     label(releaseNote + (page.label ? '  ／  ' + page.label : ''), 48, 180, 17, muted);
     line(48, 208, 1152, 208, edge);
@@ -281,12 +337,22 @@
     const token = ++revision;
     $('reviewStatus').textContent = '画像を作成中…';
     $('reviewSave').disabled = true;
-    const [portrait, ...covers] = await Promise.all([
+    const [portrait, covers, yearEndEntries] = await Promise.all([
       image(photos.get(page.group.keys[0])),
-      ...page.releases.map(releaseCover)
+      Promise.all(page.releases.map(releaseCover)),
+      loadYearEnd().then(data => {
+        const records = data[page.year]?.[page.group.name] || {};
+        return Promise.all(yearEndCharts.filter(([code]) => records[code]).map(async ([code, name, unit]) => {
+          const record = records[code];
+          const cover = code === 'artist'
+            ? await image(photos.get(page.group.keys[0])) || await image(record.cover)
+            : await image(record.cover);
+          return {name, unit, record, cover};
+        }));
+      })
     ]);
     if (token !== revision) return;
-    const totals = draw(page, portrait, covers);
+    const totals = draw(page, portrait, covers, yearEndEntries);
     $('reviewReleases').hidden = !page.releases.length;
     $('reviewReleaseList').replaceChildren(...page.releases.map(row => {
       const item = document.createElement('li');
@@ -298,6 +364,8 @@
     }));
     canvas.setAttribute('aria-label', page.group.name + ' ' + page.year + '年の年間まとめ');
     $('reviewAlternative').textContent = [
+      ...yearEndEntries.map(({name, unit, record}) =>
+        'Year End ' + name + ' ' + record.rank + '位 ' + record.title + (unit ? '（' + record.count + unit + '）' : '')),
       'Hot 100 年間累積' + totals[0] + '回。Streaming 年間累積' + totals[1] + '回。',
       ...page.releases.map(row => row.date + ' ' + row.title),
       ...page.charts.flatMap((chart, index) => [...chart].filter(([date, count]) =>

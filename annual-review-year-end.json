@@ -1,0 +1,737 @@
+{
+  "source": "https://www.billboard-japan.com/charts/year_end",
+  "years": {
+    "2025": {
+      "BE:FIRST": {
+        "hot100": {
+          "rank": 28,
+          "title": "夢中",
+          "count": 1,
+          "cover": "jacket-assets/releases/9237915d1d2dc8aecce5811a.jpg"
+        },
+        "hot_albums": {
+          "rank": 98,
+          "title": "2:BE",
+          "count": 1,
+          "cover": "jacket-assets/year-end/c26202dfc963d8f594999454.jpg"
+        },
+        "artist": {
+          "rank": 16,
+          "title": "BE:FIRST",
+          "count": 1,
+          "cover": "jacket-assets/artists/4wCW8kZ8LL7QIdcE8EOKPP.jpg"
+        },
+        "stsongs": {
+          "rank": 38,
+          "title": "夢中",
+          "count": 1,
+          "cover": "jacket-assets/releases/9237915d1d2dc8aecce5811a.jpg"
+        },
+        "dlsongs": {
+          "rank": 23,
+          "title": "夢中",
+          "count": 6,
+          "cover": "jacket-assets/releases/9237915d1d2dc8aecce5811a.jpg"
+        }
+      },
+      "Number_i": {
+        "hot100": {
+          "rank": 33,
+          "title": "GOD_i",
+          "count": 2,
+          "cover": "jacket-assets/releases/da1e7959b999ac752a727cc2.jpg"
+        },
+        "hot_albums": {
+          "rank": 7,
+          "title": "No.I",
+          "count": 2,
+          "cover": "jacket-assets/releases/0814e69dc86b68f0b435a71a.jpg"
+        },
+        "artist": {
+          "rank": 12,
+          "title": "Number_i",
+          "count": 1,
+          "cover": "jacket-assets/artists/4XFkDALFTsSHVnRtJSsaMN.jpg"
+        },
+        "stsongs": {
+          "rank": 93,
+          "title": "GOD_i",
+          "count": 1,
+          "cover": "jacket-assets/releases/da1e7959b999ac752a727cc2.jpg"
+        },
+        "dlsongs": {
+          "rank": 5,
+          "title": "GOD_i",
+          "count": 3,
+          "cover": "jacket-assets/releases/da1e7959b999ac752a727cc2.jpg"
+        }
+      },
+      "Da-iCE": {
+        "hot100": {
+          "rank": 37,
+          "title": "I wonder",
+          "count": 1,
+          "cover": "jacket-assets/releases/96f5f6f619d430c19f450eaa.jpg"
+        },
+        "artist": {
+          "rank": 31,
+          "title": "Da-iCE",
+          "count": 1,
+          "cover": "jacket-assets/artists/71UIOLnsacxQHlU55TvfiH.jpg"
+        },
+        "stsongs": {
+          "rank": 30,
+          "title": "I wonder",
+          "count": 1,
+          "cover": "jacket-assets/releases/96f5f6f619d430c19f450eaa.jpg"
+        },
+        "dlsongs": {
+          "rank": 55,
+          "title": "I wonder",
+          "count": 1,
+          "cover": "jacket-assets/releases/96f5f6f619d430c19f450eaa.jpg"
+        }
+      },
+      "NEWS": {
+        "hot100": {
+          "rank": 78,
+          "title": "チャンカパーナ",
+          "count": 1,
+          "cover": "jacket-assets/releases/8f7630d9f09328d9bf5d7a15.jpg"
+        }
+      },
+      "Snow Man": {
+        "hot100": {
+          "rank": 80,
+          "title": "カリスマックス",
+          "count": 1,
+          "cover": "jacket-assets/releases/snowman-charismax-single-official.jpg"
+        },
+        "hot_albums": {
+          "rank": 1,
+          "title": "THE BEST 2020 - 2025",
+          "count": 2,
+          "cover": "jacket-assets/releases/4796a90514823dedf11ce654.jpg"
+        },
+        "artist": {
+          "rank": 6,
+          "title": "Snow Man",
+          "count": 1,
+          "cover": "jacket-assets/artists/0UuiWPm9FpWvRuWNrXO98N.jpg"
+        },
+        "dlsongs": {
+          "rank": 6,
+          "title": "カリスマックス",
+          "count": 1,
+          "cover": "jacket-assets/releases/snowman-charismax-single-official.jpg"
+        }
+      },
+      "timelesz": {
+        "hot100": {
+          "rank": 92,
+          "title": "Rock this Party",
+          "count": 1,
+          "cover": "jacket-assets/releases/f3ddd763b294034388c4abd6.jpg"
+        },
+        "hot_albums": {
+          "rank": 8,
+          "title": "Hello! We're timelesz",
+          "count": 1,
+          "cover": "jacket-assets/year-end/4ffde3508927df8f308ae7e4.jpg"
+        },
+        "artist": {
+          "rank": 29,
+          "title": "timelesz",
+          "count": 1,
+          "cover": "jacket-assets/artists/1ZFfhzyXjPvbzSYPlCIwo3.jpg"
+        },
+        "dlsongs": {
+          "rank": 28,
+          "title": "Rock this Party",
+          "count": 1,
+          "cover": "jacket-assets/releases/f3ddd763b294034388c4abd6.jpg"
+        }
+      },
+      "King & Prince": {
+        "hot_albums": {
+          "rank": 33,
+          "title": "Mr.5",
+          "count": 2,
+          "cover": "jacket-assets/year-end/f3a0ebdc2097f3cbfc9c7cfc.jpg"
+        },
+        "artist": {
+          "rank": 39,
+          "title": "King & Prince",
+          "count": 1,
+          "cover": "jacket-assets/artists/1nzId6SLDDTUTRV7lNbgxp.jpg"
+        },
+        "dlsongs": {
+          "rank": 48,
+          "title": "HEART",
+          "count": 3,
+          "cover": "jacket-assets/releases/2969d3fa5d1b6956935b4813.jpg"
+        }
+      },
+      "JO1": {
+        "hot_albums": {
+          "rank": 38,
+          "title": "BE CLASSIC",
+          "count": 1,
+          "cover": "jacket-assets/releases/9b98b3919639704d07beb08b.jpg"
+        },
+        "artist": {
+          "rank": 42,
+          "title": "JO1",
+          "count": 1,
+          "cover": "jacket-assets/artists/2koP6FEfIEVk4l2Fe6jFhu.jpg"
+        }
+      },
+      "&TEAM": {
+        "hot_albums": {
+          "rank": 64,
+          "title": "雪明かり (Yukiakari)",
+          "count": 2,
+          "cover": "jacket-assets/releases/0849e928866548585fc4a460.jpg"
+        },
+        "artist": {
+          "rank": 38,
+          "title": "&TEAM",
+          "count": 1,
+          "cover": "jacket-assets/artists/2xfxRiKxoHl5tI0MKyvqV7.jpg"
+        }
+      },
+      "Travis Japan": {
+        "hot_albums": {
+          "rank": 68,
+          "title": "VIIsual",
+          "count": 1,
+          "cover": "jacket-assets/releases/1016545d7503c8276937e172.jpg"
+        },
+        "artist": {
+          "rank": 88,
+          "title": "Travis Japan",
+          "count": 1,
+          "cover": "jacket-assets/artists/28IJpwoVi5R92MtHxkj2Lk.jpg"
+        },
+        "dlsongs": {
+          "rank": 46,
+          "title": "Would You Like One?",
+          "count": 4,
+          "cover": "jacket-assets/releases/1460160f33c9424384caa7e0.jpg"
+        }
+      },
+      "EXILE": {
+        "hot_albums": {
+          "rank": 90,
+          "title": "EXTREME BEST",
+          "count": 1,
+          "cover": "jacket-assets/year-end/d531d5013751b19c770ae931.jpg"
+        }
+      },
+      "INI": {
+        "hot_albums": {
+          "rank": 91,
+          "title": "THE ORIGIN",
+          "count": 1,
+          "cover": "jacket-assets/year-end/1031933ae3cda099de702a37.jpg"
+        },
+        "artist": {
+          "rank": 70,
+          "title": "INI",
+          "count": 1,
+          "cover": "jacket-assets/artists/73kxDUq2Hl7Upy4o0yFxXv.jpg"
+        }
+      },
+      "SixTONES": {
+        "artist": {
+          "rank": 56,
+          "title": "SixTONES",
+          "count": 1,
+          "cover": "jacket-assets/artists/7dhueqtbx2NVq1leXyqaNl.jpg"
+        },
+        "dlsongs": {
+          "rank": 67,
+          "title": "Stargaze",
+          "count": 1,
+          "cover": "jacket-assets/releases/a5f42c8dbb0bcabe74b7eb99.jpg"
+        }
+      },
+      "なにわ男子": {
+        "artist": {
+          "rank": 72,
+          "title": "なにわ男子",
+          "count": 1,
+          "cover": "jacket-assets/artists/5V0oa9WaeYkBszHV6ItVD6.jpg"
+        }
+      },
+      "嵐": {
+        "artist": {
+          "rank": 86,
+          "title": "嵐",
+          "count": 1,
+          "cover": "jacket-assets/artists/1XYuC1vxinTjHCNd5clB8C.jpg"
+        }
+      },
+      "DOMOTO": {
+        "artist": {
+          "rank": 92,
+          "title": "KinKi Kids",
+          "count": 1,
+          "cover": "jacket-assets/artists/4NBCFYm6kiW9PN1E4ZhrKf.jpg"
+        },
+        "dlsongs": {
+          "rank": 90,
+          "title": "愛のかたまり",
+          "count": 1,
+          "cover": "jacket-assets/releases/a562ca0f1e39c240e2640109.jpg"
+        }
+      },
+      "M!LK": {
+        "artist": {
+          "rank": 96,
+          "title": "M!LK",
+          "count": 1,
+          "cover": "jacket-assets/artist-1.jpg"
+        }
+      },
+      "Hey! Say! JUMP": {
+        "dlsongs": {
+          "rank": 86,
+          "title": "GHOST",
+          "count": 1,
+          "cover": "jacket-assets/releases/ea680bb5f1ec3cab36aa513b.jpg"
+        }
+      }
+    },
+    "2026": {
+      "M!LK": {
+        "hot100": {
+          "rank": 2,
+          "title": "好きすぎて滅!",
+          "count": 4,
+          "cover": "jacket-assets/releases/fd39dd517f7ea711977e611c.jpg"
+        },
+        "hot_albums": {
+          "rank": 8,
+          "title": "LOVE ENG!NE",
+          "count": 3,
+          "cover": "jacket-assets/releases/6528fa69bd0ff13c4eee8d9a.jpg"
+        },
+        "artist": {
+          "rank": 4,
+          "title": "M!LK",
+          "count": 1,
+          "cover": "jacket-assets/artist-1.jpg"
+        },
+        "stsongs": {
+          "rank": 2,
+          "title": "好きすぎて滅!",
+          "count": 4,
+          "cover": "jacket-assets/releases/fd39dd517f7ea711977e611c.jpg"
+        },
+        "dlsongs": {
+          "rank": 5,
+          "title": "好きすぎて滅!",
+          "count": 8,
+          "cover": "jacket-assets/releases/fd39dd517f7ea711977e611c.jpg"
+        }
+      },
+      "EBiDAN": {
+        "hot100": {
+          "rank": 7,
+          "title": "Yes! 東京 (feat. 超特急,M!LK,SUPER★DRAGON,Sakurashimeji,ONE N' ONLY,原因は自分にある。,BUDDiiS,ICEx,Lienel)",
+          "count": 1,
+          "cover": "jacket-assets/releases/bcc60dbdc7effc309886fd94.jpg"
+        },
+        "artist": {
+          "rank": 28,
+          "title": "EBiDAN",
+          "count": 1,
+          "cover": "jacket-assets/artist-2.jpg"
+        },
+        "stsongs": {
+          "rank": 32,
+          "title": "Yes! 東京 (feat. 超特急,M!LK,SUPER★DRAGON,Sakurashimeji,ONE N' ONLY,原因は自分にある。,BUDDiiS,ICEx,Lienel)",
+          "count": 1,
+          "cover": "jacket-assets/releases/bcc60dbdc7effc309886fd94.jpg"
+        },
+        "dlsongs": {
+          "rank": 51,
+          "title": "Yes! 東京 (feat. 超特急,M!LK,SUPER★DRAGON,Sakurashimeji,ONE N' ONLY,原因は自分にある。,BUDDiiS,ICEx,Lienel)",
+          "count": 1,
+          "cover": "jacket-assets/releases/bcc60dbdc7effc309886fd94.jpg"
+        }
+      },
+      "嵐": {
+        "hot100": {
+          "rank": 8,
+          "title": "Five",
+          "count": 3,
+          "cover": "jacket-assets/releases/f66ef579725d3cc58ee70768.jpg"
+        },
+        "hot_albums": {
+          "rank": 64,
+          "title": "5×20 All the BEST!! 1999-2019",
+          "count": 1,
+          "cover": "jacket-assets/year-end/69b4deba3a2499e29a4b09ac.jpg"
+        },
+        "artist": {
+          "rank": 7,
+          "title": "嵐",
+          "count": 1,
+          "cover": "jacket-assets/artists/1XYuC1vxinTjHCNd5clB8C.jpg"
+        },
+        "stsongs": {
+          "rank": 28,
+          "title": "Five",
+          "count": 2,
+          "cover": "jacket-assets/releases/f66ef579725d3cc58ee70768.jpg"
+        },
+        "dlsongs": {
+          "rank": 1,
+          "title": "Five",
+          "count": 1,
+          "cover": "jacket-assets/releases/f66ef579725d3cc58ee70768.jpg"
+        }
+      },
+      "Snow Man": {
+        "hot100": {
+          "rank": 13,
+          "title": "カリスマックス",
+          "count": 2,
+          "cover": "jacket-assets/releases/snowman-charismax-single-official.jpg"
+        },
+        "hot_albums": {
+          "rank": 6,
+          "title": "AMENITY",
+          "count": 3,
+          "cover": "jacket-assets/releases/3964fadbeb9e6b327c902fa2.jpg"
+        },
+        "artist": {
+          "rank": 6,
+          "title": "Snow Man",
+          "count": 1,
+          "cover": "jacket-assets/artists/0UuiWPm9FpWvRuWNrXO98N.jpg"
+        },
+        "stsongs": {
+          "rank": 25,
+          "title": "カリスマックス",
+          "count": 1,
+          "cover": "jacket-assets/releases/snowman-charismax-single-official.jpg"
+        },
+        "dlsongs": {
+          "rank": 4,
+          "title": "グッタイム",
+          "count": 5,
+          "cover": "jacket-assets/releases/225ed457dd156e852f72a23a.jpg"
+        }
+      },
+      "Number_i": {
+        "hot100": {
+          "rank": 18,
+          "title": "3XL",
+          "count": 1,
+          "cover": "jacket-assets/releases/5c60ea156fb1c125164d8f81.jpg"
+        },
+        "hot_albums": {
+          "rank": 5,
+          "title": "No.II",
+          "count": 1,
+          "cover": "jacket-assets/releases/243e98ef1c22565864a1afea.jpg"
+        },
+        "artist": {
+          "rank": 14,
+          "title": "Number_i",
+          "count": 1,
+          "cover": "jacket-assets/artists/4XFkDALFTsSHVnRtJSsaMN.jpg"
+        },
+        "stsongs": {
+          "rank": 57,
+          "title": "3XL",
+          "count": 1,
+          "cover": "jacket-assets/releases/5c60ea156fb1c125164d8f81.jpg"
+        },
+        "dlsongs": {
+          "rank": 2,
+          "title": "3XL",
+          "count": 5,
+          "cover": "jacket-assets/releases/5c60ea156fb1c125164d8f81.jpg"
+        }
+      },
+      "BE:FIRST": {
+        "hot100": {
+          "rank": 23,
+          "title": "夢中",
+          "count": 3,
+          "cover": "jacket-assets/releases/9237915d1d2dc8aecce5811a.jpg"
+        },
+        "hot_albums": {
+          "rank": 22,
+          "title": "BE:ST",
+          "count": 1,
+          "cover": "jacket-assets/releases/e6c33e44257c0ed9395c3b1b.jpg"
+        },
+        "artist": {
+          "rank": 13,
+          "title": "BE:FIRST",
+          "count": 1,
+          "cover": "jacket-assets/artists/4wCW8kZ8LL7QIdcE8EOKPP.jpg"
+        },
+        "stsongs": {
+          "rank": 19,
+          "title": "夢中",
+          "count": 1,
+          "cover": "jacket-assets/releases/9237915d1d2dc8aecce5811a.jpg"
+        },
+        "dlsongs": {
+          "rank": 29,
+          "title": "Missing",
+          "count": 6,
+          "cover": "jacket-assets/releases/44321d45b20048342f09a4d0.jpg"
+        }
+      },
+      "King & Prince": {
+        "hot100": {
+          "rank": 31,
+          "title": "Theater",
+          "count": 1,
+          "cover": "jacket-assets/releases/0fae4011dffc2602bcbebe8d.jpg"
+        },
+        "hot_albums": {
+          "rank": 4,
+          "title": "STARRING",
+          "count": 3,
+          "cover": "jacket-assets/releases/b6c00461c20dda630a74953c.jpg"
+        },
+        "artist": {
+          "rank": 22,
+          "title": "King & Prince",
+          "count": 1,
+          "cover": "jacket-assets/artists/1nzId6SLDDTUTRV7lNbgxp.jpg"
+        },
+        "stsongs": {
+          "rank": 55,
+          "title": "Theater",
+          "count": 1,
+          "cover": "jacket-assets/releases/0fae4011dffc2602bcbebe8d.jpg"
+        },
+        "dlsongs": {
+          "rank": 64,
+          "title": "Theater",
+          "count": 1,
+          "cover": "jacket-assets/releases/0fae4011dffc2602bcbebe8d.jpg"
+        }
+      },
+      "DOMOTO": {
+        "hot100": {
+          "rank": 69,
+          "title": "愛のかたまり",
+          "count": 1,
+          "cover": "jacket-assets/releases/a562ca0f1e39c240e2640109.jpg"
+        },
+        "artist": {
+          "rank": 100,
+          "title": "KinKi Kids",
+          "count": 1,
+          "cover": "jacket-assets/artists/4NBCFYm6kiW9PN1E4ZhrKf.jpg"
+        },
+        "dlsongs": {
+          "rank": 24,
+          "title": "愛のかたまり",
+          "count": 1,
+          "cover": "jacket-assets/releases/a562ca0f1e39c240e2640109.jpg"
+        }
+      },
+      "SixTONES": {
+        "hot100": {
+          "rank": 76,
+          "title": "マイオンリー",
+          "count": 1,
+          "cover": "jacket-assets/releases/53dd0889f2cdba48ec4d97e0.jpg"
+        },
+        "hot_albums": {
+          "rank": 62,
+          "title": "MILESixTONES -Best Tracks-",
+          "count": 1,
+          "cover": "jacket-assets/year-end/e41afba4c8c520971c9f1397.jpg"
+        },
+        "artist": {
+          "rank": 27,
+          "title": "SixTONES",
+          "count": 1,
+          "cover": "jacket-assets/artists/7dhueqtbx2NVq1leXyqaNl.jpg"
+        },
+        "dlsongs": {
+          "rank": 26,
+          "title": "マイオンリー",
+          "count": 2,
+          "cover": "jacket-assets/releases/53dd0889f2cdba48ec4d97e0.jpg"
+        }
+      },
+      "なにわ男子": {
+        "hot_albums": {
+          "rank": 35,
+          "title": "ND?",
+          "count": 1,
+          "cover": "jacket-assets/year-end/nd5-standard.jpg"
+        },
+        "artist": {
+          "rank": 46,
+          "title": "なにわ男子",
+          "count": 1,
+          "cover": "jacket-assets/artists/5V0oa9WaeYkBszHV6ItVD6.jpg"
+        },
+        "dlsongs": {
+          "rank": 40,
+          "title": "Never Romantic",
+          "count": 1,
+          "cover": "jacket-assets/releases/e534d5272586721b52788672.jpg"
+        }
+      },
+      "Travis Japan": {
+        "hot_albums": {
+          "rank": 37,
+          "title": "'s travelers",
+          "count": 1,
+          "cover": "jacket-assets/year-end/c22eb13c1dc68a3679a4f723.jpg"
+        },
+        "artist": {
+          "rank": 60,
+          "title": "Travis Japan",
+          "count": 1,
+          "cover": "jacket-assets/artists/28IJpwoVi5R92MtHxkj2Lk.jpg"
+        },
+        "dlsongs": {
+          "rank": 45,
+          "title": "陰ニモ日向ニモ",
+          "count": 3,
+          "cover": "jacket-assets/releases/7674915060241f8dc691f0c0.jpg"
+        }
+      },
+      "&TEAM": {
+        "hot_albums": {
+          "rank": 38,
+          "title": "Mark on Me",
+          "count": 2,
+          "cover": "jacket-assets/releases/55a4beb1379ea8a76401af0c.jpg"
+        },
+        "artist": {
+          "rank": 30,
+          "title": "&TEAM",
+          "count": 1,
+          "cover": "jacket-assets/artists/2xfxRiKxoHl5tI0MKyvqV7.jpg"
+        }
+      },
+      "MAZZEL": {
+        "hot_albums": {
+          "rank": 45,
+          "title": "Banquet",
+          "count": 1,
+          "cover": "jacket-assets/year-end/7b41f36e9c685badfdd7f6b3.jpg"
+        },
+        "artist": {
+          "rank": 37,
+          "title": "MAZZEL",
+          "count": 1,
+          "cover": "jacket-assets/artists/5Zy2tdfVQKbDwpqWcjXg42.jpg"
+        }
+      },
+      "timelesz": {
+        "hot_albums": {
+          "rank": 97,
+          "title": "MOMENTUM",
+          "count": 2,
+          "cover": "jacket-assets/releases/c831d68484e4b9cd679a0d45.jpg"
+        },
+        "artist": {
+          "rank": 50,
+          "title": "timelesz",
+          "count": 1,
+          "cover": "jacket-assets/artists/1ZFfhzyXjPvbzSYPlCIwo3.jpg"
+        }
+      },
+      "JO1": {
+        "artist": {
+          "rank": 65,
+          "title": "JO1",
+          "count": 1,
+          "cover": "jacket-assets/artists/2koP6FEfIEVk4l2Fe6jFhu.jpg"
+        },
+        "dlsongs": {
+          "rank": 55,
+          "title": "IGNITE",
+          "count": 1,
+          "cover": "jacket-assets/releases/fc0237faa4c112f83d7af5cc.jpg"
+        }
+      },
+      "Hey! Say! JUMP": {
+        "artist": {
+          "rank": 68,
+          "title": "Hey!Say!JUMP",
+          "count": 1,
+          "cover": "jacket-assets/records-spotify/5d09dd71cd03c930a4ae6f61.jpg"
+        },
+        "dlsongs": {
+          "rank": 75,
+          "title": "ハニカミ",
+          "count": 2,
+          "cover": "jacket-assets/releases/8f0363d00d4b5b646f017bc4.jpg"
+        }
+      },
+      "Aぇ! group": {
+        "artist": {
+          "rank": 72,
+          "title": "Aぇ! group",
+          "count": 1,
+          "cover": "jacket-assets/artists/2d2y9tvbA63vy8bPgNPKLV.jpg"
+        },
+        "dlsongs": {
+          "rank": 96,
+          "title": "でこぼこライフ",
+          "count": 1,
+          "cover": "jacket-assets/releases/753feb756a7cc5cca9e04a13.jpg"
+        }
+      },
+      "原因は自分にある。": {
+        "artist": {
+          "rank": 75,
+          "title": "原因は自分にある。",
+          "count": 1,
+          "cover": "jacket-assets/artists/752sVqd0A0Hki7Gd2iOOV6.jpg"
+        }
+      },
+      "NCT WISH": {
+        "artist": {
+          "rank": 85,
+          "title": "NCT WISH",
+          "count": 1,
+          "cover": "jacket-assets/artists/4FqmqIspLaUGtxAFFLsZxc.jpg"
+        }
+      },
+      "INI": {
+        "artist": {
+          "rank": 92,
+          "title": "INI",
+          "count": 1,
+          "cover": "jacket-assets/artists/73kxDUq2Hl7Upy4o0yFxXv.jpg"
+        }
+      },
+      "Kis-My-Ft2": {
+        "artist": {
+          "rank": 96,
+          "title": "Kis-My-Ft2",
+          "count": 1,
+          "cover": "jacket-assets/artists/4kxoWjOpCVYKgPv9nea95k.jpg"
+        }
+      },
+      "WEST.": {
+        "dlsongs": {
+          "rank": 22,
+          "title": "愛執",
+          "count": 1,
+          "cover": "jacket-assets/releases/8ac7f874ca4fac0d2a9ee24f.jpg"
+        }
+      }
+    }
+  }
+}
