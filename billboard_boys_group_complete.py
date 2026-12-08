@@ -2282,6 +2282,17 @@ def dashboard_registration_prefix(scope):
     )
 
 
+def annual_review_hot100_totals(dashboards):
+    return {
+        scope: [
+            [artist["artist"], artist["yearCounts"]["2026"]]
+            for artist in dashboards[scope][CHART_CODE]["artistDetails"]
+            if artist["yearCounts"].get("2026")
+        ]
+        for scope in ("boys", "all")
+    }
+
+
 def build_dashboard_assets(dashboards):
     assets = {}
     manifest = {}
@@ -2327,6 +2338,9 @@ def build_dashboard_assets(dashboards):
         "window.CHART_DATA_MANIFEST="
         + compact_dashboard_json(manifest)
         + ";\n"
+    )
+    assets["annual-review-hot100-2026.json"] = (
+        compact_dashboard_json(annual_review_hot100_totals(dashboards)) + "\n"
     )
     return assets
 

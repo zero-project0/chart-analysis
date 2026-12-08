@@ -395,14 +395,23 @@
   };
 
   $('reviewStatus').textContent = 'グループ一覧を読み込み中…';
-  Promise.all([json('artists-registry.json'), json('release-calendar-data.json?v=release-credit-20261204')]).then(([registry, releases]) => {
+  Promise.all([
+    json('artists-registry.json'),
+    json('release-calendar-data.json?v=release-credit-20261204'),
+    json('data/annual-review-hot100-2026.json')
+  ]).then(([registry, releases, totals]) => {
     calendar = releases;
     const {artists, aliases} = registry.site.boys;
     const units = calendar.artists.filter(row => row.chartScope === 'all' && !artists.includes(row.name));
+    const counts = new Map(Object.entries(totals).map(([scope, rows]) =>
+      [scope, new Map(rows.map(([name, count]) => [norm(name), count]))]));
     groups = [
       ...artists.map(name => ({name, scope: 'boys', keys: [norm(name), ...(aliases[name] || []).map(norm)]})),
       ...units.map(({name, chartScope}) => ({name, scope: chartScope, keys: [norm(name)]}))
-    ].sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+    ].map(group => ({
+      ...group,
+      hot100Count: group.keys.map(key => counts.get(group.scope)?.get(key)).find(count => count !== undefined) ?? 0
+    })).sort((a, b) => b.hot100Count - a.hot100Count || a.name.localeCompare(b.name, 'ja'));
     $('reviewStatus').textContent = '';
     renderList();
     const artist = params.get('artist');
