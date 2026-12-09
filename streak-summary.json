@@ -2,9 +2,9 @@
   "hot100": {
     "code": "hot100",
     "first": "2008-01-16",
-    "last": "2026-12-02",
-    "issues": 979,
-    "songs": 4415,
+    "last": "2026-12-09",
+    "issues": 980,
+    "songs": 4419,
     "displayed": [
       {
         "title": "Lemon",
@@ -272,8 +272,8 @@
   "stsongs": {
     "code": "stsongs",
     "first": "2017-10-04",
-    "last": "2026-12-02",
-    "issues": 479,
+    "last": "2026-12-09",
+    "issues": 480,
     "songs": 480,
     "displayed": [
       {
@@ -284,7 +284,7 @@
         "end": "2026-09-30",
         "ongoing": false,
         "begins_at_chart_start": false,
-        "total_top10_weeks": 130,
+        "total_top10_weeks": 131,
         "best_rank_in_streak": 1,
         "runs": 3,
         "rank": 1
@@ -435,15 +435,15 @@
       {
         "title": "好きすぎて滅!",
         "artist": "M!LK",
-        "weeks": 50,
+        "weeks": 51,
         "start": "2025-12-24",
-        "end": "2026-12-02",
+        "end": "2026-12-09",
         "ongoing": true,
         "begins_at_chart_start": false,
-        "total_top10_weeks": 53,
+        "total_top10_weeks": 54,
         "best_rank_in_streak": 2,
         "runs": 3,
-        "rank": 13
+        "rank": 12
       },
       {
         "title": "宿命",
@@ -542,9 +542,9 @@
   "dlsongs": {
     "code": "dlsongs",
     "first": "2017-10-04",
-    "last": "2026-12-02",
-    "issues": 479,
-    "songs": 1947,
+    "last": "2026-12-09",
+    "issues": 480,
+    "songs": 1952,
     "displayed": [
       {
         "title": "Lemon",
