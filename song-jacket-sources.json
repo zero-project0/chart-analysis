@@ -76718,6 +76718,17 @@
       "sourceImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023f93834cb9c51e4e0e5f3aad",
       "image": "jacket-assets/releases/703c55e5453cd0e47d06a7d1.jpg",
       "url": "https://open.spotify.com/album/0vR81jx9m1UNI1geZB2Pcd"
+    },
+    {
+      "artist": "SMAP",
+      "title": "世界に一つだけの花",
+      "album": "世界に一つだけの花",
+      "uri": "user-image:release:smap-sekai-ni-hitotsu-dake-no-hana",
+      "url": "https://www.jvcmusic.co.jp/-/Discography/A002763/VICL-35477.html",
+      "source": "ビクターエンタテインメント",
+      "image": "jacket-assets/releases/smap-sekai-ni-hitotsu-dake-no-hana.jpg",
+      "sourceUrl": "https://www.jvcmusic.co.jp/-/Discography/A002763/VICL-35477.html",
+      "imageProvidedBy": "user"
     }
   ]
 }
