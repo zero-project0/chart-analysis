@@ -254,7 +254,7 @@
     const allRows=rows,images=[];const rankFirst=r=>Number(r[metric])===Number(allRows[0]?.[metric]);
     for(const [pageIndex,rows]of pages.entries()){
       if(pageIndex!==chosenPage)continue;
-      const canvas=document.createElement('canvas'),W=1800,rowHeight=box?80:Math.min(80,Math.floor(1600/Math.max(20,rows.length))),H=box?(compactBoxes?2400:Math.max(900,nextBoxY+170)):2400;canvas.width=W;canvas.height=H;canvas.id=pageIndex?'linkedRecordCanvas'+(pageIndex+1):'linkedRecordCanvas';canvas.dataset.page=String(pageIndex+1);canvas.dataset.pages=String(pages.length);canvas.setAttribute('aria-label',scope+' / '+title);canvas.dataset.rows=JSON.stringify(rows);canvas.dataset.recordScope=liveScope;canvas.dataset.recordChart=liveChart;canvas.dataset.year=liveYear;canvas.dataset.tab=liveTab;canvas.dataset.columns='1';if(!box){canvas.dataset.aspectRatio='3:4';canvas.dataset.layout='table';}canvas.dataset.legendSongs=JSON.stringify(boxCards.map(b=>({name:b.name,songs:b.songs})));canvas.dataset.boxLayout=JSON.stringify(boxCards.map(b=>({y:b.y,height:b.height}))); canvas.dataset.artistOrder=JSON.stringify(boxCards.map((b,i)=>({name:b.name,column:1,row:i+1})));
+      const canvas=document.createElement('canvas'),W=1800,tableTop=streak?540:430,rowHeight=box?80:Math.floor((2140-tableTop)/Math.max(20,rows.length)),H=box?(compactBoxes?2400:Math.max(900,nextBoxY+170)):2400;canvas.width=W;canvas.height=H;canvas.id=pageIndex?'linkedRecordCanvas'+(pageIndex+1):'linkedRecordCanvas';canvas.dataset.page=String(pageIndex+1);canvas.dataset.pages=String(pages.length);canvas.setAttribute('aria-label',scope+' / '+title);canvas.dataset.rows=JSON.stringify(rows);canvas.dataset.recordScope=liveScope;canvas.dataset.recordChart=liveChart;canvas.dataset.year=liveYear;canvas.dataset.tab=liveTab;canvas.dataset.columns='1';if(!box){canvas.dataset.aspectRatio='3:4';canvas.dataset.layout='table';}canvas.dataset.legendSongs=JSON.stringify(boxCards.map(b=>({name:b.name,songs:b.songs})));canvas.dataset.boxLayout=JSON.stringify(boxCards.map(b=>({y:b.y,height:b.height}))); canvas.dataset.artistOrder=JSON.stringify(boxCards.map((b,i)=>({name:b.name,column:1,row:i+1})));
       const ctx=canvas.getContext('2d'),font='Meiryo,"Yu Gothic UI",sans-serif';
       function text(value,x,y,size=28,color='#1d1d1f',bold=false,max=1500){ctx.font=`${bold?650:400} ${size}px ${font}`;while(ctx.measureText(String(value)).width>max&&size>18){size--;ctx.font=`${bold?650:400} ${size}px ${font}`;}let label=String(value);if(ctx.measureText(label).width>max){while(label.length&&ctx.measureText(label+'…').width>max)label=label.slice(0,-1);label+='…';}ctx.fillStyle=color;ctx.textAlign='left';ctx.fillText(label,x,y);}
       function rightText(value,x,y,size=28,color='#1d1d1f',bold=false){ctx.font=`${bold?700:400} ${size}px Arial,${font}`;ctx.fillStyle=color;ctx.textAlign='right';ctx.fillText(String(value),x,y);ctx.textAlign='left';}
@@ -276,12 +276,17 @@
         }
       }else{
         const displayName=(name,y)=>name==='三代目 J SOUL BROTHERS from EXILE TRIBE'?'三代目 J SOUL BROTHERS':name==='GENERATIONS from EXILE TRIBE'?'GENERATIONS':name==='THE RAMPAGE from EXILE TRIBE'?'THE RAMPAGE':name==='櫻坂46'&&Number(y)<2020?'欅坂46（現・櫻坂46）':name==='日向坂46'&&Number(y)<2019?'けやき坂46（現・日向坂46）':name;
-        const winner=allRows[0],barX=annual?1080:1240,barW=annual?443:283;
-        round(96,400,1608,78,'#f5f5f7',20);text(streak?'最長記録':'最多記録',121,422,24,'#6e6e73');
-        if(winner){text(annual?displayName(winner[1],winner[0]):winner[1],284,418,33,'#1d1d1f',true,650);rightText(Number(winner[metric]).toLocaleString()+resultUnit,1160,414,41,accent,true);rightText(streak?'掲載曲の継続中 '+rows.filter(r=>r[6]==='はい').length+'曲':annual?winner[0]+'年'+(liveYear==='all'&&winner[0]===String(model.latest).slice(0,4)?'・途中記録':''):'',1675,427,25,accent,true);}else text('該当する記録はありません',284,418,30,'#6e6e73');
-        text('順位',111,505,21,'#6e6e73');text(streak||liveEntity==='song'&&!annual?'楽曲 / アーティスト':liveScope==='all'?'アーティスト':'グループ名',216,505,21,'#6e6e73');text(streak?'連続期間':annual?'年':'補足',annual?948:948,505,21,'#6e6e73');text(streak?'連続週数':annual?'単年の累積登場回数':boundedTotals?('TOP'+totalsRange+(songTotal?'登場週数':'登場数')):songTotal?'累積登場週数':'累積登場数',barX,505,21,'#6e6e73');
+        const barX=annual?1080:1240,barW=annual?443:283,headingY=tableTop-35;
+        if(streak){
+          const winner=allRows[0];
+          round(96,400,1608,78,'#f5f5f7',20);text('最長記録',121,422,24,'#6e6e73');
+          if(winner){text(winner[1],284,418,33,'#1d1d1f',true,650);rightText(Number(winner[metric]).toLocaleString()+resultUnit,1160,414,41,accent,true);rightText('掲載曲の継続中 '+rows.filter(r=>r[6]==='はい').length+'曲',1675,427,25,accent,true);}else text('該当する記録はありません',284,418,30,'#6e6e73');
+        }else if(!rows.length){
+          text('該当する記録はありません',111,tableTop+16,30,'#6e6e73');
+        }
+        text('順位',111,headingY,21,'#6e6e73');text(streak||liveEntity==='song'&&!annual?'楽曲 / アーティスト':liveScope==='all'?'アーティスト':'グループ名',216,headingY,21,'#6e6e73');text(streak?'連続期間':annual?'年':'補足',948,headingY,21,'#6e6e73');text(streak?'連続週数':annual?'単年の累積登場回数':boundedTotals?('TOP'+totalsRange+(songTotal?'登場週数':'登場数')):songTotal?'累積登場週数':'累積登場数',barX,headingY,21,'#6e6e73');
         const maximum=Math.max(1,...allRows.map(r=>Number(r[metric]))),axis=Math.ceil(maximum/(streak?10:50))*(streak?10:50),tint=streak?({hot100:'#e7f2eb',stsongs:'#e9f3fb',dlsongs:'#faece5'})[liveChart]:({boys:'#e9f3fb',girls:'#f9ebf0',korean:'#fff5cc',combined:'#e7f2eb',all:'#e7f2eb'})[liveScope];
-        rows.forEach((r,i)=>{const y=540+i*rowHeight,value=Number(r[metric]),highlight=streak?r[6]==='はい':annual?liveYear==='all'&&r[0]===String(model.latest).slice(0,4):rankFirst(r);
+        rows.forEach((r,i)=>{const y=tableTop+i*rowHeight,value=Number(r[metric]),highlight=streak?r[6]==='はい':annual?liveYear==='all'&&r[0]===String(model.latest).slice(0,4):rankFirst(r);
           if(highlight||i%2===0)round(96,y,1608,rowHeight-4,highlight?tint:'#f7f7f9',14);
           const rank=ranks.get(value);text(String(rank),115,y+(rowHeight-32)/2,29,'#6e6e73',true);drawRankArrow(ctx,movementForRow.get(r),205,y+rowHeight/2,21);
           const art=rowArtwork(r),artSize=Math.min(56,rowHeight-12),hasArt=artwork?.paint(ctx,art,216,y+(rowHeight-artSize)/2,artSize),nameX=hasArt?288:216;

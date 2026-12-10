@@ -3,8 +3,8 @@
  'use strict';
  function draw(o){
   const {canvas,rows,metric,ranks,annual,streak,liveEntity,liveYear,liveScope,chart,title,model,context,accent,pageIndex,pages,rowArtwork,artwork,resultUnit,movementForRow,drawRankArrow}=o;
-  const header=document.createElement('canvas');header.width=canvas.width;header.height=490;header.getContext('2d').drawImage(canvas,0,0);
-  const W=1800,H=2400,cols=5,left=96,pitch=1608/cols,compact=rows.length>20,start=compact?280:535,nRows=Math.max(compact?5:4,Math.ceil(rows.length/cols)),rowHeight=(2220-start)/nRows;
+  const header=document.createElement('canvas');header.width=canvas.width;header.height=streak?490:400;header.getContext('2d').drawImage(canvas,0,0);
+  const W=1800,H=2400,cols=5,left=96,pitch=1608/cols,compact=rows.length>20,start=compact?(streak?280:250):(streak?535:425),nRows=Math.max(compact?5:4,Math.ceil(rows.length/cols)),rowHeight=(2220-start)/nRows;
   const frameInset=6,frameTop=10,frameBottom=14,framePadding=10;
   const titleOffset=compact?63:60,labelOffset=compact?94:92,titleSize=compact?22:24,labelSize=compact?19:21;
   const periodOffset=27,periodSize=compact?16:18;
@@ -22,10 +22,14 @@
    text('Billboard JAPAN / '+chart,left,61,26,ink);right(model.latest.replaceAll('-','.'),1704,66,21,muted);
    text(({boys:'ボーイズグループ',girls:'ガールズグループ',korean:'K-POPグループ',combined:'ボーイズ＆ガールズグループ',all:'全アーティスト'})[liveScope],left,111,32,accent);
    text(title,left,159,39,ink,true,1608);
-   round(left,216,1608,43,'#f5f5f7',10);
-   const winner=o.allRows[0],name=winner?.[1]||'該当する記録はありません',value=winner?Number(winner[metric]).toLocaleString()+resultUnit:'';
-   text((streak?'最長記録':'最多記録')+'　'+name,left+15,227,20,ink,true,1060);right(value,1260,225,26,accent);
-   right((pageIndex+1)+' / '+pages.length+'枚',1685,230,19,muted);
+   if(streak){
+    round(left,216,1608,43,'#f5f5f7',10);
+    const winner=o.allRows[0],name=winner?.[1]||'該当する記録はありません',value=winner?Number(winner[metric]).toLocaleString()+resultUnit:'';
+    text('最長記録　'+name,left+15,227,20,ink,true,1060);right(value,1260,225,26,accent);
+    right((pageIndex+1)+' / '+pages.length+'枚',1685,230,19,muted);
+   }else if(pages.length>1){
+    right((pageIndex+1)+' / '+pages.length+'枚',1704,209,19,muted);
+   }
   }
   const bounds=[];
   rows.forEach((r,i)=>{
