@@ -27,8 +27,9 @@
     const winner=o.allRows[0],name=winner?.[1]||'該当する記録はありません',value=winner?Number(winner[metric]).toLocaleString()+resultUnit:'';
     text('最長記録　'+name,left+15,227,20,ink,true,1060);right(value,1260,225,26,accent);
     right((pageIndex+1)+' / '+pages.length+'枚',1685,230,19,muted);
-   }else if(pages.length>1){
-    right((pageIndex+1)+' / '+pages.length+'枚',1704,209,19,muted);
+   }else{
+    if(pages.length>1)right((pageIndex+1)+' / '+pages.length+'枚',1704,202,19,muted);
+    ctx.strokeStyle='#d2d2d7';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(left,230);ctx.lineTo(W-left,230);ctx.stroke();
    }
   }
   const bounds=[];

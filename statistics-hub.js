@@ -284,6 +284,9 @@
         }else if(!rows.length){
           text('該当する記録はありません',111,tableTop+16,30,'#6e6e73');
         }
+        if(!streak){
+          ctx.strokeStyle='#d2d2d7';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(96,385);ctx.lineTo(W-96,385);ctx.stroke();
+        }
         text('順位',111,headingY,21,'#6e6e73');text(streak||liveEntity==='song'&&!annual?'楽曲 / アーティスト':liveScope==='all'?'アーティスト':'グループ名',216,headingY,21,'#6e6e73');text(streak?'連続期間':annual?'年':'補足',948,headingY,21,'#6e6e73');text(streak?'連続週数':annual?'単年の累積登場回数':boundedTotals?('TOP'+totalsRange+(songTotal?'登場週数':'登場数')):songTotal?'累積登場週数':'累積登場数',barX,headingY,21,'#6e6e73');
         const maximum=Math.max(1,...allRows.map(r=>Number(r[metric]))),axis=Math.ceil(maximum/(streak?10:50))*(streak?10:50),tint=streak?({hot100:'#e7f2eb',stsongs:'#e9f3fb',dlsongs:'#faece5'})[liveChart]:({boys:'#e9f3fb',girls:'#f9ebf0',korean:'#fff5cc',combined:'#e7f2eb',all:'#e7f2eb'})[liveScope];
         rows.forEach((r,i)=>{const y=tableTop+i*rowHeight,value=Number(r[metric]),highlight=streak?r[6]==='はい':annual?liveYear==='all'&&r[0]===String(model.latest).slice(0,4):rankFirst(r);
