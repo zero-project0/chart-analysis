@@ -49,6 +49,48 @@
       "date": "2025-11-28",
       "source": "official_japan_streaming_release",
       "sourceUrl": "https://www.andteam-official.jp/news/ksxkti"
+    },
+    {
+      "id": "spotify:album:6iN2H1Jt8dnHLWpzYqLJ0q",
+      "date": "2026-12-09",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://starto.jp/s/p/artist/26?ima=1406&lang=en"
+    },
+    {
+      "id": "spotify:album:0VZCvKSO5Lf0GHKDyS100Q",
+      "date": "2026-12-09",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://tag-right.com/news/detail/e53d5482-304f-4f33-93e5-f052757196e5"
+    },
+    {
+      "id": "spotify:album:1WYGRnWmFV1YVTRTE1Hhj1",
+      "date": "2026-12-09",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://ototoy.jp/_/default/p/4521545"
+    },
+    {
+      "id": "spotify:album:3V1pGLLjkpCQukkQG1Oldr",
+      "date": "2026-12-09",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://ototoy.jp/_/default/p/4544182"
+    },
+    {
+      "id": "spotify:album:56eP6c78fcXlYvoLzccC3E",
+      "date": "2026-12-10",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://www.sixtones.jp/news/"
+    },
+    {
+      "id": "spotify:album:3A6ptLoVjEoHuN32T0MSao",
+      "date": "2026-12-11",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://jo1.jp/schedule/detail/6652"
+    },
+    {
+      "id": "spotify:album:2WZt6qxvSgCunH0WSFcgSl",
+      "date": "2026-12-11",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://sd-milk.com/musics/21770"
     }
   ]
 }
