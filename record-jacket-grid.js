@@ -4,24 +4,31 @@
  function draw(o){
   const {canvas,rows,metric,ranks,annual,streak,liveEntity,liveYear,liveScope,chart,title,model,context,accent,pageIndex,pages,rowArtwork,artwork,resultUnit,movementForRow,drawRankArrow}=o;
   const header=document.createElement('canvas');header.width=canvas.width;header.height=streak?490:400;header.getContext('2d').drawImage(canvas,0,0);
-  const W=1800,H=2400,cols=5,left=96,pitch=1608/cols,compact=rows.length>20,start=compact?(streak?280:250):(streak?535:425),nRows=Math.max(compact?5:4,Math.ceil(rows.length/cols)),rowHeight=(2220-start)/nRows;
+  const W=1800,H=2400,cols=5,left=96,pitch=1608/cols,compact=rows.length>20,start=compact?(streak?288:262):(streak?535:425),nRows=compact?5:4,rowHeight=(2220-start)/nRows;
   const frameInset=6,frameTop=10,frameBottom=14,framePadding=10;
-  const titleOffset=compact?63:60,labelOffset=compact?94:92,titleSize=compact?22:24,labelSize=compact?19:21;
-  const periodOffset=27,periodSize=compact?16:18;
+  const titleOffset=compact?58:60,labelOffset=compact?89:92,titleSize=compact?25:24,labelSize=compact?20:21;
+  const periodOffset=compact?24:27,periodSize=compact?17:18;
   const textHeight=labelOffset+(streak?periodOffset+periodSize:labelSize)+5;
   const imageSize=Math.min(296,Math.floor(rowHeight-frameBottom-framePadding-textHeight));
   const imageInset=(pitch-imageSize)/2;
   canvas.width=W;canvas.height=H;Object.assign(canvas.dataset,{columns:String(cols),layout:'visual',aspectRatio:'3:4',headerStyle:compact?'compact':'original'});
   const ctx=canvas.getContext('2d'),font='Meiryo,"Yu Gothic UI",sans-serif',ink='#1d1d1f',muted='#697078';ctx.textBaseline='top';
   ctx.fillStyle='#f5f5f7';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(48,38,W-96,H-86,38);ctx.fill();ctx.strokeStyle='#e1e1e6';ctx.lineWidth=1;ctx.stroke();
-  function text(value,x,y,size=24,color=ink,bold=true,max=1608){ctx.textAlign='left';ctx.font=`${bold?700:400} ${size}px ${font}`;let label=String(value??'');while(ctx.measureText(label).width>max&&label.length>1)label=label.slice(0,-1);if(label!==String(value??''))label=label.slice(0,-1)+'…';ctx.fillStyle=color;ctx.fillText(label,x,y);}
+  function text(value,x,y,size=24,color=ink,bold=true,max=1608,minSize=size){
+   const original=String(value??'');
+   ctx.textAlign='left';ctx.font=`${bold?700:400} ${size}px ${font}`;
+   while(size>minSize&&ctx.measureText(original).width>max){size--;ctx.font=`${bold?700:400} ${size}px ${font}`;}
+   let label=original;
+   if(ctx.measureText(label).width>max){while(label.length>1&&ctx.measureText(label+'…').width>max)label=label.slice(0,-1);label+='…';}
+   ctx.fillStyle=color;ctx.fillText(label,x,y);
+  }
   function right(value,x,y,size,color){ctx.textAlign='right';ctx.font=`700 ${size}px Arial,${font}`;ctx.fillStyle=color;ctx.fillText(String(value),x,y);ctx.textAlign='left';}
   function round(x,y,w,h,color,r=12){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
   if(!compact)ctx.drawImage(header,0,0);
   else{
    text('Billboard JAPAN / '+chart,left,61,26,ink);right(model.latest.replaceAll('-','.'),1704,66,21,muted);
    text(({boys:'ボーイズグループ',girls:'ガールズグループ',korean:'K-POPグループ',combined:'ボーイズ＆ガールズグループ',all:'全アーティスト'})[liveScope],left,111,32,accent);
-   text(title,left,159,39,ink,true,1608);
+   text(title,left,154,43,ink,true,1608);
    if(streak){
     round(left,216,1608,43,'#f5f5f7',10);
     const winner=o.allRows[0],name=winner?.[1]||'該当する記録はありません',value=winner?Number(winner[metric]).toLocaleString()+resultUnit:'';
@@ -46,16 +53,16 @@
    const art=rowArtwork(r);
    if(!artwork?.paint(ctx,art,x,y,imageSize)){round(x,y,imageSize,imageSize,'#e8ebee',7);text('画像未取得',x+25,y+imageSize/2-12,20,muted,false,imageSize-45);}
    // Rank crosses only the lower-right edge; the count occupies the left gap.
-   const rankSize=compact?(rank<10?84:72):(rank<10?100:84),bottom=y+imageSize+(compact?45:54);
+   const rankSize=compact?(rank<10?80:70):(rank<10?100:84),bottom=y+imageSize+(compact?48:54);
    ctx.save();ctx.globalAlpha=.84;ctx.fillStyle=rankColor;ctx.font=`italic 900 ${rankSize}px Impact,"Arial Narrow",Arial,sans-serif`;ctx.textAlign='right';ctx.textBaseline='alphabetic';
    const rankText=String(rank),rankInk=ctx.measureText(rankText);
    const rightEdge=Math.min(x+imageSize+4,frame.x+frame.w-framePadding-Math.max(0,rankInk.actualBoundingBoxRight));
    ctx.fillText(rankText,rightEdge,bottom);ctx.restore();ctx.textBaseline='top';ctx.textAlign='left';
    drawRankArrow(ctx,movementForRow.get(r),rightEdge-Math.max(rankInk.width,rankInk.actualBoundingBoxLeft)-12,bottom-13,compact?25:30);
-   ctx.font=`700 ${compact?29:33}px Arial`;ctx.fillStyle=color;const number=value.toLocaleString();ctx.fillText(number,x,y+imageSize+14);const numberW=ctx.measureText(number).width;text(resultUnit,x+numberW+5,y+imageSize+26,compact?17:19,color,true,32);
+   ctx.font=`700 ${compact?32:33}px Arial`;ctx.fillStyle=color;const number=value.toLocaleString();ctx.fillText(number,x,y+imageSize+(compact?10:14));const numberW=ctx.measureText(number).width;text(resultUnit,x+numberW+5,y+imageSize+(compact?23:26),compact?18:19,color,true,32);
    let name=String(r[1]||'');if(!annual&&name.startsWith('Yes! 東京 (feat.'))name='Yes! 東京';if(!annual&&name==='罪と罰と雨とキス (佐野勇斗&吉田仁人)')name='罪と罰と雨とキス';
    const titleY=y+imageSize+titleOffset,labelY=y+imageSize+labelOffset;
-   text(name,x,titleY,titleSize,ink,true,imageSize);
+   text(name,x,titleY,titleSize,ink,true,imageSize,compact?18:titleSize);
    text(annual?String(r[0])+'年':liveEntity==='artist'&&!streak?'登場 '+r[4]+'週':r[2],x,labelY,labelSize,annual?color:muted,annual,imageSize);
    let lastY=labelY+labelSize;
    if(streak){const ongoing=r[6]==='はい',period=String(r[4]).replaceAll('-','.')+' — '+(ongoing?'継続中':String(r[5]).replaceAll('-','.'));text(period,x,labelY+periodOffset,periodSize,ongoing?accent:muted,ongoing,imageSize);lastY=labelY+periodOffset+periodSize;}
