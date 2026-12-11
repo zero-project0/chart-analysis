@@ -183,7 +183,7 @@
   }
 
   function wrap(title, width) {
-    ctx.font = '700 20px Meiryo, Arial, sans-serif';
+    ctx.font = '700 23px Meiryo, Arial, sans-serif';
     const lines = [''];
     const tokens = title.match(/[A-Za-z0-9][A-Za-z0-9!?'’._-]*|./gu) || [];
     for (const token of tokens) {
@@ -201,7 +201,7 @@
   }
 
   function yearEndCaption(title, width) {
-    ctx.font = '700 13px Meiryo, Arial, sans-serif';
+    ctx.font = '700 15px Meiryo, Arial, sans-serif';
     if (ctx.measureText(title).width <= width) return title;
     const letters = [...title];
     while (ctx.measureText(letters.join('') + '…').width > width) letters.pop();
@@ -213,7 +213,7 @@
     const width = Math.max(187, entries.length * column + 9);
     const x = 1152 - width, y = 74;
     box(x, y, width, 127, '#f6f8f7', 12, '#d8ded9');
-    label('Year End', x + 14, y + 7, 17, '#11110f', {bold: true});
+    label('Year End', x + 14, y + 7, 19, '#11110f', {bold: true});
     if (entries.length > 1) {
       label('指標別の最高順位', 1138, y + 10, 12, '#64645f', {align: 'right'});
     }
@@ -221,14 +221,14 @@
       const cell = x + 4 + index * column;
       const inset = cell + 10;
       if (index) line(cell, y + 32, cell, y + 114, '#d8ded9');
-      label(name, inset, y + 30, 13, '#64645f', {max: column - 18});
+      label(name, inset, y + 30, 15, '#64645f', {max: column - 18});
       if (cover) picture(cover, inset, y + 50, 54);
       const rankX = inset + (cover ? 63 : 0);
       label(record.rank + '位', rankX, y + 53, 26, '#00658e', {bold: true, max: cell + column - 8 - rankX});
-      if (unit) label(record.count + unit, rankX, y + 83, 12, '#64645f');
+      if (unit) label(record.count + unit, rankX, y + 83, 14, '#64645f');
       if (unit) {
         const captionWidth = (entries.length === 1 ? width : column) - 24;
-        label(yearEndCaption(record.title, captionWidth), inset, y + 106, 13, '#11110f', {bold: true});
+        label(yearEndCaption(record.title, captionWidth), inset, y + 106, 15, '#11110f', {bold: true});
       }
     });
     return x;
@@ -238,44 +238,59 @@
     const {group, year, releases, charts, start, end, coverage} = page;
     const blue = '#00658e', muted = '#64645f', dark = '#11110f', edge = '#d8d8d0';
     const totals = charts.map(chart => [...chart.values()].reduce((sum, count) => sum + count, 0));
-    const hasCharts = totals.some(Boolean);
     const chartDates = [...new Set(charts.flatMap(chart => [...chart.keys()]))].sort();
     const cutoff = chartDates.at(-1);
+    const activeDates = chartDates.filter(date => date >= start && date < end && charts.some(chart => chart.get(date)));
+    const hasCharts = activeDates.length > 0;
+    const hasTimeline = hasCharts || releases.length > 0;
     const axis = hasCharts ? 398 : 600;
-    const top = 260, bottom = 1400;
-    const yFor = date => top + (Date.parse(date) - Date.parse(start)) / (Date.parse(end) - Date.parse(start)) * (bottom - top);
+    const headerBottom = yearEndEntries.length ? 208 : portrait ? 190 : 178;
+    const top = headerBottom + 70, gap = 124;
+    const startTime = Date.parse(start), duration = Date.parse(end) - startTime;
+    const activeGaps = activeDates.slice(1).map((date, i) => Date.parse(date) - Date.parse(activeDates[i]));
+    const chartHeight = activeGaps.length ? Math.ceil(23 * duration / Math.min(...activeGaps)) : 0;
+    const releaseHeight = releases.length ? Math.ceil(releases.length / 2) * gap : 0;
+    const bottom = hasTimeline ? top + Math.max(370, chartHeight, releaseHeight) : top;
+    const footer = hasTimeline ? bottom + (hasCharts ? 52 : 14) : headerBottom + 58;
+    const yFor = date => top + (Date.parse(date) - startTime) / duration * (bottom - top);
     const md = date => date.slice(5).replace('-', '/');
 
-    box(0, 0, 1200, 1600, '#f6f5f0');
-    box(24, 20, 1152, 1560, '#fff', 26, edge);
+    canvas.height = footer + 94;
+    box(0, 0, canvas.width, canvas.height, '#f6f5f0');
+    box(24, 20, 1152, canvas.height - 40, '#fff', 26, edge);
     box(49, 45, 5, 25, '#b8ff25', 2);
     label(year + ' in Review', 65, 44, 19, dark, {bold: true});
     if (cutoff) label(cutoff.replaceAll('-', '.') + ' 公開分まで', 1148, 48, 16, muted, {align: 'right'});
     if (portrait) picture(portrait, 48, 78, 94);
     const titleX = portrait ? 164 : 48;
     const yearEndX = yearEndEntries.length ? drawYearEnd(yearEndEntries) : 1152;
-    label(group.name, titleX, 79, 40, blue, {bold: true, max: yearEndX - titleX - 16});
+    const nameWidth = yearEndX - titleX - 16;
+    let nameSize = 44;
+    ctx.font = '700 ' + nameSize + 'px Meiryo, Arial, sans-serif';
+    while (nameSize > 22 && ctx.measureText(group.name).width > nameWidth) {
+      ctx.font = '700 ' + --nameSize + 'px Meiryo, Arial, sans-serif';
+    }
+    label(group.name, titleX, 79, nameSize, blue, {bold: true, max: nameWidth});
     label(year + '年', titleX, 131, 30, dark, {bold: true});
-    line(48, 208, 1152, 208, edge);
-    label('リリース', 48, 225, 19, blue, {bold: true});
+    line(48, headerBottom, 1152, headerBottom, edge);
+    label('リリース', 48, headerBottom + 15, 21, blue, {bold: true});
     const releaseNote = page.releaseCount ? page.releaseCount + '作品' : coverage?.idConfirmed ? '掲載作品なし' : 'リリース情報は未確認';
-    label(releaseNote + (page.label ? '  ／  ' + page.label : ''), 136, 227, 16, muted);
-    line(axis, top, axis, bottom, '#9aacc5');
-    for (let month = 1; month <= 12; month++) {
+    label(releaseNote + (page.label ? '  ／  ' + page.label : ''), 146, headerBottom + 17, 18, muted);
+    if (hasTimeline) line(axis, top, axis, bottom, '#9aacc5');
+    for (let month = 1; hasTimeline && month <= 12; month++) {
       const date = year + '-' + String(month).padStart(2, '0') + '-01';
       if (date < start || date >= end) continue;
       const y = yFor(date);
       line(axis - 5, y, axis + 6, y, '#9aacc5');
-      label(month + '月', axis + 12, y - 11, 17, muted, {bold: true});
+      label(month + '月', axis + 8, y - 10, 16, muted, {bold: true});
     }
 
-    const textWidth = hasCharts ? 205 : 390;
-    const coverSize = 88, gap = 112;
+    const coverSize = 88;
     for (const left of [true, false]) {
       const items = releases.map((row, index) => ({row, cover: covers[index]})).filter((_, index) => (index % 2 === 0) === left);
       const positions = items.map(({row}, index) => Math.max(top, yFor(row.date) - 42, index * gap + top));
       for (let i = 1; i < positions.length; i++) positions[i] = Math.max(positions[i], positions[i - 1] + gap);
-      for (let i = positions.length - 1; i >= 0; i--) positions[i] = Math.min(positions[i], (positions[i + 1] ?? bottom + gap - 101) - gap);
+      for (let i = positions.length - 1; i >= 0; i--) positions[i] = Math.min(positions[i], (positions[i + 1] ?? bottom) - gap);
       items.forEach(({row, cover}, index) => {
         const y = positions[index], dateY = yFor(row.date);
         const photoX = left ? axis - 113 : axis + 50;
@@ -285,45 +300,45 @@
         box(axis - 4, dateY - 4, 8, 8, blue, 4);
         picture(cover, photoX, y, coverSize);
         const align = left ? 'right' : 'left';
-        label(md(row.date), textX, y, 21, blue, {bold: true, align});
+        const textWidth = left ? textX - 48 : (hasCharts ? 802 : 1152) - textX;
+        label(md(row.date), textX, y, 22, blue, {bold: true, align});
         const lines = wrap(row.title, textWidth);
-        lines.forEach((value, i) => label(value, textX, y + 24 + i * 21, 20, dark, {bold: true, align}));
+        lines.forEach((value, i) => label(value, textX, y + 25 + i * 24, 23, dark, {bold: true, align}));
         const type = types[row.type] || '';
         const upcoming = row.date > calendar.meta.checkedAt.slice(0, 10);
-        label(type + (upcoming ? ' · 配信予定' : ''), textX, y + 27 + lines.length * 21, 14, muted, {align, max: textWidth});
+        label(type + (upcoming ? ' · 配信予定' : ''), textX, y + 27 + lines.length * 24, 16, muted, {align, max: textWidth});
       });
     }
 
     if (hasCharts) {
-      line(817, 220, 817, bottom, edge);
-      const columns = [880, 1024], names = ['Hot 100', 'Streaming'];
-      label('公開日', 830, 225, 15, muted);
+      line(817, headerBottom + 12, 817, bottom, edge);
+      const columns = [892, 1024], names = ['Hot 100', 'Streaming'];
+      label('公開日', 830, headerBottom + 17, 16, muted);
       columns.forEach((x, i) => {
-        label(names[i], x, 221, 18, dark, {bold: true});
-        label('年間累積 ' + totals[i] + '回', x, 242, 15, blue, {bold: true});
+        label(names[i], x, headerBottom + 13, 20, dark, {bold: true});
+        label('年間累積 ' + totals[i] + '回', x, headerBottom + 38, 16, blue, {bold: true});
       });
-      chartDates.filter(date => date >= start && date < end).forEach(date => {
-        const y = Math.max(261, yFor(date));
-        label(md(date), 832, y, 13, muted);
+      activeDates.forEach(date => {
+        const y = yFor(date);
+        label(md(date), 830, y, 16, muted);
         columns.forEach((x, i) => {
           const count = charts[i].get(date);
           if (!count) return;
-          label(String(count), x, y, 14, dark, {bold: true});
-          const size = Math.min(9, 98 / count);
+          label(String(count), x, y, 17, dark, {bold: true});
+          const barWidth = (columns[i + 1] ?? 1152) - x - 36;
+          const size = Math.min(9, barWidth / count);
           if (size >= 2) {
             for (let n = 0; n < count; n++) box(x + 32 + n * size, y + 2, size - 1, 10, i ? '#0a807e' : '#0071ba', 1);
-          } else box(x + 32, y + 2, 97, 10, i ? '#0a807e' : '#0071ba', 1);
+          } else box(x + 32, y + 2, barWidth, 10, i ? '#0a807e' : '#0071ba', 1);
         });
       });
-      label('数字はその週のランクイン曲数', 845, 1452, 16, muted);
-    } else {
-      label(chartDates.length ? '期間内のランクインなし（Hot 100・Streaming）' : 'チャートの掲載データなし', 48, 1452, 17, muted);
+      label('各週のランクイン曲数', 830, footer - 28, 17, muted);
     }
-    line(48, 1490, 1152, 1490, edge);
+    line(48, footer, 1152, footer, edge);
     label((cutoff ? 'チャート：' + chartDates[0] + '〜' + cutoff : '') +
-      (coverage ? '   リリース確認日：' + calendar.meta.checkedAt.slice(0, 10) : ''), 48, 1505, 16, muted);
-    if (coverage) label('作品日付はSpotify上の情報を基本とし、確認できた国内配信日を優先しています。', 48, 1532, 15, muted);
-    window.drawImageSignature(ctx,{right:48,bottom:68,font:'400 15px Meiryo, Arial, sans-serif',color:muted});
+      (coverage ? '   リリース確認日：' + calendar.meta.checkedAt.slice(0, 10) : ''), 48, footer + 13, 17, muted);
+    if (coverage) label('作品日付はSpotify上の情報を基本とし、確認できた国内配信日を優先しています。', 48, footer + 41, 16, muted);
+    window.drawImageSignature(ctx,{right:48,bottom:46,font:'400 16px Meiryo, Arial, sans-serif',color:muted});
     return totals;
   }
 
