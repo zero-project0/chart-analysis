@@ -9,10 +9,11 @@
   <link rel="stylesheet" href="refined-ui.css?v=annual-history-only-20261113">
   <link rel="stylesheet" href="annual-review.css?v=content-spacing">
   <script defer src="data/manifest.js"></script>
-  <script defer src="artist-photo-data.js?v=8loom-spotify"></script>
+  <script defer src="group-classification.js"></script>
+  <script defer src="artist-photo-data.js?v=boys-hd"></script>
   <script defer src="jacket-data.js?v=smap-flower-cover"></script>
   <script defer src="image-signature.js?v=2"></script>
-  <script defer src="annual-review.js?v=content-spacing"></script>
+  <script defer src="annual-review.js?v=review-poster-public"></script>
 </head>
 <body>
   <header class="top"><div class="wrap topin">
@@ -41,6 +42,7 @@
     <section id="reviewResult" hidden aria-labelledby="reviewName">
       <div class="review-toolbar">
         <h2><a id="reviewName"></a></h2>
+        <label>画像形式<select id="reviewLayout"><option value="standard">従来版</option><option value="poster">A案 · 写真と年表</option></select></label>
         <label id="reviewPageLabel" hidden>ページ<select id="reviewPage"></select></label>
         <button id="reviewSave" type="button">画像を保存</button>
       </div>

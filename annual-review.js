@@ -21,6 +21,14 @@
   const ctx = canvas.getContext('2d');
   let groups = [], calendar, selected, pages = [], listLimit = 40, revision = 0;
   $('reviewYear').value = params.get('year') === '2025' ? '2025' : '2026';
+  const layout = $('reviewLayout');
+  layout.value = params.get('layout') === 'poster' ? 'poster' : 'standard';
+
+  function updateReviewUrl(group, year) {
+    const query = new URLSearchParams({artist: group.name, scope: group.scope, year});
+    if (layout.value === 'poster') query.set('layout', 'poster');
+    history.replaceState(null, '', '?' + query);
+  }
 
   async function json(path) {
     const response = await fetch(path, {cache: 'no-cache'});
@@ -105,6 +113,20 @@
     ]));
   }
 
+  function boysPlacement(domestic, korean, group, year) {
+    if (domestic.latestDate !== korean.latestDate) return null;
+    const total = artist => artist.weeklyCumulative?.[year]?.at(-1) || 0;
+    const classification = window.CHART_GROUP_CLASSIFICATION;
+    const kpopNames = new Set([...classification.kpopArtists, ...korean.artistDetails.map(row => row.artist)]);
+    const domesticBoys = domestic.artistDetails.filter(row =>
+      !kpopNames.has(row.artist) || classification.groups[row.artist] === 'boys');
+    const koreanBoys = korean.artistDetails.filter(row => classification.groups[row.artist] === 'boys');
+    const field = new Map([...domesticBoys, ...koreanBoys].map(row => [norm(row.artist), row]));
+    const artist = group.keys.map(key => field.get(key)).find(Boolean);
+    const appearances = artist ? total(artist) : 0;
+    return appearances ? 1 + [...field.values()].filter(row => total(row) > appearances).length : null;
+  }
+
   function paginate(releases, year) {
     const jan = year + '-01-01', jul = year + '-07-01', end = Number(year) + 1 + '-01-01';
     if (releases.length <= 20) return [{releases, start: jan, end, label: ''}];
@@ -122,8 +144,7 @@
     selected = group;
     const token = ++revision;
     const year = $('reviewYear').value;
-    const query = new URLSearchParams({artist: group.name, scope: group.scope, year});
-    history.replaceState(null, '', '?' + query);
+    updateReviewUrl(group, year);
     renderList();
     $('reviewResult').hidden = true;
     $('reviewStatus').textContent = group.name + 'の年間まとめを読み込み中…';
@@ -134,7 +155,7 @@
         && row.groups.some(name => group.keys.includes(norm(name)))).sort((a, b) => a.date.localeCompare(b.date));
       const coverage = calendar.artists.find(row => group.keys.includes(norm(row.name)));
       pages = paginate(releases, year).map(page => ({
-        ...page, group, year, releaseCount: releases.length, coverage,
+        ...page, group, year, releaseCount: releases.length, coverage, dashboards: charts,
         charts: charts.map(chart => weekly(chart, group, year))
       }));
       $('reviewPage').replaceChildren(...pages.map((page, index) => new Option(page.label || '年間', index)));
@@ -182,8 +203,8 @@
     ctx.restore();
   }
 
-  function wrap(title, width) {
-    ctx.font = '700 23px Meiryo, Arial, sans-serif';
+  function wrap(title, width, size = 23) {
+    ctx.font = '700 ' + size + 'px Meiryo, Arial, sans-serif';
     const lines = [''];
     const tokens = title.match(/[A-Za-z0-9][A-Za-z0-9!?'’._-]*|./gu) || [];
     for (const token of tokens) {
@@ -208,19 +229,31 @@
     return letters.join('') + '…';
   }
 
-  function drawYearEnd(entries) {
-    const column = 143;
-    const width = Math.max(187, entries.length * column + 9);
-    const x = 1152 - width, y = 74;
+  function drawYearEnd(entries, y = 74, fullWidth = false) {
+    const width = fullWidth ? 1104 : Math.max(187, entries.length * 143 + 9);
+    const column = fullWidth ? (width - 9) / entries.length : 143;
+    const x = 1152 - width;
     box(x, y, width, 127, '#f6f8f7', 12, '#d8ded9');
     label('Year End', x + 14, y + 7, 19, '#11110f', {bold: true});
     if (entries.length > 1) {
-      label('指標別の最高順位', 1138, y + 10, 12, '#64645f', {align: 'right'});
+      label('指標別の最高順位', x + width - 14, y + 10, 12, '#64645f', {align: 'right'});
     }
     entries.forEach(({name, unit, record, cover}, index) => {
       const cell = x + 4 + index * column;
       const inset = cell + 10;
       if (index) line(cell, y + 32, cell, y + 114, '#d8ded9');
+      if (fullWidth) {
+        label(name, inset, y + 27, 17, '#64645f', {bold: true, max: column - 18});
+        if (cover) picture(cover, inset, y + 48, 69);
+        const detailsX = inset + (cover ? 81 : 0);
+        const detailsWidth = cell + column - detailsX - 10;
+        label(record.rank + '位', detailsX, y + 47, 33, '#00658e', {bold: true, max: detailsWidth});
+        if (unit) {
+          label(record.count + unit, detailsX, y + 84, 15, '#64645f');
+          label(yearEndCaption(record.title, detailsWidth), detailsX, y + 103, 15, '#11110f', {bold: true});
+        }
+        return;
+      }
       label(name, inset, y + 30, 15, '#64645f', {max: column - 18});
       if (cover) picture(cover, inset, y + 50, 54);
       const rankX = inset + (cover ? 63 : 0);
@@ -234,7 +267,70 @@
     return x;
   }
 
-  function draw(page, portrait, covers, yearEndEntries) {
+  function drawPosterHeader(group, year, cutoff, portrait, totals, placements, bottom) {
+    const navy = '#101c30', lime = '#e5fa9a';
+    const y = 28, height = bottom - y - 13;
+    const hasTotals = totals.some(Boolean);
+    const stackedPortrait = portrait && group.name === 'WILD BLUE';
+    const lightPortrait = portrait && (stackedPortrait || group.name === 'Number_i');
+    const portraitFocus = ({'WILD BLUE': .20, 'Snow Man': .32, Number_i: .27, JO1: .29})[group.name] ?? .43;
+    box(40, y, 1120, height, navy, 18);
+    if (portrait) {
+      const width = 1120;
+      const ratio = width / height;
+      const cropWidth = Math.min(portrait.naturalWidth, portrait.naturalHeight * ratio);
+      const cropHeight = cropWidth / ratio;
+      const focalHeight = cropHeight - (hasTotals ? 74 * cropWidth / width : 0);
+      const cropTop = Math.min(portrait.naturalHeight - cropHeight, (portrait.naturalHeight - focalHeight) * portraitFocus);
+      ctx.save();
+      ctx.clip();
+      ctx.drawImage(portrait, (portrait.naturalWidth - cropWidth) / 2, cropTop,
+        cropWidth, cropHeight, 1160 - width, y, width, height);
+      const shade = ctx.createLinearGradient(0, bottom - (hasTotals ? 111 : 160), 0, bottom - 13);
+      shade.addColorStop(0, 'rgba(16,28,48,0)');
+      shade.addColorStop(1, hasTotals ? 'rgba(16,28,48,.73)' : stackedPortrait ? 'rgba(16,28,48,.54)' : 'rgba(16,28,48,.96)');
+      ctx.fillStyle = shade;
+      ctx.fillRect(40, y, 1120, height);
+      ctx.restore();
+    }
+    const yearInk = lightPortrait ? '#1551a7' : lime;
+    // Split the title into a bold year and a lighter editorial line, without a badge.
+    ctx.save();
+    ctx.shadowColor = lightPortrait ? '#ffffff' : navy;
+    ctx.shadowBlur = 8;
+    label(year, 72, 49, 53, yearInk, {bold: true});
+    const reviewX = 72 + ctx.measureText(year).width + 14;
+    ctx.font = 'italic 600 24px Georgia, serif';
+    ctx.fillStyle = lightPortrait ? navy : '#f1f5ff';
+    ctx.fillText('in Review', reviewX, 76);
+    ctx.restore();
+    line(76, 113, 111, 107, yearInk);
+    line(116, 106, 128, 104, yearInk);
+    if (cutoff) {
+      ctx.save();
+      ctx.shadowColor = lightPortrait ? '#fff' : navy;
+      ctx.shadowBlur = 7;
+      label(cutoff.replaceAll('-', '.') + ' 公開分まで', 1128, 54, 16, lightPortrait ? navy : '#fff',
+        {align: 'right', bold: true});
+      ctx.restore();
+    }
+    ctx.save();
+    ctx.shadowColor = navy;
+    ctx.shadowBlur = 7;
+    label(group.name, 65, bottom - (hasTotals ? 77 : 112), hasTotals ? 51 : 72, '#fff',
+      {bold: true, max: hasTotals ? 590 : 1060});
+    if (hasTotals) {
+      ['Hot 100', 'Streaming Songs'].forEach((name, i) => {
+        const x = 713 + i * 208;
+        label(name, x, bottom - 83, 14, '#fff', {bold: true});
+        label(totals[i] + '回', x, bottom - 67, 28, lime, {bold: true});
+        if (placements[i]) label('ボーイズグループ ' + placements[i] + '位', x, bottom - 33, 14, '#fff', {bold: true, max: 196});
+      });
+    }
+    ctx.restore();
+  }
+
+  function draw(page, portrait, covers, yearEndEntries, poster, placements) {
     const {group, year, releases, charts, start, end, coverage} = page;
     const blue = '#00658e', muted = '#64645f', dark = '#11110f', edge = '#d8d8d0';
     const totals = charts.map(chart => [...chart.values()].reduce((sum, count) => sum + count, 0));
@@ -243,21 +339,42 @@
     const activeDates = chartDates.filter(date => date >= start && date < end && charts.some(chart => chart.get(date)));
     const hasCharts = activeDates.length > 0;
     const hasTimeline = hasCharts || releases.length > 0;
-    const axis = hasCharts ? 398 : 600;
-    const headerBottom = yearEndEntries.length ? 208 : portrait ? 190 : 178;
-    const top = headerBottom + 70, gap = 124;
+    const singleLane = poster && !hasCharts && releases.length > 0 && releases.length <= 5;
+    const axis = singleLane ? 463 : hasCharts ? 398 : 600;
+    // WILD BLUE's members are staggered vertically in the source portrait.
+    const tallPortrait = portrait && group.name === 'WILD BLUE' && !hasCharts && releases.length <= 10;
+    const headerBottom = poster ? (tallPortrait ? 568 : 400 + (totals.some(Boolean) ? 74 : 0))
+      : yearEndEntries.length ? 208 : portrait ? 190 : 178;
+    const compactReleases = poster && (hasCharts || releases.length > 12);
+    const top = headerBottom + (poster ? 57 : 70), gap = singleLane ? 104 : compactReleases ? 84 : 124;
     const startTime = Date.parse(start), duration = Date.parse(end) - startTime;
     const activeGaps = activeDates.slice(1).map((date, i) => Date.parse(date) - Date.parse(activeDates[i]));
-    const chartHeight = activeGaps.length ? Math.ceil(23 * duration / Math.min(...activeGaps)) : 0;
-    const releaseHeight = releases.length ? Math.ceil(releases.length / 2) * gap : 0;
-    const bottom = hasTimeline ? top + Math.max(370, chartHeight, releaseHeight) : top;
-    const footer = hasTimeline ? bottom + (hasCharts ? 52 : 14) : headerBottom + 58;
+    const chartHeight = activeGaps.length ? Math.ceil((poster ? 15 : 23) * duration / Math.min(...activeGaps)) : 0;
+    const releaseHeight = Math.ceil(releases.length / (singleLane ? 1 : 2)) * gap;
+    const contentBottom = hasTimeline ? top + Math.max(poster ? 400 : 370, chartHeight, releaseHeight) : top;
+    const hasYearEnd = yearEndEntries.length > 0;
+    const compactYearEndY = contentBottom + (hasCharts ? 37 : 19);
+    const compactFooter = hasYearEnd
+      ? compactYearEndY + 144
+      : hasTimeline ? contentBottom + (hasCharts ? 48 : 21) : headerBottom + 58;
+    const shortPoster = poster && compactFooter + 92 <= 1480;
+    const standardBottom = hasYearEnd ? 1327 : 1440;
+    const extraHeight = poster && !shortPoster ? Math.max(0, contentBottom - standardBottom) : 0;
+    const bottom = poster && !shortPoster ? standardBottom + extraHeight : contentBottom;
+    const yearEndY = shortPoster ? compactYearEndY : 1364 + extraHeight;
+    const footer = poster
+      ? shortPoster ? compactFooter : 1508 + extraHeight
+      : hasTimeline ? bottom + (hasCharts ? 52 : 14) : headerBottom + 58;
     const yFor = date => top + (Date.parse(date) - startTime) / duration * (bottom - top);
     const md = date => date.slice(5).replace('-', '/');
 
-    canvas.height = footer + 94;
+    canvas.height = footer + (poster ? 92 : 94);
     box(0, 0, canvas.width, canvas.height, '#f6f5f0');
     box(24, 20, 1152, canvas.height - 40, '#fff', 26, edge);
+    if (poster) {
+      drawPosterHeader(group, year, cutoff, portrait, totals, placements, headerBottom);
+      if (yearEndEntries.length) drawYearEnd(yearEndEntries, yearEndY, true);
+    } else {
     box(49, 45, 5, 25, '#b8ff25', 2);
     label(year + ' in Review', 65, 44, 19, dark, {bold: true});
     if (cutoff) label(cutoff.replaceAll('-', '.') + ' 公開分まで', 1148, 48, 16, muted, {align: 'right'});
@@ -272,6 +389,7 @@
     }
     label(group.name, titleX, 79, nameSize, blue, {bold: true, max: nameWidth});
     label(year + '年', titleX, 131, 30, dark, {bold: true});
+    }
     line(48, headerBottom, 1152, headerBottom, edge);
     label('リリース', 48, headerBottom + 15, 21, blue, {bold: true});
     const releaseNote = page.releaseCount ? page.releaseCount + '作品' : coverage?.idConfirmed ? '掲載作品なし' : 'リリース情報は未確認';
@@ -282,31 +400,35 @@
       if (date < start || date >= end) continue;
       const y = yFor(date);
       line(axis - 5, y, axis + 6, y, '#9aacc5');
-      label(month + '月', axis + 8, y - 10, 16, muted, {bold: true});
+      label(month + '月', axis + (singleLane ? -14 : 8), y - 10, 16, muted,
+        {bold: true, align: singleLane ? 'right' : 'left'});
     }
 
-    const coverSize = 88;
-    for (const left of [true, false]) {
-      const items = releases.map((row, index) => ({row, cover: covers[index]})).filter((_, index) => (index % 2 === 0) === left);
+    const coverSize = compactReleases ? 66 : 88;
+    for (const left of singleLane ? [false] : [true, false]) {
+      const items = releases.map((row, index) => ({row, cover: covers[index]}))
+        .filter((_, index) => singleLane || (index % 2 === 0) === left);
       const positions = items.map(({row}, index) => Math.max(top, yFor(row.date) - 42, index * gap + top));
       for (let i = 1; i < positions.length; i++) positions[i] = Math.max(positions[i], positions[i - 1] + gap);
       for (let i = positions.length - 1; i >= 0; i--) positions[i] = Math.min(positions[i], (positions[i + 1] ?? bottom) - gap);
       items.forEach(({row, cover}, index) => {
         const y = positions[index], dateY = yFor(row.date);
-        const photoX = left ? axis - 113 : axis + 50;
+        const photoX = left ? axis - coverSize - 25 : axis + 50;
         const textX = left ? photoX - 15 : photoX + coverSize + 15;
         const endX = left ? photoX + coverSize : photoX;
-        line(axis, dateY, endX, y + 44, '#b5c2d4');
+        line(axis, dateY, endX, y + coverSize / 2, '#b5c2d4');
         box(axis - 4, dateY - 4, 8, 8, blue, 4);
         picture(cover, photoX, y, coverSize);
         const align = left ? 'right' : 'left';
         const textWidth = left ? textX - 48 : (hasCharts ? 802 : 1152) - textX;
-        label(md(row.date), textX, y, 22, blue, {bold: true, align});
-        const lines = wrap(row.title, textWidth);
-        lines.forEach((value, i) => label(value, textX, y + 25 + i * 24, 23, dark, {bold: true, align}));
+        const nameSize = compactReleases ? 18 : 23, leading = compactReleases ? 16 : 24;
+        const titleY = y + (compactReleases ? 19 : 25);
+        label(md(row.date), textX, y, compactReleases ? 17 : 22, blue, {bold: true, align});
+        const lines = wrap(row.title, textWidth, nameSize);
+        lines.forEach((value, i) => label(value, textX, titleY + i * leading, nameSize, dark, {bold: true, align}));
         const type = types[row.type] || '';
         const upcoming = row.date > calendar.meta.checkedAt.slice(0, 10);
-        label(type + (upcoming ? ' · 配信予定' : ''), textX, y + 27 + lines.length * 24, 16, muted, {align, max: textWidth});
+        label(type + (upcoming ? ' · 配信予定' : ''), textX, titleY + 2 + lines.length * leading, compactReleases ? 13 : 16, muted, {align, max: textWidth});
       });
     }
 
@@ -320,25 +442,37 @@
       });
       activeDates.forEach(date => {
         const y = yFor(date);
-        label(md(date), 830, y, 16, muted);
+        label(md(date), 830, y, poster ? 13 : 16, muted);
         columns.forEach((x, i) => {
           const count = charts[i].get(date);
           if (!count) return;
-          label(String(count), x, y, 17, dark, {bold: true});
-          const barWidth = (columns[i + 1] ?? 1152) - x - 36;
+          if (!poster) label(String(count), x, y, 17, dark, {bold: true});
+          const barStart = x + (poster ? 0 : 32);
+          const barWidth = (columns[i + 1] ?? 1152) - barStart - 4;
           const size = Math.min(9, barWidth / count);
           if (size >= 2) {
-            for (let n = 0; n < count; n++) box(x + 32 + n * size, y + 2, size - 1, 10, i ? '#0a807e' : '#0071ba', 1);
-          } else box(x + 32, y + 2, barWidth, 10, i ? '#0a807e' : '#0071ba', 1);
+            for (let n = 0; n < count; n++) box(barStart + n * size, y + 2, size - 1, 10, i ? '#0a807e' : '#0071ba', 1);
+          } else box(barStart, y + 2, barWidth, 10, i ? '#0a807e' : '#0071ba', 1);
         });
       });
-      label('各週のランクイン曲数', 830, footer - 28, 17, muted);
+      label(poster ? '1マス＝1曲' : '各週のランクイン曲数', 830, poster ? bottom + 18 : footer - 28, 16, muted);
     }
     line(48, footer, 1152, footer, edge);
-    label((cutoff ? 'チャート：' + chartDates[0] + '〜' + cutoff : '') +
-      (coverage ? '   リリース確認日：' + calendar.meta.checkedAt.slice(0, 10) : ''), 48, footer + 13, 17, muted);
-    if (coverage) label('作品日付はSpotify上の情報を基本とし、確認できた国内配信日を優先しています。', 48, footer + 41, 16, muted);
-    window.drawImageSignature(ctx,{right:48,bottom:46,font:'400 16px Meiryo, Arial, sans-serif',color:muted});
+    const dateNote = (cutoff ? 'チャート：' + chartDates[0] + '〜' + cutoff : '') +
+      (coverage ? '   リリース確認日：' + calendar.meta.checkedAt.slice(0, 10) : '');
+    const releaseNoteFooter = '作品日付はSpotify上の情報を基本とし、確認できた国内配信日を優先' + (poster ? '' : 'しています。');
+    label(dateNote, 48, footer + 13, 17, muted);
+    if (coverage) label(releaseNoteFooter, 48, footer + 41, 16, muted);
+    const signatureFont = (poster ? '400 19px' : '400 16px') + ' Meiryo, Arial, sans-serif';
+    const lastText = coverage ? releaseNoteFooter : dateNote;
+    const lastBottom = footer + (coverage ? 41 : 13) + ctx.measureText(lastText).actualBoundingBoxDescent;
+    ctx.font = signatureFont;
+    const signatureHeight = ctx.measureText('@zero379198').actualBoundingBoxDescent;
+    window.drawImageSignature(ctx, {
+      right: 48, bottom: poster && lastText ? canvas.height - lastBottom + signatureHeight : 46,
+      font: signatureFont,
+      color: poster ? '#101c30' : muted
+    });
     return totals;
   }
 
@@ -348,7 +482,8 @@
     const token = ++revision;
     $('reviewStatus').textContent = '画像を作成中…';
     $('reviewSave').disabled = true;
-    const [portrait, covers, yearEndEntries] = await Promise.all([
+    const poster = layout.value === 'poster';
+    const [portrait, covers, yearEndEntries, placements] = await Promise.all([
       image(photos.get(page.group.keys[0])),
       Promise.all(page.releases.map(releaseCover)),
       loadYearEnd().then(data => {
@@ -360,10 +495,16 @@
             : await image(record.cover);
           return {name, unit, record, cover};
         }));
-      })
+      }),
+      poster && page.group.scope === 'boys'
+        ? Promise.all(chartCodes.map(code => loadChart('korean', code))).then(dashboards =>
+          dashboards.map((chart, i) => boysPlacement(page.dashboards[i], chart, page.group, page.year)))
+          .catch(error => { console.error('Boy group ranks', error); return []; })
+        : []
     ]);
     if (token !== revision) return;
-    const totals = draw(page, portrait, covers, yearEndEntries);
+    const totals = draw(page, portrait, covers, yearEndEntries, poster, placements);
+    canvas.dataset.layout = layout.value;
     $('reviewReleases').hidden = !page.releases.length;
     $('reviewReleaseList').replaceChildren(...page.releases.map(row => {
       const item = document.createElement('li');
@@ -378,6 +519,7 @@
       ...yearEndEntries.map(({name, unit, record}) =>
         'Year End ' + name + ' ' + record.rank + '位 ' + record.title + (unit ? '（' + record.count + unit + '）' : '')),
       'Hot 100 年間累積' + totals[0] + '回。Streaming 年間累積' + totals[1] + '回。',
+      ...placements.flatMap((rank, i) => rank ? [(i ? 'Streaming ' : 'Hot 100 ') + 'ボーイズグループ ' + rank + '位（K-POPを含む）'] : []),
       ...page.releases.map(row => row.date + ' ' + row.title),
       ...page.charts.flatMap((chart, index) => [...chart].filter(([date, count]) =>
         count && date >= page.start && date < page.end).map(([date, count]) =>
@@ -396,6 +538,11 @@
   $('reviewMore').onclick = () => { listLimit += 40; renderList(); };
   $('reviewYear').onchange = () => { if (selected) selectGroup(selected); };
   $('reviewPage').onchange = showPage;
+  layout.onchange = () => {
+    if (!selected) return;
+    updateReviewUrl(selected, $('reviewYear').value);
+    showPage();
+  };
   $('reviewSave').onclick = () => {
     const page = pages[Number($('reviewPage').value)];
     canvas.toBlob(blob => {
@@ -403,7 +550,8 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = (page.group.name + '-' + page.year + (page.label ? '-' + page.label : '')).replace(/[\\/:*?"<>|]/g, '-') + '.png';
+      link.download = (page.group.name + '-' + page.year + (page.label ? '-' + page.label : '') +
+        (canvas.dataset.layout === 'poster' ? '-photo-timeline' : '')).replace(/[\\/:*?"<>|]/g, '-') + '.png';
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
     }, 'image/png');
