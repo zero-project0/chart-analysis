@@ -396,23 +396,20 @@
     const tallPortrait = portrait && group.name === 'WILD BLUE' && !hasCharts && releases.length <= 10;
     const headerBottom = poster ? (tallPortrait ? 568 : 400 + (totals.some(Boolean) ? 74 : 0))
       : yearEndEntries.length ? 208 : portrait ? 190 : 178;
+    const yearEndY = headerBottom + 9;
+    const timelineHeader = headerBottom + (poster && yearEndEntries.length ? 144 : 0);
     const compactReleases = poster && (hasCharts || releases.length > 12);
-    const top = headerBottom + (poster ? 57 : 70), gap = singleLane ? 104 : compactReleases ? 84 : 124;
+    const top = timelineHeader + (poster ? 57 : 70), gap = singleLane ? 116 : compactReleases ? 84 : 124;
     const startTime = Date.parse(start), duration = Date.parse(end) - startTime;
     const activeGaps = activeDates.slice(1).map((date, i) => Date.parse(date) - Date.parse(activeDates[i]));
     const chartHeight = activeGaps.length ? Math.ceil((poster ? 15 : 23) * duration / Math.min(...activeGaps)) : 0;
     const releaseHeight = Math.ceil(releases.length / (singleLane ? 1 : 2)) * gap;
     const contentBottom = hasTimeline ? top + Math.max(poster ? 400 : 370, chartHeight, releaseHeight) : top;
-    const hasYearEnd = yearEndEntries.length > 0;
-    const compactYearEndY = contentBottom + (hasCharts ? 37 : 19);
-    const compactFooter = hasYearEnd
-      ? compactYearEndY + 144
-      : hasTimeline ? contentBottom + (hasCharts ? 48 : 21) : headerBottom + 58;
+    const compactFooter = hasTimeline ? contentBottom + (hasCharts ? 48 : 21) : timelineHeader + 58;
     const shortPoster = poster && compactFooter + 92 <= 1480;
-    const standardBottom = hasYearEnd ? 1327 : 1440;
+    const standardBottom = 1440;
     const extraHeight = poster && !shortPoster ? Math.max(0, contentBottom - standardBottom) : 0;
     const bottom = poster && !shortPoster ? standardBottom + extraHeight : contentBottom;
-    const yearEndY = shortPoster ? compactYearEndY : 1364 + extraHeight;
     const footer = poster
       ? shortPoster ? compactFooter : 1508 + extraHeight
       : hasTimeline ? bottom + (hasCharts ? 52 : 14) : headerBottom + 58;
@@ -442,10 +439,10 @@
     label(group.name, titleX, 79, nameSize, blue, {bold: true, max: nameWidth});
     label(year + '年', titleX, 131, 30, dark, {bold: true});
     }
-    line(48, headerBottom, 1152, headerBottom, edge);
-    label('リリース', 48, headerBottom + 15, 21, blue, {bold: true});
+    line(48, timelineHeader, 1152, timelineHeader, edge);
+    label('リリース', 48, timelineHeader + 15, 21, blue, {bold: true});
     const releaseNote = page.releaseCount ? page.releaseCount + '作品' : coverage?.idConfirmed ? '掲載作品なし' : 'リリース情報は未確認';
-    label(releaseNote + (page.label ? '  ／  ' + page.label : ''), 146, headerBottom + 17, 18, muted);
+    label(releaseNote + (page.label ? '  ／  ' + page.label : ''), 146, timelineHeader + 17, 18, muted);
     if (hasTimeline) line(axis, top, axis, bottom, '#9aacc5');
     const chartDateX = 830;
     for (let month = 1; hasTimeline && month <= 12; month++) {
@@ -461,7 +458,7 @@
         {bold: true, align: singleLane ? 'right' : 'left'});
     }
 
-    const coverSize = compactReleases ? 66 : 88;
+    const coverSize = singleLane ? 102 : compactReleases ? 66 : 88;
     for (const left of singleLane ? [false] : [true, false]) {
       const items = releases.map((row, index) => ({row, cover: covers[index]}))
         .filter((_, index) => singleLane || (index % 2 === 0) === left);
@@ -478,7 +475,7 @@
         picture(cover, photoX, y, coverSize);
         const align = left ? 'right' : 'left';
         const textWidth = left ? textX - 48 : (hasCharts ? 802 : 1152) - textX;
-        const nameSize = compactReleases ? 18 : 23, leading = compactReleases ? 16 : 24;
+        const nameSize = singleLane ? 25 : compactReleases ? 18 : 23, leading = compactReleases ? 16 : 24;
         const titleY = y + (compactReleases ? 19 : 25);
         label(md(row.date), textX, y, compactReleases ? 17 : 22, blue, {bold: true, align});
         const lines = wrap(row.title, textWidth, nameSize);
@@ -490,12 +487,12 @@
     }
 
     if (hasCharts) {
-      line(817, headerBottom + 12, 817, bottom, edge);
+      line(817, timelineHeader + 12, 817, bottom, edge);
       const columns = totals[1] ? [892, 1024] : [892];
       const names = ['Hot 100', 'Streaming'];
-      label('公開日', chartDateX, headerBottom + 17, 16, muted);
+      label('公開日', chartDateX, timelineHeader + 17, 16, muted);
       columns.forEach((x, i) => {
-        label(names[i], x, headerBottom + 13, 20, dark, {bold: true});
+        label(names[i], x, timelineHeader + 13, 20, dark, {bold: true});
       });
       activeDates.forEach(date => {
         const y = yFor(date);
