@@ -43,7 +43,7 @@
 
   let yearEndData;
   function loadYearEnd() {
-    yearEndData ??= json('annual-review-year-end.json?v=2026').then(data => data.years).catch(error => {
+    yearEndData ??= json('annual-review-year-end.json?v=artist-group-rank').then(data => data.years).catch(error => {
       console.error('Year End', error);
       yearEndData = undefined;
       return {};
@@ -246,6 +246,7 @@
     entries.forEach(({name, unit, record, cover}, index) => {
       const cell = x + 4 + index * column;
       const inset = cell + 10;
+      const groupRank = record.boysRank ? 'ボーイズグループ ' + record.boysRank + '位' : '';
       if (index) line(cell, y + 32, cell, y + 114, '#d8ded9');
       if (fullWidth) {
         label(name, inset, y + 27, 17, '#64645f', {bold: true, max: column - 18});
@@ -256,6 +257,8 @@
         if (unit) {
           label(record.count + unit, detailsX, y + 84, 15, '#64645f');
           label(yearEndCaption(record.title, detailsWidth), detailsX, y + 103, 15, '#11110f', {bold: true});
+        } else if (groupRank) {
+          label(groupRank, detailsX, y + 90, 14, '#00658e', {bold: true, max: detailsWidth});
         }
         return;
       }
@@ -267,6 +270,8 @@
       if (unit) {
         const captionWidth = (entries.length === 1 ? width : column) - 24;
         label(yearEndCaption(record.title, captionWidth), inset, y + 106, 15, '#11110f', {bold: true});
+      } else if (groupRank) {
+        label(groupRank, inset, y + 106, 13, '#00658e', {bold: true, max: column - 18});
       }
     });
     return x;
@@ -575,7 +580,8 @@
     canvas.setAttribute('aria-label', page.group.name + ' ' + page.year + '年の年間まとめ');
     $('reviewAlternative').textContent = [
       ...yearEndEntries.map(({name, unit, record}) =>
-        'Year End ' + name + ' ' + record.rank + '位 ' + record.title + (unit ? '（' + record.count + unit + '）' : '')),
+        'Year End ' + name + ' ' + record.rank + '位 ' + record.title + (unit ? '（' + record.count + unit + '）' : '')
+        + (record.boysRank ? ' ボーイズグループ ' + record.boysRank + '位（K-POPを含む）' : '')),
       'Hot 100 ' + totals[0] + '回',
       ...(totals[1] ? ['Streaming Songs ' + totals[1] + '回'] : []),
       ...placements.flatMap((rank, i) => rank ? [(i ? 'Streaming ' : 'Hot 100 ') + 'ボーイズグループ ' + rank + '位（K-POPを含む）'] : []),
