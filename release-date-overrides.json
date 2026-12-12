@@ -103,6 +103,48 @@
       "date": "2026-12-11",
       "source": "official_japan_streaming_release",
       "sourceUrl": "https://www.ldh.co.jp/news/detail.php?lang=jpn&newsid=0000056203&site=TRIBE"
+    },
+    {
+      "id": "spotify:album:2CW840naqgG4GG7jQZydbw",
+      "date": "2025-05-14",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://e.usen.com/news/news-event/-sevenicturn-it-up.html"
+    },
+    {
+      "id": "spotify:album:0u6alAsvW1Cn3UDsuE4Jyv",
+      "date": "2025-08-06",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://sevenic.jp/contents/68635a3e92e9d43ba7195ae8"
+    },
+    {
+      "id": "spotify:album:3hvR34rbklXrNu0SSoNUyj",
+      "date": "2025-11-15",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://watamedia.com/news/3132/"
+    },
+    {
+      "id": "spotify:album:7dczhP9JMI9TlbnGhX0kDT",
+      "date": "2026-04-15",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://watamedia.com/news/4595/"
+    },
+    {
+      "id": "spotify:album:25KODTg24Y6P0let8OAlaj",
+      "date": "2026-05-27",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://ototoy.jp/_/default/p/3728519"
+    },
+    {
+      "id": "spotify:album:5TvmouOrUZvGIbytBcFtuj",
+      "date": "2026-08-05",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://music.apple.com/jp/album/6791815726"
+    },
+    {
+      "id": "spotify:album:6BHn0sJrkN1KvJR3PMsEwc",
+      "date": "2026-11-01",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://sevenic.jp/contents/6b055b3500027c0e6d14282d"
     }
   ]
 }

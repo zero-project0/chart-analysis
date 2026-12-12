@@ -167,6 +167,12 @@
       $('reviewPageLabel').hidden = pages.length === 1;
       $('reviewName').textContent = group.name + ' · ' + year;
       $('reviewName').href = 'index.html#' + new URLSearchParams({artist: group.name, scope: group.scope, chart: 'hot100'});
+      const profile = coverage?.profile;
+      $('reviewProfile').hidden = !profile;
+      if (profile) {
+        $('reviewProfileInfo').textContent = [profile.agency, profile.members?.join('、')].filter(Boolean).join(' · ');
+        $('reviewOfficialSite').href = profile.website;
+      }
       await showPage();
     } catch (error) {
       if (token === revision) $('reviewStatus').textContent = 'データを読み込めませんでした。グループを選び直してください。';
@@ -629,7 +635,7 @@
   $('reviewStatus').textContent = 'グループ一覧を読み込み中…';
   Promise.all([
     json('artists-registry.json'),
-    json('release-calendar-data.json?v=20261212-followup'),
+    json('release-calendar-data.json?v=sevenic'),
     json('data/annual-review-hot100-2026.json')
   ]).then(([registry, releases, totals]) => {
     calendar = releases;

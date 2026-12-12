@@ -7347,6 +7347,25 @@
         640,
         640
       ]
+    },
+    {
+      "artist": "SEVENIC",
+      "spotifyName": "SEVENIC",
+      "uri": "spotify:artist:5tHEBHttBZSxQzAKepJecW",
+      "url": "https://www.daiki-sound.jp/event/42293/",
+      "source": "ダイキサウンド",
+      "image": "jacket-assets/artists/sevenic-road-to-pangaia.jpg",
+      "size": [
+        1200,
+        800
+      ],
+      "scopes": [
+        "boys"
+      ],
+      "sourceImageUrl": "https://www.daiki-sound.jp/wp-content/uploads/16c18029bbde54009555719f51dbd784-1200x800.jpg?261211015113=",
+      "spotifyUrl": "https://open.spotify.com/artist/5tHEBHttBZSxQzAKepJecW",
+      "verification": "official distributor event group photo",
+      "verifiedAt": "2026-12-12"
     }
   ]
 }

@@ -727,6 +727,12 @@
       "uri": "spotify:artist:0EmfXhT2Bhc53cyK3hrZM5",
       "status": "confirmed",
       "source": "Verified Spotify artist profile"
+    },
+    {
+      "artist": "SEVENIC",
+      "uri": "spotify:artist:5tHEBHttBZSxQzAKepJecW",
+      "status": "confirmed",
+      "source": "https://open.spotify.com/artist/5tHEBHttBZSxQzAKepJecW"
     }
   ]
 }
