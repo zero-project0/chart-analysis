@@ -5,7 +5,10 @@
 .review-content :is(input, select, button) { font: inherit; min-height: 42px; padding: 8px 12px; color: var(--ink); border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
 .review-content :is(button, summary) { cursor: pointer; }
 .review-content button[aria-pressed="true"], #reviewSave { background: var(--acid); color: var(--ink); border-color: var(--acid); font-weight: 700; }
-#reviewDirectory, #reviewReleases { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+#reviewDirectory, #reviewReleases, #reviewPhotoControls { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+#reviewPhotoControls { margin: 0 0 12px; }
+.review-photo-fields { display: grid; grid-template-columns: repeat(3, minmax(70px, 1fr)) auto; gap: 12px; align-items: end; margin-top: 10px; }
+.review-content .review-photo-fields input { width: 100%; min-height: 42px; padding: 0; }
 #reviewGroups { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
 #reviewMatchCount, #reviewStatus { color: var(--muted); }
 #reviewMatchCount { font-size: .84em; }
@@ -19,4 +22,6 @@
   .review-controls, .review-toolbar { gap: 8px; }
   .review-controls label:first-child { flex: 1 1 0; min-width: 0; }
   #reviewSearch { width: 100%; }
+  .review-photo-fields { grid-template-columns: repeat(3, minmax(56px, 1fr)); }
+  #reviewPhotoReset { grid-column: 1 / -1; justify-self: start; }
 }

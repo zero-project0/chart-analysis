@@ -91,6 +91,18 @@
       "date": "2026-12-11",
       "source": "official_japan_streaming_release",
       "sourceUrl": "https://sd-milk.com/musics/21770"
+    },
+    {
+      "id": "spotify:album:4ly6kt6dmD1pmGGKgcLCoH",
+      "date": "2026-12-09",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://www.sonymusic.co.jp/artist/ryugujo/info/589151"
+    },
+    {
+      "id": "spotify:album:6P2BY4gN0gpYSot1IOVL0o",
+      "date": "2026-12-11",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://www.ldh.co.jp/news/detail.php?lang=jpn&newsid=0000056203&site=TRIBE"
     }
   ]
 }

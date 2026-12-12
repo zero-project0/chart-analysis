@@ -19,6 +19,11 @@
   const params = new URLSearchParams(location.search);
   const canvas = $('reviewCanvas');
   const ctx = canvas.getContext('2d');
+  const photoControls = $('reviewPhotoControls');
+  const photoInputs = ['reviewPhotoX', 'reviewPhotoY', 'reviewPhotoScale'].map($);
+  const photoDefaults = [0, 0, 100];
+  const photoSettings = new Map();
+  let redrawPhoto;
   let groups = [], calendar, selected, pages = [], listLimit = 40, revision = 0;
   $('reviewYear').value = params.get('year') === '2025' ? '2025' : '2026';
   const layout = $('reviewLayout');
@@ -267,50 +272,81 @@
     return x;
   }
 
-  function drawPosterHeader(group, year, cutoff, portrait, totals, placements, bottom) {
+  function photoKey(group) {
+    return 'annual-review-photo:' + group.scope + ':' + group.name;
+  }
+
+  function loadPhotoSettings(group) {
+    const key = photoKey(group);
+    if (!photoSettings.has(key)) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (Array.isArray(saved) && saved.length === photoInputs.length) {
+          photoSettings.set(key, saved.map((value, i) => Number.isFinite(value)
+            ? Math.max(Number(photoInputs[i].min), Math.min(Number(photoInputs[i].max), value))
+            : photoDefaults[i]));
+        }
+      } catch { /* The controls work when storage is unavailable. */ }
+    }
+    return photoSettings.get(key) || photoDefaults;
+  }
+
+  function changePhotoSettings(values) {
+    if (!redrawPhoto) return;
+    const key = photoKey(selected);
+    photoSettings.set(key, values);
+    try { localStorage.setItem(key, JSON.stringify(values)); } catch { /* Keep the session setting. */ }
+    redrawPhoto(values);
+  }
+
+  function drawPosterHeader(group, year, cutoff, portrait, totals, placements, bottom, photo = photoDefaults) {
     const navy = '#101c30', lime = '#e5fa9a';
-    const y = 28, height = bottom - y - 13;
+    const x = 40, y = 28, width = 1120, height = bottom - y - 13;
     const hasTotals = totals.some(Boolean);
-    const stackedPortrait = portrait && group.name === 'WILD BLUE';
-    const lightPortrait = portrait && (stackedPortrait || group.name === 'Number_i');
-    const portraitFocus = ({'WILD BLUE': .20, 'Snow Man': .32, Number_i: .27, JO1: .29})[group.name] ?? .43;
-    box(40, y, 1120, height, navy, 18);
+    box(x, y, width, height, navy, 18);
     if (portrait) {
-      const width = 1120;
-      const ratio = width / height;
-      const cropWidth = Math.min(portrait.naturalWidth, portrait.naturalHeight * ratio);
-      const cropHeight = cropWidth / ratio;
-      const focalHeight = cropHeight - (hasTotals ? 74 * cropWidth / width : 0);
-      const cropTop = Math.min(portrait.naturalHeight - cropHeight, (portrait.naturalHeight - focalHeight) * portraitFocus);
       ctx.save();
       ctx.clip();
-      ctx.drawImage(portrait, (portrait.naturalWidth - cropWidth) / 2, cropTop,
-        cropWidth, cropHeight, 1160 - width, y, width, height);
-      const shade = ctx.createLinearGradient(0, bottom - (hasTotals ? 111 : 160), 0, bottom - 13);
-      shade.addColorStop(0, 'rgba(16,28,48,0)');
-      shade.addColorStop(1, hasTotals ? 'rgba(16,28,48,.73)' : stackedPortrait ? 'rgba(16,28,48,.54)' : 'rgba(16,28,48,.96)');
+      const cover = Math.max((width + 144) / portrait.naturalWidth, (height + 144) / portrait.naturalHeight);
+      const coverWidth = portrait.naturalWidth * cover, coverHeight = portrait.naturalHeight * cover;
+      ctx.filter = 'blur(32px) brightness(.67)';
+      ctx.drawImage(portrait, x + (width - coverWidth) / 2, y + (height - coverHeight) / 2, coverWidth, coverHeight);
+      ctx.filter = 'none';
+
+      const [horizontal, vertical, zoom] = photo;
+      const fit = Math.min(width / portrait.naturalWidth, height / portrait.naturalHeight) * zoom / 100;
+      const photoWidth = portrait.naturalWidth * fit, photoHeight = portrait.naturalHeight * fit;
+      const offsetX = horizontal / 100 * Math.max(Math.abs(width - photoWidth) / 2, width * .15);
+      const offsetY = vertical / 100 * Math.max(Math.abs(height - photoHeight) / 2, height * .18);
+      ctx.drawImage(portrait, x + (width - photoWidth) / 2 + offsetX, y + (height - photoHeight) / 2 + offsetY, photoWidth, photoHeight);
+
+      const shade = ctx.createLinearGradient(0, y, 0, y + height);
+      shade.addColorStop(0, 'rgba(16,28,48,.65)');
+      shade.addColorStop(.27, 'rgba(16,28,48,0)');
+      shade.addColorStop(.60, 'rgba(16,28,48,0)');
+      shade.addColorStop(1, 'rgba(16,28,48,.90)');
       ctx.fillStyle = shade;
-      ctx.fillRect(40, y, 1120, height);
+      ctx.fillRect(x, y, width, height);
       ctx.restore();
     }
-    const yearInk = lightPortrait ? '#1551a7' : lime;
+    const yearInk = group.name === 'WILD BLUE' ? '#a9d9ff' : lime;
     // Split the title into a bold year and a lighter editorial line, without a badge.
     ctx.save();
-    ctx.shadowColor = lightPortrait ? '#ffffff' : navy;
+    ctx.shadowColor = navy;
     ctx.shadowBlur = 8;
     label(year, 72, 49, 53, yearInk, {bold: true});
     const reviewX = 72 + ctx.measureText(year).width + 14;
     ctx.font = 'italic 600 24px Georgia, serif';
-    ctx.fillStyle = lightPortrait ? navy : '#f1f5ff';
+    ctx.fillStyle = '#f1f5ff';
     ctx.fillText('in Review', reviewX, 76);
     ctx.restore();
     line(76, 113, 111, 107, yearInk);
     line(116, 106, 128, 104, yearInk);
     if (cutoff) {
       ctx.save();
-      ctx.shadowColor = lightPortrait ? '#fff' : navy;
+      ctx.shadowColor = navy;
       ctx.shadowBlur = 7;
-      label(cutoff.replaceAll('-', '.') + ' 公開分まで', 1128, 54, 16, lightPortrait ? navy : '#fff',
+      label(cutoff.replaceAll('-', '.') + ' 公開分まで', 1128, 54, 16, '#fff',
         {align: 'right', bold: true});
       ctx.restore();
     }
@@ -372,7 +408,8 @@
     box(0, 0, canvas.width, canvas.height, '#f6f5f0');
     box(24, 20, 1152, canvas.height - 40, '#fff', 26, edge);
     if (poster) {
-      drawPosterHeader(group, year, cutoff, portrait, totals, placements, headerBottom);
+      redrawPhoto = values => drawPosterHeader(group, year, cutoff, portrait, totals, placements, headerBottom, values);
+      redrawPhoto(loadPhotoSettings(group));
       if (yearEndEntries.length) drawYearEnd(yearEndEntries, yearEndY, true);
     } else {
     box(49, 45, 5, 25, '#b8ff25', 2);
@@ -480,6 +517,8 @@
     const page = pages[Number($('reviewPage').value)];
     if (!page) return;
     const token = ++revision;
+    redrawPhoto = undefined;
+    photoControls.hidden = true;
     $('reviewStatus').textContent = '画像を作成中…';
     $('reviewSave').disabled = true;
     const poster = layout.value === 'poster';
@@ -504,6 +543,10 @@
     ]);
     if (token !== revision) return;
     const totals = draw(page, portrait, covers, yearEndEntries, poster, placements);
+    photoControls.hidden = !poster || !portrait;
+    if (!photoControls.hidden) {
+      loadPhotoSettings(page.group).forEach((value, index) => { photoInputs[index].value = value; });
+    }
     canvas.dataset.layout = layout.value;
     $('reviewReleases').hidden = !page.releases.length;
     $('reviewReleaseList').replaceChildren(...page.releases.map(row => {
@@ -538,6 +581,13 @@
   $('reviewMore').onclick = () => { listLimit += 40; renderList(); };
   $('reviewYear').onchange = () => { if (selected) selectGroup(selected); };
   $('reviewPage').onchange = showPage;
+  photoInputs.forEach(input => {
+    input.oninput = () => changePhotoSettings(photoInputs.map(control => control.valueAsNumber));
+  });
+  $('reviewPhotoReset').onclick = () => {
+    photoDefaults.forEach((value, index) => { photoInputs[index].value = value; });
+    changePhotoSettings(photoDefaults);
+  };
   layout.onchange = () => {
     if (!selected) return;
     updateReviewUrl(selected, $('reviewYear').value);
@@ -560,7 +610,7 @@
   $('reviewStatus').textContent = 'グループ一覧を読み込み中…';
   Promise.all([
     json('artists-registry.json'),
-    json('release-calendar-data.json?v=20261212'),
+    json('release-calendar-data.json?v=20261212-followup'),
     json('data/annual-review-hot100-2026.json')
   ]).then(([registry, releases, totals]) => {
     calendar = releases;

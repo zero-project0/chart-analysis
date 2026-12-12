@@ -7,13 +7,13 @@
   <link rel="stylesheet" href="system-base.css">
   <link rel="stylesheet" href="apple-web.css">
   <link rel="stylesheet" href="refined-ui.css?v=annual-history-only-20261113">
-  <link rel="stylesheet" href="annual-review.css?v=content-spacing">
+  <link rel="stylesheet" href="annual-review.css?v=portrait-position">
   <script defer src="data/manifest.js"></script>
   <script defer src="group-classification.js"></script>
   <script defer src="artist-photo-data.js?v=site-hd"></script>
   <script defer src="jacket-data.js?v=smap-flower-cover"></script>
   <script defer src="image-signature.js?v=2"></script>
-  <script defer src="annual-review.js?v=release-delta-20261212"></script>
+  <script defer src="annual-review.js?v=portrait-position"></script>
 </head>
 <body>
   <header class="top"><div class="wrap topin">
@@ -46,6 +46,15 @@
         <label id="reviewPageLabel" hidden>ページ<select id="reviewPage"></select></label>
         <button id="reviewSave" type="button">画像を保存</button>
       </div>
+      <details id="reviewPhotoControls" hidden>
+        <summary>アーティスト写真を調整</summary>
+        <div class="review-photo-fields">
+          <label>左右<input id="reviewPhotoX" type="range" min="-100" max="100" value="0"></label>
+          <label>上下<input id="reviewPhotoY" type="range" min="-100" max="100" value="0"></label>
+          <label>大きさ<input id="reviewPhotoScale" type="range" min="65" max="190" value="100"></label>
+          <button id="reviewPhotoReset" type="button">元に戻す</button>
+        </div>
+      </details>
       <canvas id="reviewCanvas" width="1200" height="1600" role="img" aria-describedby="reviewAlternative"></canvas>
       <div id="reviewAlternative" class="review-sr"></div>
       <details id="reviewReleases" hidden><summary>作品を開く</summary><ul id="reviewReleaseList"></ul></details>
