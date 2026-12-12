@@ -358,8 +358,9 @@
     label(group.name, 65, bottom - (hasTotals ? 77 : 112), hasTotals ? 51 : 72, '#fff',
       {bold: true, max: hasTotals ? 590 : 1060});
     if (hasTotals) {
-      ['Hot 100', 'Streaming Songs'].forEach((name, i) => {
-        const x = 713 + i * 208;
+      const names = totals[1] ? ['Hot 100', 'Streaming Songs'] : ['Hot 100'];
+      names.forEach((name, i) => {
+        const x = 921 - (names.length - 1 - i) * 208;
         label(name, x, bottom - 83, 14, '#fff', {bold: true});
         label(totals[i] + '回', x, bottom - 67, 28, lime, {bold: true});
         if (placements[i]) label('ボーイズグループ ' + placements[i] + '位', x, bottom - 33, 14, '#fff', {bold: true, max: 196});
@@ -473,11 +474,11 @@
 
     if (hasCharts) {
       line(817, headerBottom + 12, 817, bottom, edge);
-      const columns = [892, 1024], names = ['Hot 100', 'Streaming'];
+      const columns = totals[1] ? [892, 1024] : [892];
+      const names = ['Hot 100', 'Streaming'];
       label('公開日', 830, headerBottom + 17, 16, muted);
       columns.forEach((x, i) => {
         label(names[i], x, headerBottom + 13, 20, dark, {bold: true});
-        label('年間累積 ' + totals[i] + '回', x, headerBottom + 38, 16, blue, {bold: true});
       });
       activeDates.forEach(date => {
         const y = yFor(date);
@@ -497,8 +498,7 @@
       label(poster ? '1マス＝1曲' : '各週のランクイン曲数', 830, poster ? bottom + 18 : footer - 28, 16, muted);
     }
     line(48, footer, 1152, footer, edge);
-    const dateNote = (cutoff ? 'チャート：' + chartDates[0] + '〜' + cutoff : '') +
-      (coverage ? '   リリース確認日：' + calendar.meta.checkedAt.slice(0, 10) : '');
+    const dateNote = cutoff ? 'Billboard JAPAN：' + chartDates[0] + '〜' + cutoff : '';
     const releaseNoteFooter = '作品日付はSpotify上の情報を基本とし、確認できた国内配信日を優先' + (poster ? '' : 'しています。');
     label(dateNote, 48, footer + 13, 17, muted);
     if (coverage) label(releaseNoteFooter, 48, footer + 41, 16, muted);
@@ -563,7 +563,8 @@
     $('reviewAlternative').textContent = [
       ...yearEndEntries.map(({name, unit, record}) =>
         'Year End ' + name + ' ' + record.rank + '位 ' + record.title + (unit ? '（' + record.count + unit + '）' : '')),
-      'Hot 100 年間累積' + totals[0] + '回。Streaming 年間累積' + totals[1] + '回。',
+      'Hot 100 ' + totals[0] + '回',
+      ...(totals[1] ? ['Streaming Songs ' + totals[1] + '回'] : []),
       ...placements.flatMap((rank, i) => rank ? [(i ? 'Streaming ' : 'Hot 100 ') + 'ボーイズグループ ' + rank + '位（K-POPを含む）'] : []),
       ...page.releases.map(row => row.date + ' ' + row.title),
       ...page.charts.flatMap((chart, index) => [...chart].filter(([date, count]) =>
