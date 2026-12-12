@@ -174,12 +174,12 @@
     }
   }
 
-  function label(value, x, y, size, color = '#1d1d1f', {bold = false, align = 'left', max = 1100} = {}) {
+  function label(value, x, y, size, color = '#1d1d1f', {bold = false, align = 'left', max = 1100, anchorBottom = false} = {}) {
     ctx.font = (bold ? '700 ' : '') + size + 'px Meiryo, Arial, sans-serif';
     ctx.fillStyle = color;
     ctx.textAlign = align;
     ctx.textBaseline = 'top';
-    ctx.fillText(value, x, y, max);
+    ctx.fillText(value, x, anchorBottom ? y - ctx.measureText(value).actualBoundingBoxDescent : y, max);
   }
 
   function box(x, y, width, height, fill, radius = 0, border) {
@@ -355,15 +355,22 @@
     ctx.save();
     ctx.shadowColor = navy;
     ctx.shadowBlur = 7;
-    label(group.name, 65, bottom - (hasTotals ? 77 : 112), hasTotals ? 51 : 72, '#fff',
-      {bold: true, max: hasTotals ? 590 : 1060});
+    const textBottom = y + height - 22;
+    const names = totals[1] ? ['Hot 100', 'Streaming Songs'] : ['Hot 100'];
+    const chartX = names.length === 2 ? 713 : 921;
+    const nameX = 72, nameWidth = (hasTotals ? chartX - 24 : 1128) - nameX;
+    const preferredNameSize = hasTotals ? 72 : 90;
+    ctx.font = '700 ' + preferredNameSize + 'px Meiryo, Arial, sans-serif';
+    const nameSize = Math.floor(preferredNameSize * Math.min(1, nameWidth / ctx.measureText(group.name).width));
+    label(group.name, nameX, textBottom, nameSize, '#fff', {bold: true, max: nameWidth, anchorBottom: true});
     if (hasTotals) {
-      const names = totals[1] ? ['Hot 100', 'Streaming Songs'] : ['Hot 100'];
+      const totalBottom = textBottom - (placements.some(Boolean) ? 22 : 0);
       names.forEach((name, i) => {
-        const x = 921 - (names.length - 1 - i) * 208;
-        label(name, x, bottom - 83, 14, '#fff', {bold: true});
-        label(totals[i] + '回', x, bottom - 67, 28, lime, {bold: true});
-        if (placements[i]) label('ボーイズグループ ' + placements[i] + '位', x, bottom - 33, 14, '#fff', {bold: true, max: 196});
+        const columnX = chartX + i * 208;
+        label(name, columnX, totalBottom - 32, 14, '#fff', {bold: true, anchorBottom: true});
+        label(totals[i] + '回', columnX, totalBottom, 28, lime, {bold: true, anchorBottom: true});
+        if (placements[i]) label('ボーイズグループ ' + placements[i] + '位', columnX, textBottom, 14, '#fff',
+          {bold: true, max: 196, anchorBottom: true});
       });
     }
     ctx.restore();
