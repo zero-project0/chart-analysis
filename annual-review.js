@@ -435,12 +435,17 @@
     const releaseNote = page.releaseCount ? page.releaseCount + '作品' : coverage?.idConfirmed ? '掲載作品なし' : 'リリース情報は未確認';
     label(releaseNote + (page.label ? '  ／  ' + page.label : ''), 146, headerBottom + 17, 18, muted);
     if (hasTimeline) line(axis, top, axis, bottom, '#9aacc5');
+    const chartDateX = 830;
     for (let month = 1; hasTimeline && month <= 12; month++) {
       const date = year + '-' + String(month).padStart(2, '0') + '-01';
       if (date < start || date >= end) continue;
       const y = yFor(date);
+      if (hasCharts) {
+        line(48, y, chartDateX - 7, y, '#e6ebf1');
+        line(880, y, 1152, y, '#e6ebf1');
+      }
       line(axis - 5, y, axis + 6, y, '#9aacc5');
-      label(month + '月', axis + (singleLane ? -14 : 8), y - 10, 16, muted,
+      label(month + '月', axis + (singleLane ? -14 : 8), y - (hasCharts ? 20 : 10), 16, muted,
         {bold: true, align: singleLane ? 'right' : 'left'});
     }
 
@@ -448,7 +453,7 @@
     for (const left of singleLane ? [false] : [true, false]) {
       const items = releases.map((row, index) => ({row, cover: covers[index]}))
         .filter((_, index) => singleLane || (index % 2 === 0) === left);
-      const positions = items.map(({row}, index) => Math.max(top, yFor(row.date) - 42, index * gap + top));
+      const positions = items.map(({row}, index) => Math.max(top, yFor(row.date) - coverSize / 2, index * gap + top));
       for (let i = 1; i < positions.length; i++) positions[i] = Math.max(positions[i], positions[i - 1] + gap);
       for (let i = positions.length - 1; i >= 0; i--) positions[i] = Math.min(positions[i], (positions[i + 1] ?? bottom) - gap);
       items.forEach(({row, cover}, index) => {
@@ -476,23 +481,24 @@
       line(817, headerBottom + 12, 817, bottom, edge);
       const columns = totals[1] ? [892, 1024] : [892];
       const names = ['Hot 100', 'Streaming'];
-      label('公開日', 830, headerBottom + 17, 16, muted);
+      label('公開日', chartDateX, headerBottom + 17, 16, muted);
       columns.forEach((x, i) => {
         label(names[i], x, headerBottom + 13, 20, dark, {bold: true});
       });
       activeDates.forEach(date => {
         const y = yFor(date);
-        label(md(date), 830, y, poster ? 13 : 16, muted);
+        const fontSize = poster ? 13 : 16;
+        label(md(date), chartDateX, y - fontSize / 2, fontSize, muted);
         columns.forEach((x, i) => {
           const count = charts[i].get(date);
           if (!count) return;
-          if (!poster) label(String(count), x, y, 17, dark, {bold: true});
+          if (!poster) label(String(count), x, y - 8.5, 17, dark, {bold: true});
           const barStart = x + (poster ? 0 : 32);
           const barWidth = (columns[i + 1] ?? 1152) - barStart - 4;
           const size = Math.min(9, barWidth / count);
           if (size >= 2) {
-            for (let n = 0; n < count; n++) box(barStart + n * size, y + 2, size - 1, 10, i ? '#0a807e' : '#0071ba', 1);
-          } else box(barStart, y + 2, barWidth, 10, i ? '#0a807e' : '#0071ba', 1);
+            for (let n = 0; n < count; n++) box(barStart + n * size, y - 5, size - 1, 10, i ? '#0a807e' : '#0071ba', 1);
+          } else box(barStart, y - 5, barWidth, 10, i ? '#0a807e' : '#0071ba', 1);
         });
       });
       label(poster ? '1マス＝1曲' : '各週のランクイン曲数', 830, poster ? bottom + 18 : footer - 28, 16, muted);
