@@ -314,9 +314,11 @@
       ctx.filter = 'none';
 
       const [horizontal, vertical, zoom] = photo;
-      const fit = Math.min(width / portrait.naturalWidth, height / portrait.naturalHeight) * zoom / 100;
-      const photoWidth = portrait.naturalWidth * fit, photoHeight = portrait.naturalHeight * fit;
-      const offsetX = horizontal / 100 * Math.max(Math.abs(width - photoWidth) / 2, width * .15);
+      const fittedWidth = Math.min(width, height * portrait.naturalWidth / portrait.naturalHeight);
+      const photoWidth = zoom <= 100 ? fittedWidth * zoom / 100
+        : fittedWidth + (width - fittedWidth) * (zoom - 100) / (Number(photoInputs[2].max) - 100);
+      const photoHeight = photoWidth * portrait.naturalHeight / portrait.naturalWidth;
+      const offsetX = horizontal / 100 * (width - photoWidth) / 2;
       const offsetY = vertical / 100 * Math.max(Math.abs(height - photoHeight) / 2, height * .18);
       ctx.drawImage(portrait, x + (width - photoWidth) / 2 + offsetX, y + (height - photoHeight) / 2 + offsetY, photoWidth, photoHeight);
 
