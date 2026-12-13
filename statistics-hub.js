@@ -40,7 +40,7 @@
   let totalsRange='100',rankMovements=[];
   const totalsControl=document.createElement('label');
   totalsControl.hidden=true;
-  totalsControl.innerHTML='集計する順位<select id="statTotalsRange"><option value="100">TOP100</option><option value="10">TOP10</option><option value="3">TOP3</option></select>';
+  totalsControl.innerHTML='集計する順位<select id="statTotalsRange"><option value="100">TOP100</option><option value="10">TOP10</option><option value="3">TOP3</option><option value="1">1位のみ</option></select>';
   $('#statEntityLabel').after(totalsControl);
   const recordParams=new URLSearchParams(location.hash.slice(1)),recordPage=document.documentElement.dataset.page==='records';
   const pick=(key,allowed,fallback)=>allowed.includes(recordParams.get(key))?recordParams.get(key):fallback;
@@ -49,7 +49,7 @@
     tab=pick('recordTab',['boxes','streaks','totals','years'],tab);view=pick('recordView',['linked','data'],view);layout=pick('recordLayout',['table','grid'],layout);
     const requestedYear=recordParams.get('recordYear');if(requestedYear==='all'||/^\d{4}$/.test(requestedYear||''))year=requestedYear;
     entity=pick('recordEntity',['artist','song'],entity);threshold=Number(pick('recordLimit',['3','10','100'],String(threshold)));runMode=pick('recordRun',['longest','debut','ongoing'],runMode);colorMode=pick('recordColor',['song','count'],colorMode);
-    totalsRange=pick('recordTotalsRange',['3','10','100'],totalsRange);
+    totalsRange=pick('recordTotalsRange',['1','3','10','100'],totalsRange);
     linkedPage=Math.max(0,Math.min(100,Number(recordParams.get('recordPage'))||0));boxMode=pick('recordBox',['top','custom','years'],boxMode);yearArtist=recordParams.get('recordArtist')||'';chosenArtists=arrayParam('recordArtists').slice(0,10);chosenYears=arrayParam('recordYears');if(recordParams.has('recordYears'))yearPicker.dataset.initialized='true';
   }
   function syncRecordState(){
@@ -74,7 +74,7 @@
     const model={artists,songs:artists.flatMap(a=>a.songs),dates,dateIndex,latest:source.latestDate};cache.set(source,model);return model;
   }
   const selectedHistory=s=>year==='all'?s.history:s.history.filter(p=>p.date.startsWith(year));
-  function metrics(a){const points=a.songs.flatMap(selectedHistory),dates=new Set(points.map(p=>p.date));return{name:a.name,count:points.length,weeks:dates.size,songs:a.songs.filter(s=>selectedHistory(s).length).length,top10:points.filter(p=>p.rank<=10).length,top3:points.filter(p=>p.rank<=3).length,best:points.length?Math.min(...points.map(p=>p.rank)):null};}
+  function metrics(a){const points=a.songs.flatMap(selectedHistory),dates=new Set(points.map(p=>p.date));return{name:a.name,count:points.length,weeks:dates.size,songs:a.songs.filter(s=>selectedHistory(s).length).length,top10:points.filter(p=>p.rank<=10).length,top3:points.filter(p=>p.rank<=3).length,top1:points.filter(p=>p.rank===1).length,best:points.length?Math.min(...points.map(p=>p.rank)):null};}
   function rankedArtists(model){return model.artists.map(metrics).filter(a=>a.count).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'ja'));}
   function table(head,rows){return'<p class="stats-scroll-hint">表は横にスクロールできます →</p><div class="table-wrap stats-table"><table><thead><tr>'+head.map(h=>'<th>'+escape(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';}
   function artistButton(name){return`<button class="stat-link" data-stat-artist="${escape(name)}">${escape(name)}</button>`;}
@@ -171,8 +171,9 @@
     exportRows=[['順位','曲名','アーティスト','連続週数','開始公開日','終了公開日','継続中','チャート開始時点からの記録'],...records.map((r,i)=>[i&&records[i-1].weeks===r.weeks?records.findIndex(x=>x.weeks===r.weeks)+1:i+1,r.s.title,r.s.artist,r.weeks,r.start,r.end,r.ongoing?'はい':'いいえ',r.leftCensored?'はい':'いいえ'])];
     return heading(`TOP${threshold} 連続週数`,'順位は連続週数順。同週数は同順位。連続の判定にはチャートの公開週一覧を使い、年をまたいで数えます。')+table(['順位','楽曲・アーティスト','連続週数','記録期間','状態'],rankedSlice(records,'weeks').map((r,i)=>`<tr><td>${rankLabel(exportRows[i+1][0],i)}</td><td>${songButton(r.s)}${r.leftCensored?'<small>開始週以前は未確認</small>':''}</td><td class="stat-number">${r.weeks}<small>週</small></td><td>${r.start}<small>〜 ${r.end}</small></td><td>${r.ongoing?'<span class="stat-live">継続中</span>':'確定'}</td></tr>`))+(!records.length?'<p class="stats-empty">この条件の記録はありません。</p>':'')+more(records.length);
   }
+  const firstPlaceLabel=songMode=>songMode?'首位獲得週数':'首位獲得回数';
   function totals(model){
-    const songMode=entity==='song',unit=songMode?'週':'回',bounded=totalsRange!=='100',topLimit=totalsRange==='3'?3:10,topMetric='top'+topLimit,metric=bounded?topMetric:'count';
+    const songMode=entity==='song',unit=songMode?'週':'回',bounded=totalsRange!=='100',firstOnly=totalsRange==='1',topLimit=bounded?Number(totalsRange):10,topMetric='top'+topLimit,metric=bounded?topMetric:'count';
     const source=songMode?model.songs.map(s=>{
       const h=selectedHistory(s);
       return {s,name:s.title,count:h.length,weeks:h.length,[topMetric]:h.filter(p=>p.rank<=topLimit).length,best:h.length?Math.min(...h.map(p=>p.rank)):null};
@@ -184,14 +185,14 @@
         row=>row[metric]-(row.s?latestCount([row.s],model.latest,cutoff):latest.get(row.name)));
     }
     let rank=0;
-    const totalLabel=songMode?'累積登場週数':'累積登場数',topLabel='TOP'+topLimit+(songMode?'登場週数':'登場数');
+    const totalLabel=songMode?'累積登場週数':'累積登場数',topLabel=firstOnly?firstPlaceLabel(songMode):'TOP'+topLimit+(songMode?'登場週数':'登場数');
     exportRows=[['順位',songMode?'楽曲':'アーティスト','アーティスト（楽曲の場合）',totalLabel,'登場週',topLabel,'最高順位'],...rows.map((r,i)=>{
       if(!i||rows[i-1][metric]!==r[metric])rank=i+1;
       return [rank,r.name,r.s?.artist||'',r.count,r.weeks,r[topMetric],r.best];
     })];
-    const detail=songMode?'楽曲ごとにランクインした週を合計します。':'同じ週に複数曲がランクインした場合は、曲ごとに加算します。登場週はTOP100に入った週数です。';
+    const detail=firstOnly?(songMode?'楽曲ごとに1位を獲得した週を合計します。':'アーティストごとに、各楽曲が1位を獲得した週を合計します。')+(songMode?'':'登場週はTOP100に入った週数です。'):songMode?'楽曲ごとにランクインした週を合計します。':'同じ週に複数曲がランクインした場合は、曲ごとに加算します。登場週はTOP100に入った週数です。';
     const countCell=(value,primary)=>`<td${primary?' class="stat-number"':''}>${value.toLocaleString()}<small>${unit}</small></td>`;
-    return heading(`${year==='all'?'歴代':year+'年'}のTOP${totalsRange}累積ランクイン`,detail)
+    return heading(`${year==='all'?'歴代':year+'年'}の${firstOnly?topLabel:'TOP'+totalsRange+'累積ランクイン'}`,detail)
       +table(['順位',songMode?'楽曲・アーティスト':'アーティスト',totalLabel,...(songMode?[]:['登場週']),topLabel,'最高'],
         rankedSlice(rows,metric).map((r,i)=>`<tr><td>${rankLabel(exportRows[i+1][0],i)}</td><td>${r.s?songButton(r.s):artistButton(r.name)}</td>${countCell(r.count,!bounded)}${songMode?'':`<td>${r.weeks}週</td>`}${countCell(r[topMetric],bounded)}<td>${r.best}位</td></tr>`))
       +(!rows.length?'<p class="stats-empty">この期間の記録はありません。</p>':'')+more(rows.length,bounded?5:3);
@@ -222,7 +223,7 @@
     const source=$('#statContent'),raw=exportRows.slice(1),boxCards=[...source.querySelectorAll('.stats-box-card')].map(el=>({name:el.querySelector('h4 .stat-link')?.textContent||el.querySelector('h4').textContent,total:el.querySelector('.stats-box-head p strong').textContent,svg:el.querySelector('svg').outerHTML,songs:[...el.querySelectorAll('[data-song-title]')].map(e=>({title:e.dataset.songTitle,color:e.dataset.songColor}))}));
     const liveLayout=layout,liveTab=tab,liveYear=year,liveScope=scopeCode,liveChart=chartCode,liveEntity=entity,liveThreshold=threshold,liveRun=$('#statRun').selectedOptions[0].textContent,scope=scopeLabel().replace(/総合/g,''),chart=dashboard.chartName.replace(/^Billboard Japan /i,''),context=$('#statContext').textContent.replace(/ \/ 出典：Billboard JAPAN$/,'').replace(/総合/g,'');
     const movementForRow=new Map(raw.map((row,i)=>[row,rankMovements[i]]));
-    const boundedTotals=liveTab==='totals'&&totalsRange!=='100';
+    const boundedTotals=liveTab==='totals'&&totalsRange!=='100',firstOnly=boundedTotals&&totalsRange==='1';
     const annual=liveTab==='years',streak=liveTab==='streaks',box=liveTab==='boxes',metric=annual?2:boundedTotals?5:3,accent=streak?({hot100:'#326d52',stsongs:'#006c9c',dlsongs:'#9a5934'})[liveChart]:({boys:'#006c9c',girls:'#a34d68',korean:'#886b00',combined:'#326d52',all:'#326d52'})[liveScope];
     const songTotal=liveTab==='totals'&&liveEntity==='song',resultUnit=streak||songTotal?'週':'回';
     const ranks=new Map();if(!box)raw.forEach((r,i)=>{const value=Number(r[metric]);if(!ranks.has(value))ranks.set(value,i+1);});
@@ -231,8 +232,8 @@
     const finalRank=box?boxCards.length:ranks.get(Number(rows.at(-1)?.[metric]))||0,titleRank=rows.length>=20?20:finalRank;
     linkedPage=Math.max(0,Math.min(linkedPage,pages.length-1));syncRecordState();const chosenPage=linkedPage;
     const pageStart=box?1:ranks.get(Number(pages[chosenPage][0]?.[metric]))||0,pageEnd=box?boxCards.length:ranks.get(Number(pages[chosenPage].at(-1)?.[metric]))||0;
-    const title=box?boxMode==='years'?`${yearArtist} 年別ランクイン推移`:`${liveYear}年 週別ランクイン ${boxMode==='custom'?'選択アーティスト':'TOP'+boxCards.length}`:streak?`TOP${liveThreshold} 連続週数`:annual?(liveYear==='all'?`単年登場回数 歴代TOP${titleRank}`:`${liveYear}年 主な実績 TOP${titleRank}`):`${liveYear==='all'?'歴代':liveYear+'年'} ${boundedTotals?'TOP'+totalsRange+' ':''}${songTotal?'累積登場週数':'累積登場数'} TOP${titleRank}`;
-    const subtitle=box?'1マス＝1曲×1週。曲が多い週は細いマスで横に折り返し。':streak?liveRun+' · 楽曲ごとの連続週数 · 同順位を含む':annual?'アーティスト×年の記録 · 同順位を含む':`${liveEntity==='artist'?'アーティスト':'楽曲'}ごとの累積ランクイン · 同順位を含む`;
+    const title=box?boxMode==='years'?`${yearArtist} 年別ランクイン推移`:`${liveYear}年 週別ランクイン ${boxMode==='custom'?'選択アーティスト':'TOP'+boxCards.length}`:streak?`TOP${liveThreshold} 連続週数`:annual?(liveYear==='all'?`単年登場回数 歴代TOP${titleRank}`:`${liveYear}年 主な実績 TOP${titleRank}`):`${liveYear==='all'?'歴代':liveYear+'年'} ${firstOnly?firstPlaceLabel(songTotal):(boundedTotals?'TOP'+totalsRange+' ':'')+(songTotal?'累積登場週数':'累積登場数')} TOP${titleRank}`;
+    const subtitle=box?'1マス＝1曲×1週。曲が多い週は細いマスで横に折り返し。':streak?liveRun+' · 楽曲ごとの連続週数 · 同順位を含む':annual?'アーティスト×年の記録 · 同順位を含む':`${liveEntity==='artist'?'アーティスト':'楽曲'}ごとの${firstOnly?'首位獲得':'累積ランクイン'} · 同順位を含む`;
     linkedPayload=null;
     if(box&&!boxCards.length){source.innerHTML='<p class="stats-empty">上の入力欄からアーティストを追加してください。</p>';return;}
     source.innerHTML='<div class="linked-record-head"><div><h3>'+escape(title)+'</h3><p>上部の分類・チャートと、この画面の条件に連動します。'+(!box?' TOP20・同順位を含み、1枚25件まで。26件目以降は2枚目に掲載します。画像は3：4です。':'')+(box?' 縦1列のPNGとして保存できます。':'')+'</p></div><span class="linked-record-status">画像を生成中…</span></div><div id="linkedRecordPreview" class="linked-record-preview"></div><div id="linkedRecordActions" class="record-image-actions"></div><p class="stats-footnote">サイトと同じ集計結果から作成。条件の変更は画像と集計結果に反映されます。</p>';
@@ -287,8 +288,8 @@
         if(!streak){
           ctx.strokeStyle='#d2d2d7';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(96,385);ctx.lineTo(W-96,385);ctx.stroke();
         }
-        text('順位',111,headingY,21,'#6e6e73');text(streak||liveEntity==='song'&&!annual?'楽曲 / アーティスト':liveScope==='all'?'アーティスト':'グループ名',216,headingY,21,'#6e6e73');text(streak?'連続期間':annual?'年':'補足',948,headingY,21,'#6e6e73');text(streak?'連続週数':annual?'単年の累積登場回数':boundedTotals?('TOP'+totalsRange+(songTotal?'登場週数':'登場数')):songTotal?'累積登場週数':'累積登場数',barX,headingY,21,'#6e6e73');
-        const maximum=Math.max(1,...allRows.map(r=>Number(r[metric]))),axis=Math.ceil(maximum/(streak?10:50))*(streak?10:50),tint=streak?({hot100:'#e7f2eb',stsongs:'#e9f3fb',dlsongs:'#faece5'})[liveChart]:({boys:'#e9f3fb',girls:'#f9ebf0',korean:'#fff5cc',combined:'#e7f2eb',all:'#e7f2eb'})[liveScope];
+        text('順位',111,headingY,21,'#6e6e73');text(streak||liveEntity==='song'&&!annual?'楽曲 / アーティスト':liveScope==='all'?'アーティスト':'グループ名',216,headingY,21,'#6e6e73');text(streak?'連続期間':annual?'年':'補足',948,headingY,21,'#6e6e73');text(streak?'連続週数':annual?'単年の累積登場回数':firstOnly?firstPlaceLabel(songTotal):boundedTotals?('TOP'+totalsRange+(songTotal?'登場週数':'登場数')):songTotal?'累積登場週数':'累積登場数',barX,headingY,21,'#6e6e73');
+        const maximum=Math.max(1,...allRows.map(r=>Number(r[metric]))),step=firstOnly?1:streak?10:50,axis=Math.ceil(maximum/step)*step,tint=streak?({hot100:'#e7f2eb',stsongs:'#e9f3fb',dlsongs:'#faece5'})[liveChart]:({boys:'#e9f3fb',girls:'#f9ebf0',korean:'#fff5cc',combined:'#e7f2eb',all:'#e7f2eb'})[liveScope];
         rows.forEach((r,i)=>{const y=tableTop+i*rowHeight,value=Number(r[metric]),highlight=streak?r[6]==='はい':annual?liveYear==='all'&&r[0]===String(model.latest).slice(0,4):rankFirst(r);
           if(highlight||i%2===0)round(96,y,1608,rowHeight-4,highlight?tint:'#f7f7f9',14);
           const rank=ranks.get(value);text(String(rank),115,y+(rowHeight-32)/2,29,'#6e6e73',true);drawRankArrow(ctx,movementForRow.get(r),205,y+rowHeight/2,21);
