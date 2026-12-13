@@ -255,7 +255,7 @@
     const allRows=rows,images=[];const rankFirst=r=>Number(r[metric])===Number(allRows[0]?.[metric]);
     for(const [pageIndex,rows]of pages.entries()){
       if(pageIndex!==chosenPage)continue;
-      const canvas=document.createElement('canvas'),W=1800,tableTop=streak?540:430,rowHeight=box?80:Math.floor((2140-tableTop)/Math.max(20,rows.length)),H=box?(compactBoxes?2400:Math.max(900,nextBoxY+170)):2400;canvas.width=W;canvas.height=H;canvas.id=pageIndex?'linkedRecordCanvas'+(pageIndex+1):'linkedRecordCanvas';canvas.dataset.page=String(pageIndex+1);canvas.dataset.pages=String(pages.length);canvas.setAttribute('aria-label',scope+' / '+title);canvas.dataset.rows=JSON.stringify(rows);canvas.dataset.recordScope=liveScope;canvas.dataset.recordChart=liveChart;canvas.dataset.year=liveYear;canvas.dataset.tab=liveTab;canvas.dataset.columns='1';if(!box){canvas.dataset.aspectRatio='3:4';canvas.dataset.layout='table';}canvas.dataset.legendSongs=JSON.stringify(boxCards.map(b=>({name:b.name,songs:b.songs})));canvas.dataset.boxLayout=JSON.stringify(boxCards.map(b=>({y:b.y,height:b.height}))); canvas.dataset.artistOrder=JSON.stringify(boxCards.map((b,i)=>({name:b.name,column:1,row:i+1})));
+      const canvas=document.createElement('canvas'),W=1800,tableTop=430,rowHeight=box?80:Math.floor((2140-tableTop)/Math.max(20,rows.length)),H=box?(compactBoxes?2400:Math.max(900,nextBoxY+170)):2400;canvas.width=W;canvas.height=H;canvas.id=pageIndex?'linkedRecordCanvas'+(pageIndex+1):'linkedRecordCanvas';canvas.dataset.page=String(pageIndex+1);canvas.dataset.pages=String(pages.length);canvas.setAttribute('aria-label',scope+' / '+title);canvas.dataset.rows=JSON.stringify(rows);canvas.dataset.recordScope=liveScope;canvas.dataset.recordChart=liveChart;canvas.dataset.year=liveYear;canvas.dataset.tab=liveTab;canvas.dataset.columns='1';if(!box){canvas.dataset.aspectRatio='3:4';canvas.dataset.layout='table';}canvas.dataset.legendSongs=JSON.stringify(boxCards.map(b=>({name:b.name,songs:b.songs})));canvas.dataset.boxLayout=JSON.stringify(boxCards.map(b=>({y:b.y,height:b.height}))); canvas.dataset.artistOrder=JSON.stringify(boxCards.map((b,i)=>({name:b.name,column:1,row:i+1})));
       const ctx=canvas.getContext('2d'),font='Meiryo,"Yu Gothic UI",sans-serif';
       function text(value,x,y,size=28,color='#1d1d1f',bold=false,max=1500){ctx.font=`${bold?650:400} ${size}px ${font}`;while(ctx.measureText(String(value)).width>max&&size>18){size--;ctx.font=`${bold?650:400} ${size}px ${font}`;}let label=String(value);if(ctx.measureText(label).width>max){while(label.length&&ctx.measureText(label+'…').width>max)label=label.slice(0,-1);label+='…';}ctx.fillStyle=color;ctx.textAlign='left';ctx.fillText(label,x,y);}
       function rightText(value,x,y,size=28,color='#1d1d1f',bold=false){ctx.font=`${bold?700:400} ${size}px Arial,${font}`;ctx.fillStyle=color;ctx.textAlign='right';ctx.fillText(String(value),x,y);ctx.textAlign='left';}
@@ -278,25 +278,33 @@
       }else{
         const displayName=(name,y)=>name==='三代目 J SOUL BROTHERS from EXILE TRIBE'?'三代目 J SOUL BROTHERS':name==='GENERATIONS from EXILE TRIBE'?'GENERATIONS':name==='THE RAMPAGE from EXILE TRIBE'?'THE RAMPAGE':name==='櫻坂46'&&Number(y)<2020?'欅坂46（現・櫻坂46）':name==='日向坂46'&&Number(y)<2019?'けやき坂46（現・日向坂46）':name;
         const barX=annual?1080:1240,barW=annual?443:283,headingY=tableTop-35;
-        if(streak){
-          const winner=allRows[0];
-          round(96,400,1608,78,'#f5f5f7',20);text('最長記録',121,422,24,'#6e6e73');
-          if(winner){text(winner[1],284,418,33,'#1d1d1f',true,650);rightText(Number(winner[metric]).toLocaleString()+resultUnit,1160,414,41,accent,true);rightText('掲載曲の継続中 '+rows.filter(r=>r[6]==='はい').length+'曲',1675,427,25,accent,true);}else text('該当する記録はありません',284,418,30,'#6e6e73');
-        }else if(!rows.length){
-          text('該当する記録はありません',111,tableTop+16,30,'#6e6e73');
-        }
-        if(!streak){
-          ctx.strokeStyle='#d2d2d7';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(96,385);ctx.lineTo(W-96,385);ctx.stroke();
-        }
+        if(!rows.length)text('該当する記録はありません',111,tableTop+16,30,'#6e6e73');
+        ctx.strokeStyle='#d2d2d7';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(96,385);ctx.lineTo(W-96,385);ctx.stroke();
         text('順位',111,headingY,21,'#6e6e73');text(streak||liveEntity==='song'&&!annual?'楽曲 / アーティスト':liveScope==='all'?'アーティスト':'グループ名',216,headingY,21,'#6e6e73');text(streak?'連続期間':annual?'年':'補足',948,headingY,21,'#6e6e73');text(streak?'連続週数':annual?'単年の累積登場回数':firstOnly?firstPlaceLabel(songTotal):boundedTotals?('TOP'+totalsRange+(songTotal?'登場週数':'登場数')):songTotal?'累積登場週数':'累積登場数',barX,headingY,21,'#6e6e73');
         const maximum=Math.max(1,...allRows.map(r=>Number(r[metric]))),step=firstOnly?1:streak?10:50,axis=Math.ceil(maximum/step)*step,tint=streak?({hot100:'#e7f2eb',stsongs:'#e9f3fb',dlsongs:'#faece5'})[liveChart]:({boys:'#e9f3fb',girls:'#f9ebf0',korean:'#fff5cc',combined:'#e7f2eb',all:'#e7f2eb'})[liveScope];
         rows.forEach((r,i)=>{const y=tableTop+i*rowHeight,value=Number(r[metric]),highlight=streak?r[6]==='はい':annual?liveYear==='all'&&r[0]===String(model.latest).slice(0,4):rankFirst(r);
           if(highlight||i%2===0)round(96,y,1608,rowHeight-4,highlight?tint:'#f7f7f9',14);
           const rank=ranks.get(value);text(String(rank),115,y+(rowHeight-32)/2,29,'#6e6e73',true);drawRankArrow(ctx,movementForRow.get(r),205,y+rowHeight/2,21);
           const art=rowArtwork(r),artSize=Math.min(56,rowHeight-12),hasArt=artwork?.paint(ctx,art,216,y+(rowHeight-artSize)/2,artSize),nameX=hasArt?288:216;
-          const twoLines=streak||!annual&&liveEntity==='song';
-          text(annual?displayName(r[1],r[0]):r[1],nameX,y+(twoLines?(rowHeight<72?5:8):(rowHeight-36)/2),annual?32:rowHeight<72?27:30,'#1d1d1f',true,annual?920-nameX:912-nameX);
-          if(twoLines)text(r[2],nameX,y+(rowHeight<72?37:46),rowHeight<72?18:20,'#6e6e73',false,912-nameX);
+          const hasArtist=streak||!annual&&liveEntity==='song',nameWidth=(annual?920:912)-nameX;
+          const name=annual?displayName(r[1],r[0]):r[1],nameSize=annual?32:rowHeight<72?27:30;
+          const fit=window.RecordJacketGrid?.fitLines;
+          let caption=fit?.(ctx,name,nameWidth,{size:nameSize,maxLines:1,minSize:hasArtist?22:24,bold:true});
+          if(caption?.lines.some(line=>ctx.measureText(line).width>nameWidth))caption=fit(ctx,name,nameWidth,{size:hasArtist?22:26,minSize:19,bold:true});
+          if(caption){
+            const step=caption.size+2,artistSize=rowHeight<72?17:19;
+            const labelY=y+Math.max(3,(rowHeight-caption.lines.length*step-(hasArtist?artistSize+1:0))/2);
+            ctx.fillStyle='#1d1d1f';ctx.font=`700 ${caption.size}px ${font}`;
+            caption.lines.forEach((line,j)=>ctx.fillText(line,nameX,labelY+j*step,nameWidth));
+            if(hasArtist){
+              const artist=fit(ctx,r[2],nameWidth,{size:artistSize,minSize:14,maxLines:1});
+              ctx.fillStyle='#6e6e73';ctx.font=`400 ${artist.size}px ${font}`;
+              artist.lines.forEach(line=>ctx.fillText(line,nameX,labelY+caption.lines.length*step,nameWidth));
+            }
+          }else{
+            text(name,nameX,y+(hasArtist?5:(rowHeight-36)/2),nameSize,'#1d1d1f',true,nameWidth);
+            if(hasArtist)text(r[2],nameX,y+38,19,'#6e6e73',false,nameWidth);
+          }
           if(streak){text(r[4].replaceAll('-','.'),948,y+(rowHeight<72?6:10),rowHeight<72?21:23,'#6e6e73');text(r[6]==='はい'?'— 継続中':'— '+r[5].replaceAll('-','.'),948,y+(rowHeight<72?35:42),rowHeight<72?21:23,highlight?accent:'#6e6e73',highlight);}else if(annual){text(r[0],927,y+(rowHeight-36)/2,34,highlight?accent:'#6e6e73',highlight);}else text(boundedTotals?'TOP100 '+r[3]+resultUnit:songTotal?'TOP10 '+r[5]+'週':r[4]+'週 / TOP10 '+r[5]+'回',948,y+24,22,'#6e6e73',false,275);
           const barHeight=rowHeight<72?20:24,barY=y+(rowHeight-barHeight)/2;round(barX,barY,barW,barHeight,'#e7e7ec',12);round(barX,barY,Math.max(2,barW*value/axis),barHeight,highlight?accent:'#acb1b5',12);rightText(value.toLocaleString(),1660,y+(rowHeight-46)/2,42,highlight?accent:'#1d1d1f',true);rightText(resultUnit,1692,y+(rowHeight-22)/2,18,'#6e6e73');
         });

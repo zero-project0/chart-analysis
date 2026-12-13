@@ -1,18 +1,47 @@
 /* Visual records share the table's TOP20 selection, ties and 25-item pagination. */
 (()=>{
  'use strict';
+ const font='Meiryo,"Yu Gothic UI",sans-serif';
+ function fitLines(ctx,value,width,{size,minSize=size,maxLines=2,bold=false}){
+  const weight=bold?700:400;
+  let lines;
+  for(;size>=minSize;size--){
+   ctx.font=`${weight} ${size}px ${font}`;
+   lines=[];
+   let line='';
+   for(const letter of String(value??'').trim()){
+    if(line&&ctx.measureText(line+letter).width>width){
+     const space=line.lastIndexOf(' ');
+     if(space>0&&ctx.measureText(line.slice(0,space)).width>=width*.6){
+      lines.push(line.slice(0,space+1));line=line.slice(space+1);
+     }else{lines.push(line);line='';}
+    }
+    if(!line&&lines.length&&letter===' ')lines[lines.length-1]+=letter;
+    else line+=letter;
+   }
+   if(line)lines.push(line);
+   if(lines.length<=maxLines)return{lines:lines.map(line=>line.trimEnd()),size};
+  }
+  return{lines:[...lines.slice(0,maxLines-1),lines.slice(maxLines-1).join('')].map(line=>line.trimEnd()),size:minSize};
+ }
  function draw(o){
   const {canvas,rows,metric,ranks,annual,streak,liveEntity,liveYear,liveScope,chart,title,model,context,accent,pageIndex,pages,rowArtwork,artwork,resultUnit,movementForRow,drawRankArrow}=o;
-  const header=document.createElement('canvas');header.width=canvas.width;header.height=streak?490:400;header.getContext('2d').drawImage(canvas,0,0);
-  const W=1800,H=2400,cols=5,left=96,pitch=1608/cols,compact=rows.length>20,start=compact?(streak?288:262):(streak?535:425),nRows=compact?5:4,rowHeight=(2220-start)/nRows;
+  const header=document.createElement('canvas');header.width=canvas.width;header.height=390;header.getContext('2d').drawImage(canvas,0,0);
+  const W=1800,H=2400,cols=5,left=96,pitch=1608/cols,compact=rows.length>20,start=compact?262:425,nRows=compact?5:4,rowHeight=(2220-start)/nRows;
   const frameInset=6,frameTop=10,frameBottom=14,framePadding=10;
-  const titleOffset=compact?58:60,labelOffset=compact?89:92,titleSize=compact?25:24,labelSize=compact?20:21;
-  const periodOffset=compact?24:27,periodSize=compact?17:18;
-  const textHeight=labelOffset+(streak?periodOffset+periodSize:labelSize)+5;
+  const titleOffset=compact?55:58,titleSize=compact?24:25,labelSize=compact?19:21;
+  const titleStep=titleSize+2,labelStep=labelSize+2,periodSize=compact?17:18,captionWidth=270;
+  canvas.width=W;canvas.height=H;Object.assign(canvas.dataset,{columns:String(cols),layout:'visual',aspectRatio:'3:4',headerStyle:compact?'compact':'original'});
+  const ctx=canvas.getContext('2d'),ink='#1d1d1f',muted='#697078';ctx.textBaseline='top';
+  const captions=rows.map(r=>{
+   let name=String(r[1]||'');if(!annual&&name.startsWith('Yes! 東京 (feat.'))name='Yes! 東京';if(!annual&&name==='罪と罰と雨とキス (佐野勇斗&吉田仁人)')name='罪と罰と雨とキス';
+   const sub=annual?String(r[0])+'年':liveEntity==='artist'&&!streak?'登場 '+r[4]+'週':r[2];
+   const title=fitLines(ctx,name,captionWidth,{size:titleSize,minSize:18,maxLines:3,bold:true}),label=fitLines(ctx,sub,captionWidth,{size:labelSize,minSize:17,bold:annual});
+   return {title,label,height:title.lines.length*titleStep+label.lines.length*labelStep+(streak?periodSize+4:0)};
+  });
+  const textHeight=titleOffset+Math.max(0,...captions.map(c=>c.height))+3;
   const imageSize=Math.min(296,Math.floor(rowHeight-frameBottom-framePadding-textHeight));
   const imageInset=(pitch-imageSize)/2;
-  canvas.width=W;canvas.height=H;Object.assign(canvas.dataset,{columns:String(cols),layout:'visual',aspectRatio:'3:4',headerStyle:compact?'compact':'original'});
-  const ctx=canvas.getContext('2d'),font='Meiryo,"Yu Gothic UI",sans-serif',ink='#1d1d1f',muted='#697078';ctx.textBaseline='top';
   ctx.fillStyle='#f5f5f7';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(48,38,W-96,H-86,38);ctx.fill();ctx.strokeStyle='#e1e1e6';ctx.lineWidth=1;ctx.stroke();
   function text(value,x,y,size=24,color=ink,bold=true,max=1608,minSize=size){
    const original=String(value??'');
@@ -29,15 +58,8 @@
    text('Billboard JAPAN / '+chart,left,61,26,ink);right(model.latest.replaceAll('-','.'),1704,66,21,muted);
    text(({boys:'ボーイズグループ',girls:'ガールズグループ',korean:'K-POPグループ',combined:'ボーイズ＆ガールズグループ',all:'全アーティスト'})[liveScope],left,111,32,accent);
    text(title,left,154,43,ink,true,1608);
-   if(streak){
-    round(left,216,1608,43,'#f5f5f7',10);
-    const winner=o.allRows[0],name=winner?.[1]||'該当する記録はありません',value=winner?Number(winner[metric]).toLocaleString()+resultUnit:'';
-    text('最長記録　'+name,left+15,227,20,ink,true,1060);right(value,1260,225,26,accent);
-    right((pageIndex+1)+' / '+pages.length+'枚',1685,230,19,muted);
-   }else{
-    if(pages.length>1)right((pageIndex+1)+' / '+pages.length+'枚',1704,202,19,muted);
-    ctx.strokeStyle='#d2d2d7';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(left,230);ctx.lineTo(W-left,230);ctx.stroke();
-   }
+   if(pages.length>1)right((pageIndex+1)+' / '+pages.length+'枚',1704,202,19,muted);
+   ctx.strokeStyle='#d2d2d7';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(left,230);ctx.lineTo(W-left,230);ctx.stroke();
   }
   const bounds=[];
   rows.forEach((r,i)=>{
@@ -60,12 +82,14 @@
    ctx.fillText(rankText,rightEdge,bottom);ctx.restore();ctx.textBaseline='top';ctx.textAlign='left';
    drawRankArrow(ctx,movementForRow.get(r),rightEdge-Math.max(rankInk.width,rankInk.actualBoundingBoxLeft)-12,bottom-13,compact?25:30);
    ctx.font=`700 ${compact?32:33}px Arial`;ctx.fillStyle=color;const number=value.toLocaleString();ctx.fillText(number,x,y+imageSize+(compact?10:14));const numberW=ctx.measureText(number).width;text(resultUnit,x+numberW+5,y+imageSize+(compact?23:26),compact?18:19,color,true,32);
-   let name=String(r[1]||'');if(!annual&&name.startsWith('Yes! 東京 (feat.'))name='Yes! 東京';if(!annual&&name==='罪と罰と雨とキス (佐野勇斗&吉田仁人)')name='罪と罰と雨とキス';
-   const titleY=y+imageSize+titleOffset,labelY=y+imageSize+labelOffset;
-   text(name,x,titleY,titleSize,ink,true,imageSize,compact?18:titleSize);
-   text(annual?String(r[0])+'年':liveEntity==='artist'&&!streak?'登場 '+r[4]+'週':r[2],x,labelY,labelSize,annual?color:muted,annual,imageSize);
-   let lastY=labelY+labelSize;
-   if(streak){const ongoing=r[6]==='はい',period=String(r[4]).replaceAll('-','.')+' — '+(ongoing?'継続中':String(r[5]).replaceAll('-','.'));text(period,x,labelY+periodOffset,periodSize,ongoing?accent:muted,ongoing,imageSize);lastY=labelY+periodOffset+periodSize;}
+   const {title,label,height}=captions[i],titleY=y+imageSize+titleOffset,labelY=titleY+title.lines.length*titleStep;
+   const captionX=Math.min(x,frame.x+frame.w-framePadding-captionWidth);
+   ctx.font=`700 ${title.size}px ${font}`;ctx.fillStyle=ink;
+   title.lines.forEach((line,j)=>ctx.fillText(line,captionX,titleY+j*titleStep,captionWidth));
+   ctx.font=`${annual?700:400} ${label.size}px ${font}`;ctx.fillStyle=annual?color:muted;
+   label.lines.forEach((line,j)=>ctx.fillText(line,captionX,labelY+j*labelStep,captionWidth));
+   const lastY=titleY+height;
+   if(streak){const ongoing=r[6]==='はい',period=String(r[4]).replaceAll('-','.')+' — '+(ongoing?'継続中':String(r[5]).replaceAll('-','.'));text(period,captionX,lastY-periodSize,periodSize,ongoing?accent:muted,ongoing,captionWidth,15);}
    bounds.push({rank,x,y,size:imageSize,cellX,cellWidth:pitch,bottom:lastY,rowBottom:start+(Math.floor(i/cols)+1)*rowHeight,ongoing:streak&&r[6]==='はい',highlighted:Boolean(highlighted),rankColor,frame});
   });
   canvas.dataset.cardBounds=JSON.stringify(bounds);
@@ -76,5 +100,5 @@
   window.drawImageSignature(ctx,{right:left,bottom:82,font:'400 20px '+font,color:muted});
   if(!rows.length)text('該当する記録はありません',left,start+70,30,muted);
  }
- window.RecordJacketGrid={draw};
+ window.RecordJacketGrid={draw,fitLines};
 })();
