@@ -316,7 +316,7 @@
     if (cached?.width === width && cached.height === height) return cached;
 
     // Blur a reduced copy so the background also works without Canvas filters.
-    const scale = 16, padding = 5, shift = 3;
+    const scale = 12, padding = 6, shift = 3;
     const innerWidth = Math.ceil(width / scale), innerHeight = Math.ceil(height / scale);
     const createLayer = () => {
       const layer = document.createElement('canvas');
