@@ -16,6 +16,7 @@
   const types = {SINGLE: 'シングル', EP: 'EP', ALBUM: 'アルバム', COMPILATION: 'コンピレーション'};
   const dashboards = new Map();
   const artwork = new Map();
+  const posterBackgrounds = new WeakMap();
   const params = new URLSearchParams(location.search);
   const canvas = $('reviewCanvas');
   const ctx = canvas.getContext('2d');
@@ -310,6 +311,40 @@
     redrawPhoto(values);
   }
 
+  function posterBackground(portrait, width, height) {
+    const cached = posterBackgrounds.get(portrait);
+    if (cached?.width === width && cached.height === height) return cached;
+
+    // Blur a reduced copy so the background also works without Canvas filters.
+    const scale = 16, padding = 5, shift = 3;
+    const innerWidth = Math.ceil(width / scale), innerHeight = Math.ceil(height / scale);
+    const createLayer = () => {
+      const layer = document.createElement('canvas');
+      layer.width = innerWidth + 2 * padding;
+      layer.height = innerHeight + 2 * padding;
+      return layer.getContext('2d');
+    };
+    const source = createLayer();
+    const cover = Math.max(source.canvas.width / portrait.naturalWidth, source.canvas.height / portrait.naturalHeight);
+    const coverWidth = portrait.naturalWidth * cover, coverHeight = portrait.naturalHeight * cover;
+    source.imageSmoothingQuality = 'high';
+    source.drawImage(portrait, (source.canvas.width - coverWidth) / 2, (source.canvas.height - coverHeight) / 2,
+      coverWidth, coverHeight);
+    const blur = (image, dx, dy) => {
+      const layer = createLayer();
+      layer.drawImage(image, 0, 0);
+      layer.globalAlpha = 1 / 3;
+      layer.drawImage(image, -dx, -dy);
+      layer.globalAlpha = 1 / 4;
+      layer.drawImage(image, dx, dy);
+      return layer.canvas;
+    };
+    const image = blur(blur(source.canvas, shift, 0), 0, shift);
+    const background = {image, padding, innerWidth, innerHeight, width, height};
+    posterBackgrounds.set(portrait, background);
+    return background;
+  }
+
   function drawPosterHeader(group, year, cutoff, portrait, totals, placements, bottom, photo = photoDefaults) {
     const navy = '#101c30', lime = '#e5fa9a';
     const x = 40, y = 28, width = 1120, height = bottom - y - 13;
@@ -318,11 +353,10 @@
     if (portrait) {
       ctx.save();
       ctx.clip();
-      const cover = Math.max((width + 144) / portrait.naturalWidth, (height + 144) / portrait.naturalHeight);
-      const coverWidth = portrait.naturalWidth * cover, coverHeight = portrait.naturalHeight * cover;
-      ctx.filter = 'blur(32px) brightness(.67)';
-      ctx.drawImage(portrait, x + (width - coverWidth) / 2, y + (height - coverHeight) / 2, coverWidth, coverHeight);
-      ctx.filter = 'none';
+      const {image, padding, innerWidth, innerHeight} = posterBackground(portrait, width, height);
+      ctx.drawImage(image, padding, padding, innerWidth, innerHeight, x, y, width, height);
+      ctx.fillStyle = 'rgba(0,0,0,.33)';
+      ctx.fillRect(x, y, width, height);
 
       const [horizontal, vertical, zoom] = photo;
       const fittedWidth = Math.min(width, height * portrait.naturalWidth / portrait.naturalHeight);
