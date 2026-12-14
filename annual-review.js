@@ -311,35 +311,51 @@
     redrawPhoto(values);
   }
 
+  function gaussianPass(input, output, width, height, weights, vertical) {
+    const radius = (weights.length - 1) / 2;
+    const stride = vertical ? width * 4 : 4;
+    const top = vertical ? radius : 0;
+    for (let y = top; y < height - top; y++) {
+      for (let x = radius; x < width - radius; x++) {
+        const pixel = (y * width + x) * 4;
+        for (let channel = 0; channel < 3; channel++) {
+          const index = pixel + channel;
+          let value = 0;
+          for (let offset = -radius; offset <= radius; offset++) {
+            value += input[index + offset * stride] * weights[offset + radius];
+          }
+          output[index] = value;
+        }
+      }
+    }
+  }
+
   function posterBackground(portrait, width, height) {
     const cached = posterBackgrounds.get(portrait);
     if (cached?.width === width && cached.height === height) return cached;
 
-    // Blur a reduced copy so the background also works without Canvas filters.
-    const scale = 12, padding = 6, shift = 3;
+    // A Gaussian blur on a quarter-size copy keeps the save canvas independent of Canvas filters.
+    const scale = 4, sigma = 4, radius = sigma * 3, padding = radius + 1;
     const innerWidth = Math.ceil(width / scale), innerHeight = Math.ceil(height / scale);
-    const createLayer = () => {
-      const layer = document.createElement('canvas');
-      layer.width = innerWidth + 2 * padding;
-      layer.height = innerHeight + 2 * padding;
-      return layer.getContext('2d');
-    };
-    const source = createLayer();
-    const cover = Math.max(source.canvas.width / portrait.naturalWidth, source.canvas.height / portrait.naturalHeight);
+    const image = document.createElement('canvas');
+    image.width = innerWidth + 2 * padding;
+    image.height = innerHeight + 2 * padding;
+    const source = image.getContext('2d');
+    const cover = Math.max(image.width / portrait.naturalWidth, image.height / portrait.naturalHeight);
     const coverWidth = portrait.naturalWidth * cover, coverHeight = portrait.naturalHeight * cover;
+    source.fillStyle = '#101c30';
+    source.fillRect(0, 0, image.width, image.height);
     source.imageSmoothingQuality = 'high';
-    source.drawImage(portrait, (source.canvas.width - coverWidth) / 2, (source.canvas.height - coverHeight) / 2,
-      coverWidth, coverHeight);
-    const blur = (image, dx, dy) => {
-      const layer = createLayer();
-      layer.drawImage(image, 0, 0);
-      layer.globalAlpha = 1 / 3;
-      layer.drawImage(image, -dx, -dy);
-      layer.globalAlpha = 1 / 4;
-      layer.drawImage(image, dx, dy);
-      return layer.canvas;
-    };
-    const image = blur(blur(source.canvas, shift, 0), 0, shift);
+    source.drawImage(portrait, (image.width - coverWidth) / 2, (image.height - coverHeight) / 2, coverWidth, coverHeight);
+
+    const pixels = source.getImageData(0, 0, image.width, image.height);
+    const horizontal = new Float32Array(pixels.data.length);
+    const kernel = Array.from({length: 2 * radius + 1}, (_, i) => Math.exp(-0.5 * ((i - radius) / sigma) ** 2));
+    const weightSum = kernel.reduce((sum, weight) => sum + weight, 0);
+    const weights = kernel.map(weight => weight / weightSum);
+    gaussianPass(pixels.data, horizontal, image.width, image.height, weights, false);
+    gaussianPass(horizontal, pixels.data, image.width, image.height, weights, true);
+    source.putImageData(pixels, 0, 0);
     const background = {image, padding, innerWidth, innerHeight, width, height};
     posterBackgrounds.set(portrait, background);
     return background;
@@ -355,8 +371,6 @@
       ctx.clip();
       const {image, padding, innerWidth, innerHeight} = posterBackground(portrait, width, height);
       ctx.drawImage(image, padding, padding, innerWidth, innerHeight, x, y, width, height);
-      ctx.fillStyle = 'rgba(0,0,0,.33)';
-      ctx.fillRect(x, y, width, height);
 
       const [horizontal, vertical, zoom] = photo;
       const fittedWidth = Math.min(width, height * portrait.naturalWidth / portrait.naturalHeight);
