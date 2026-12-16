@@ -76897,6 +76897,138 @@
       "sourceImage": "https://i.scdn.co/image/ab67616d0000b2737e55201cf3362784e618134c",
       "verification": "matching Spotify artist and official release link",
       "verifiedAt": "2026-12-12"
+    },
+    {
+      "artist": "KEY TO LIT",
+      "title": "KEY TERUYA2 〜キテルヤツ〜",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=21",
+      "sourceImage": "https://www.billboard-japan.com/scale/jackets/00000168/202x_P2_H9013785W.JPG",
+      "image": "jacket-assets/releases/da400c8759c16469d626fdde.jpg",
+      "album": "KEY TERUYA2 〜キテルヤツ〜",
+      "uri": "billboard-cover:jacket-assets/releases/da400c8759c16469d626fdde.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=21",
+      "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "NMB48",
+      "title": "人生 味変や!",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=21",
+      "sourceImage": "https://www.billboard-japan.com/scale/jackets/00000168/202x_P2_G4902280W.JPG",
+      "image": "jacket-assets/releases/2715a88d861b35062d86ad05.jpg",
+      "album": "人生 味変や!",
+      "uri": "billboard-cover:jacket-assets/releases/2715a88d861b35062d86ad05.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=21",
+      "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "不破湊",
+      "title": "LOVE緊急事態",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=21",
+      "sourceImage": "https://www.billboard-japan.com/scale/rankinfo/00000309/202x_image309662.jpg",
+      "image": "jacket-assets/releases/186dc9a7c15ea73e5603ecc2.jpg",
+      "album": "LOVE緊急事態",
+      "uri": "billboard-cover:jacket-assets/releases/186dc9a7c15ea73e5603ecc2.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=21",
+      "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "Ayumu Imazu",
+      "title": "告白",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=21",
+      "sourceImage": "https://www.billboard-japan.com/scale/rankinfo/00000307/202x_image307347.jpg",
+      "image": "jacket-assets/releases/075b48c4ff201c0cc25489c9.jpg",
+      "album": "告白",
+      "uri": "billboard-cover:jacket-assets/releases/075b48c4ff201c0cc25489c9.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=21",
+      "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "SixTONES",
+      "title": "バディーズ",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=21",
+      "sourceImage": "https://www.billboard-japan.com/scale/rankinfo/00000309/202x_image309663.jpg",
+      "image": "jacket-assets/releases/d27a65cdb4ffb7bfbda4e956.jpg",
+      "album": "バディーズ",
+      "uri": "billboard-cover:jacket-assets/releases/d27a65cdb4ffb7bfbda4e956.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=21",
+      "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "KO1KEYZ",
+      "title": "Celebrate",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=21",
+      "sourceImage": "https://www.billboard-japan.com/scale/rankinfo/00000308/202x_image308818.jpg",
+      "image": "jacket-assets/releases/e3d714a3090c2579f429dc61.jpg",
+      "album": "Celebrate",
+      "uri": "billboard-cover:jacket-assets/releases/e3d714a3090c2579f429dc61.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=21",
+      "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "私立恵比寿中学",
+      "title": "スーパーブルー",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=21",
+      "sourceImage": "https://www.billboard-japan.com/scale/jackets/00000169/202x_P2_G4907129W.JPG",
+      "image": "jacket-assets/releases/5d35c2f055690b2ef14113fa.jpg",
+      "album": "スーパーブルー",
+      "uri": "billboard-cover:jacket-assets/releases/5d35c2f055690b2ef14113fa.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=21",
+      "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "SUPER★DRAGON",
+      "title": "STAR",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=21",
+      "sourceImage": "https://www.billboard-japan.com/scale/rankinfo/00000309/202x_image309668.jpg",
+      "image": "jacket-assets/releases/7d57a4bdefaa33e698becc8b.jpg",
+      "album": "STAR",
+      "uri": "billboard-cover:jacket-assets/releases/7d57a4bdefaa33e698becc8b.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=21",
+      "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "星街すいせい",
+      "title": "だって僕は",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=dlsongs&year=2026&month=12&day=21",
+      "sourceImage": "https://www.billboard-japan.com/scale/jackets/00000169/202x_P2_G4912468W.JPG",
+      "image": "jacket-assets/releases/a9f2c659695d6a79653b64ad.jpg",
+      "album": "だって僕は",
+      "uri": "billboard-cover:jacket-assets/releases/a9f2c659695d6a79653b64ad.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=dlsongs&year=2026&month=12&day=21",
+      "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "Hiromitsu Kitayama",
+      "title": "『1/∞』〜One Infinity〜",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=dlsongs&year=2026&month=12&day=21",
+      "sourceImage": "https://www.billboard-japan.com/scale/jackets/00000168/202x_P2_G4897806W.JPG",
+      "image": "jacket-assets/releases/a729d1a6ea56b03852170c28.jpg",
+      "album": "『1/∞』〜One Infinity〜",
+      "uri": "billboard-cover:jacket-assets/releases/a729d1a6ea56b03852170c28.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=dlsongs&year=2026&month=12&day=21",
+      "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "Aiobahn +81",
+      "title": "DEMON'S SHOT (feat. DEMONDICE)",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=dlsongs&year=2026&month=12&day=21",
+      "sourceImage": "https://www.billboard-japan.com/scale/rankinfo/00000294/202x_image294285.jpg",
+      "image": "jacket-assets/releases/1e3c00589f62833863c589ec.jpg",
+      "album": "DEMON'S SHOT (feat. DEMONDICE)",
+      "uri": "billboard-cover:jacket-assets/releases/1e3c00589f62833863c589ec.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=dlsongs&year=2026&month=12&day=21",
+      "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "≠ME",
+      "title": "君の青に成る",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=dlsongs&year=2026&month=12&day=21",
+      "sourceImage": "https://www.billboard-japan.com/scale/rankinfo/00000309/202x_image309669.jpg",
+      "image": "jacket-assets/releases/f0a6ffbe5a3b5d0847dd3f42.jpg",
+      "album": "君の青に成る",
+      "uri": "billboard-cover:jacket-assets/releases/f0a6ffbe5a3b5d0847dd3f42.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=dlsongs&year=2026&month=12&day=21",
+      "source": "Billboard JAPAN"
     }
   ]
 }

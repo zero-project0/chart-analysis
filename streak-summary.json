@@ -2,9 +2,9 @@
   "hot100": {
     "code": "hot100",
     "first": "2008-01-16",
-    "last": "2026-12-09",
-    "issues": 980,
-    "songs": 4419,
+    "last": "2026-12-16",
+    "issues": 981,
+    "songs": 4424,
     "displayed": [
       {
         "title": "Lemon",
@@ -272,9 +272,9 @@
   "stsongs": {
     "code": "stsongs",
     "first": "2017-10-04",
-    "last": "2026-12-09",
-    "issues": 480,
-    "songs": 480,
+    "last": "2026-12-16",
+    "issues": 481,
+    "songs": 481,
     "displayed": [
       {
         "title": "ライラック",
@@ -420,6 +420,19 @@
         "rank": 11
       },
       {
+        "title": "好きすぎて滅!",
+        "artist": "M!LK",
+        "weeks": 52,
+        "start": "2025-12-24",
+        "end": "2026-12-16",
+        "ongoing": true,
+        "begins_at_chart_start": false,
+        "total_top10_weeks": 55,
+        "best_rank_in_streak": 2,
+        "runs": 3,
+        "rank": 12
+      },
+      {
         "title": "Bling-Bang-Bang-Born",
         "artist": "Creepy Nuts",
         "weeks": 51,
@@ -430,20 +443,7 @@
         "total_top10_weeks": 51,
         "best_rank_in_streak": 1,
         "runs": 1,
-        "rank": 12
-      },
-      {
-        "title": "好きすぎて滅!",
-        "artist": "M!LK",
-        "weeks": 51,
-        "start": "2025-12-24",
-        "end": "2026-12-09",
-        "ongoing": true,
-        "begins_at_chart_start": false,
-        "total_top10_weeks": 54,
-        "best_rank_in_streak": 2,
-        "runs": 3,
-        "rank": 12
+        "rank": 13
       },
       {
         "title": "宿命",
@@ -542,9 +542,9 @@
   "dlsongs": {
     "code": "dlsongs",
     "first": "2017-10-04",
-    "last": "2026-12-09",
-    "issues": 480,
-    "songs": 1952,
+    "last": "2026-12-16",
+    "issues": 481,
+    "songs": 1958,
     "displayed": [
       {
         "title": "Lemon",
