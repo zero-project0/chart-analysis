@@ -153,18 +153,6 @@
       "sourceUrl": "https://music.apple.com/jp/album/period/6837140051"
     },
     {
-      "id": "apple:album:6841803078",
-      "date": "2026-12-14",
-      "source": "domestic_digital_store",
-      "sourceUrl": "https://music.apple.com/jp/album/white-love-single/6841803078"
-    },
-    {
-      "id": "apple:album:6843892870",
-      "date": "2026-12-14",
-      "source": "domestic_digital_store",
-      "sourceUrl": "https://music.apple.com/jp/album/white-love-korean-ver-single/6843892870"
-    },
-    {
       "id": "spotify:album:76DzkIZjyZX2SDfxvsVQFS",
       "date": "2026-12-16",
       "source": "official_japan_streaming_release",
@@ -195,7 +183,139 @@
       "sourceUrl": "https://icex.jp/vertical_calendar/2026/12"
     },
     {
-      "id": "apple:album:6839968294",
+      "id": "spotify:album:0WaEQ93ujik1fE7wV9AQEU",
+      "date": "2026-07-29",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://www.universal-music.co.jp/timelesz/news/2026-07-17/"
+    },
+    {
+      "id": "spotify:album:7Ki3941etyXLcskScwiXBV",
+      "date": "2026-03-23",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://www.universal-music.co.jp/king-and-prince/news/2026-03-10-2/"
+    },
+    {
+      "id": "spotify:album:3FYbZwVwbf93XrDmfUPvJv",
+      "date": "2026-03-25",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://www.universal-music.co.jp/king-and-prince/news/2026-03-25/"
+    },
+    {
+      "id": "spotify:album:2P85AehquD1yapP2BvFhcv",
+      "date": "2026-08-31",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://www.youtube.com/watch?v=5SFOoNLdlng"
+    },
+    {
+      "id": "spotify:album:1Mw7sHYTdXVD6ZgibkMIEQ",
+      "date": "2026-09-01",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://www.universal-music.co.jp/king-and-prince/news/2026-09-01/"
+    },
+    {
+      "id": "spotify:album:7sjLmC6Bq4SHxCZwRnJSCD",
+      "date": "2026-08-05",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://www.youtube.com/watch?v=PiHDtb1wDUY"
+    },
+    {
+      "id": "spotify:album:7L2BVNB2m8PrIbav80EwoD",
+      "date": "2026-08-26",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://www.qobuz.com/jp-ja/album/braze-enjin/nz3gwj43no1z2"
+    },
+    {
+      "id": "spotify:album:7GosBgij0r8amicLz11kZV",
+      "date": "2026-04-01",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://ini-official.com/news/detail/3901"
+    },
+    {
+      "id": "spotify:album:1y1ROIYZ2lxHtWwlGmkJX5",
+      "date": "2026-04-20",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://ini-official.com/news/detail/3965"
+    },
+    {
+      "id": "spotify:album:2mw5HgtbMr4tSrq5VEqbxC",
+      "date": "2026-06-10",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://cf.ini-official.com/news/detail/4171"
+    },
+    {
+      "id": "spotify:album:7Jl30Tq995b427KZddFOcj",
+      "date": "2026-07-01",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://ini-official.com/news/detail/4247"
+    },
+    {
+      "id": "spotify:album:3nVNNK8x7GHYuRB2vk0BnS",
+      "date": "2026-08-05",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://cf.ini-official.com/schedule/detail/4329"
+    },
+    {
+      "id": "spotify:album:67hbeVl1mgGPCAT5znbfoI",
+      "date": "2026-09-14",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://music.apple.com/jp/album/anthem-ep/6796662137"
+    },
+    {
+      "id": "spotify:album:52hyIH0DRT7soE0ngCTKoB",
+      "date": "2026-10-07",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://music.apple.com/jp/album/ko1keyz-ep/6799816951"
+    },
+    {
+      "id": "spotify:album:5HbBxDomPqDFrJSz4vD3Hq",
+      "date": "2026-08-01",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://www.andteam-official.jp/discography"
+    },
+    {
+      "id": "spotify:album:4VVbl9I5YkNdIh9UaTUXsd",
+      "date": "2026-09-22",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://www.andteam-official.jp/discography"
+    },
+    {
+      "id": "spotify:album:6cynLZBj3R0hHlHT2HUFn9",
+      "date": "2026-10-12",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://ini-official.com/news/detail/4494"
+    },
+    {
+      "id": "spotify:album:4JxcTPRTtXvHSlbn4WApzb",
+      "date": "2026-10-12",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://ini-official.com/news/detail/4494"
+    },
+    {
+      "id": "spotify:album:5FRM3JyiQDUIDUkyoAaUxt",
+      "date": "2026-10-12",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://ini-official.com/news/detail/4494"
+    },
+    {
+      "id": "spotify:album:5vGAWp87LrjxEpvihtWDyJ",
+      "date": "2026-10-12",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://ini-official.com/news/detail/4494"
+    },
+    {
+      "id": "spotify:album:7Gr7krN2DoBOXdr9X6Fier",
+      "date": "2026-12-14",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://music.apple.com/jp/album/white-love-single/6841803078"
+    },
+    {
+      "id": "spotify:album:1GjM59HUZKxGoCkqt8xIbQ",
+      "date": "2026-12-14",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://music.apple.com/jp/album/white-love-korean-ver-single/6843892870"
+    },
+    {
+      "id": "spotify:album:1ug4IjMBgjp4592FPxLq8A",
       "date": "2026-12-18",
       "source": "domestic_digital_store",
       "sourceUrl": "https://music.apple.com/jp/album/いきなり-ベスト/6839968294"
