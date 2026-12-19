@@ -10,7 +10,8 @@
   const core={norm,validMonth,validDate,nextMonth,filter,pickDate};
   if(typeof module==='object'&&module.exports){module.exports=core;return;}
   const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const safeUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='open.spotify.com'?u.href:'';}catch{return '';}};
+  const serviceNames = new Map([['open.spotify.com', 'Spotify'], ['music.apple.com', 'Apple Music']]);
+  const safeUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'&&serviceNames.has(u.hostname)?u.href:'';}catch{return '';}};
   const coverUrl=s=>{if(/^jacket-assets\/releases\/[a-f0-9]{24}\.jpg$/.test(s||''))return s;try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='i.scdn.co'?u.href:'';}catch{return '';}};
   const typeNames={SINGLE:'シングル',EP:'EP',ALBUM:'アルバム',COMPILATION:'コンピレーション'};
   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());
@@ -105,8 +106,11 @@
     }
     $('releaseDayList').innerHTML=dayRows.map((r,index)=>{
       const cover=coverUrl(r.cover),url=safeUrl(r.url),future=r.date>today;
+      const service = url ? serviceNames.get(new URL(url).hostname) : '';
+      const provider = service === 'Spotify' ? '<img src="jacket-assets/spotify-logo.svg" alt="Spotify">' : esc(service);
+      const listenLink = url ? `<a class="rc-spotify" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${provider}で開く ↗</a>` : '';
       const tracks=r.versions.map((v,i)=>`<div class="rc-version">${r.versions.length>1?`<a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer">版${i+1} · ${v.trackCount}曲 ↗</a>`:''}<ol>${v.tracks.map(t=>t.unannounced?`<li>${esc('曲名未公開（'+t.title+'）')}</li>`:`<li><details class="rc-track-detail" data-track="${esc(t.title)}" data-release-index="${index}"><summary>${esc(t.title)}</summary><p>${esc(r.title)} · ${esc(dayLabel(r.date))}</p><div class="rc-track-charts" role="status"></div></details></li>`).join('')}</ol>${v.complete?'':'<p>曲目は一部のみ取得しています。</p>'}</div>`).join('');
-      return `<article class="rc-release"><div class="rc-release-main">${cover?`<img class="rc-cover" src="${esc(cover)}" alt="${esc(r.title)}のジャケット" loading="lazy" referrerpolicy="no-referrer">`:'<div class="rc-cover rc-cover-placeholder" aria-hidden="true">♫</div>'}<div><span class="rc-type">${typeNames[r.type]||esc(r.type)}</span><h3>${esc(r.title)}</h3><p class="rc-group">${esc(r.groups.join(' / '))}</p>${future?'<span class="rc-status">配信予定</span>':r.prereleaseAtCheck?'<span class="rc-status">収集時点で配信予定</span>':''}</div></div><div class="rc-release-actions"><a class="rc-spotify" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><img src="jacket-assets/spotify-logo.svg" alt="Spotify">で開く ↗</a><span class="rc-track-count">${r.trackCount}曲${r.versions.length>1?' · '+r.versions.length+'版':''}</span></div><details class="rc-tracks"><summary>収録曲を見る</summary>${tracks}</details></article>`;
+      return `<article class="rc-release"><div class="rc-release-main">${cover?`<img class="rc-cover" src="${esc(cover)}" alt="${esc(r.title)}のジャケット" loading="lazy" referrerpolicy="no-referrer">`:'<div class="rc-cover rc-cover-placeholder" aria-hidden="true">♫</div>'}<div><span class="rc-type">${typeNames[r.type]||esc(r.type)}</span><h3>${esc(r.title)}</h3><p class="rc-group">${esc(r.groups.join(' / '))}</p>${future?'<span class="rc-status">配信予定</span>':r.prereleaseAtCheck?'<span class="rc-status">収集時点で配信予定</span>':''}</div></div><div class="rc-release-actions">${listenLink}<span class="rc-track-count">${r.trackCount}曲${r.versions.length>1?' · '+r.versions.length+'版':''}</span></div><details class="rc-tracks"><summary>収録曲を見る</summary>${tracks}</details></article>`;
     }).join('');
     $('releaseDayList').querySelectorAll('.rc-release').forEach((card,index)=>{
       const row=dayRows[index],tracks=card.querySelector('.rc-tracks');
@@ -159,7 +163,7 @@
   async function load(){
     if(loading)return;loading=true;$('releaseLoading').hidden=false;$('releaseError').hidden=true;
     try{
-      const response=await fetch('release-calendar-data.json?v=sevenic',{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);
+      const response=await fetch('release-calendar-data.json?v=20261219',{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);
       const result=await response.json();
       if(!result.meta||!Array.isArray(result.releases)||!Array.isArray(result.artists)||result.releases.some(r=>!validDate(r.date)||!Array.isArray(r.groups)||!Array.isArray(r.versions)))throw Error('Invalid release data');
       data=result;state.artist=data.artists.some(a=>a.name===state.artist)?state.artist:'';state.type=Object.hasOwn(typeNames,state.type)?state.type:'';

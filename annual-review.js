@@ -2,7 +2,9 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const norm = value => String(value).normalize('NFKC').toLowerCase().replace(/[〜～]/g, '~').replace(/\s/g, '');
-  const chartCodes = ['hot100', 'stsongs'];
+  const chartCodes = ['hot100', 'stsongs', 'dlsongs'];
+  const chartNames = ['Hot 100', 'Streaming Songs', 'Download Songs'];
+  const chartColors = ['#0071ba', '#0a807e', '#af6329'];
   const yearEndCharts = [
     ['hot100', 'Hot 100', '曲'],
     ['hot_albums', 'Hot Albums', '作品'],
@@ -415,8 +417,9 @@
     ctx.shadowColor = navy;
     ctx.shadowBlur = 7;
     const textBottom = y + height - 22;
-    const names = totals[1] ? ['Hot 100', 'Streaming Songs'] : ['Hot 100'];
-    const chartX = names.length === 2 ? 713 : 921;
+    const visible = chartNames.map((name, index) => ({name, index})).filter(({index}) => totals[index]);
+    const step = visible.length === 3 ? 164 : 208;
+    const chartX = 1129 - visible.length * step;
     const nameX = 72, nameWidth = (hasTotals ? chartX - 24 : 1128) - nameX;
     const preferredNameSize = hasTotals ? 72 : 90;
     ctx.font = '700 ' + preferredNameSize + 'px Meiryo, Arial, sans-serif';
@@ -424,8 +427,8 @@
     label(group.name, nameX, textBottom, nameSize, '#fff', {bold: true, max: nameWidth, anchorBottom: true});
     if (hasTotals) {
       const totalBottom = textBottom - (placements.some(Boolean) ? 22 : 0);
-      names.forEach((name, i) => {
-        const columnX = chartX + i * 208;
+      visible.forEach(({name, index: i}, column) => {
+        const columnX = chartX + column * step;
         label(name, columnX, totalBottom - 32, 14, '#fff', {bold: true, anchorBottom: true});
         label(totals[i] + '回', columnX, totalBottom, 28, lime, {bold: true, anchorBottom: true});
         if (placements[i]) label('ボーイズグループ ' + placements[i] + '位', columnX, textBottom, 14, '#fff',
@@ -542,26 +545,27 @@
 
     if (hasCharts) {
       line(817, timelineHeader + 12, 817, bottom, edge);
-      const columns = totals[1] ? [892, 1024] : [892];
-      const names = ['Hot 100', 'Streaming'];
+      const indices = totals.map((value, i) => value ? i : -1).filter(i => i >= 0);
+      const columns = indices.map((_, i) => 890 + i * 262 / indices.length);
+      const names = ['Hot 100', 'Streaming', 'Download'];
       label('公開日', chartDateX, timelineHeader + 17, 16, muted);
       columns.forEach((x, i) => {
-        label(names[i], x, timelineHeader + 13, 20, dark, {bold: true});
+        label(names[indices[i]], x, timelineHeader + 13, 16, chartColors[indices[i]], {bold: true, max: 262 / indices.length - 4});
       });
       activeDates.forEach(date => {
         const y = yFor(date);
         const fontSize = poster ? 13 : 16;
         label(md(date), chartDateX, y - fontSize / 2, fontSize, muted);
         columns.forEach((x, i) => {
-          const count = charts[i].get(date);
+          const count = charts[indices[i]].get(date);
           if (!count) return;
           if (!poster) label(String(count), x, y - 8.5, 17, dark, {bold: true});
           const barStart = x + (poster ? 0 : 32);
           const barWidth = (columns[i + 1] ?? 1152) - barStart - 4;
           const size = Math.min(9, barWidth / count);
           if (size >= 2) {
-            for (let n = 0; n < count; n++) box(barStart + n * size, y - 5, size - 1, 10, i ? '#0a807e' : '#0071ba', 1);
-          } else box(barStart, y - 5, barWidth, 10, i ? '#0a807e' : '#0071ba', 1);
+            for (let n = 0; n < count; n++) box(barStart + n * size, y - 5, size - 1, 10, chartColors[indices[i]], 1);
+          } else box(barStart, y - 5, barWidth, 10, chartColors[indices[i]], 1);
         });
       });
       label(poster ? '1マス＝1曲' : '各週のランクイン曲数', 830, poster ? bottom + 18 : footer - 28, 16, muted);
@@ -633,13 +637,12 @@
       ...yearEndEntries.map(({name, unit, record}) =>
         'Year End ' + name + ' ' + record.rank + '位 ' + record.title + (unit ? '（' + record.count + unit + '）' : '')
         + (record.boysRank ? ' ボーイズグループ ' + record.boysRank + '位（K-POPを含む）' : '')),
-      'Hot 100 ' + totals[0] + '回',
-      ...(totals[1] ? ['Streaming Songs ' + totals[1] + '回'] : []),
-      ...placements.flatMap((rank, i) => rank ? [(i ? 'Streaming ' : 'Hot 100 ') + 'ボーイズグループ ' + rank + '位（K-POPを含む）'] : []),
+      ...chartNames.flatMap((name, i) => totals[i] ? [name + ' ' + totals[i] + '回'] : []),
+      ...placements.flatMap((rank, i) => rank ? [(chartNames[i] + ' ') + 'ボーイズグループ ' + rank + '位（K-POPを含む）'] : []),
       ...page.releases.map(row => row.date + ' ' + row.title),
       ...page.charts.flatMap((chart, index) => [...chart].filter(([date, count]) =>
         count && date >= page.start && date < page.end).map(([date, count]) =>
-        (index ? 'Streaming ' : 'Hot 100 ') + date + ' ' + count + '曲'))
+        (chartNames[index] + ' ') + date + ' ' + count + '曲'))
     ].join('。');
     $('reviewStatus').textContent = '';
     $('reviewSave').disabled = false;
@@ -683,7 +686,7 @@
   $('reviewStatus').textContent = 'グループ一覧を読み込み中…';
   Promise.all([
     json('artists-registry.json'),
-    json('release-calendar-data.json?v=sevenic'),
+    json('release-calendar-data.json?v=20261219'),
     json('data/annual-review-hot100-2026.json')
   ]).then(([registry, releases, totals]) => {
     calendar = releases;

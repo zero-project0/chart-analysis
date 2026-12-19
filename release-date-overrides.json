@@ -145,6 +145,60 @@
       "date": "2026-11-01",
       "source": "official_japan_streaming_release",
       "sourceUrl": "https://sevenic.jp/contents/6b055b3500027c0e6d14282d"
+    },
+    {
+      "id": "spotify:album:6iWm6Xb4VuC7WyMuFMixSV",
+      "date": "2026-12-14",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://music.apple.com/jp/album/period/6837140051"
+    },
+    {
+      "id": "apple:album:6841803078",
+      "date": "2026-12-14",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://music.apple.com/jp/album/white-love-single/6841803078"
+    },
+    {
+      "id": "apple:album:6843892870",
+      "date": "2026-12-14",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://music.apple.com/jp/album/white-love-korean-ver-single/6843892870"
+    },
+    {
+      "id": "spotify:album:76DzkIZjyZX2SDfxvsVQFS",
+      "date": "2026-12-16",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://pc.goldenbomber.jp/musics/21741"
+    },
+    {
+      "id": "spotify:album:5bFmpxKqHCiNEvzKbPvefN",
+      "date": "2026-12-16",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://music.apple.com/jp/album/etrance-fever-single/6839531646"
+    },
+    {
+      "id": "spotify:album:7rphUqLgMk7BjkdPA4gtS3",
+      "date": "2026-12-16",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://wildblue-official.com/news/261215campaign2/"
+    },
+    {
+      "id": "spotify:album:2Z5xQHjJKUfKhGyV81x0m5",
+      "date": "2026-12-17",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://www.qobuz.com/jp-ja/album/sixtones-sixtones/z6takpvwevdxq"
+    },
+    {
+      "id": "spotify:album:1xQKNs4Iq05f6PCKkwE4GO",
+      "date": "2026-12-18",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://icex.jp/vertical_calendar/2026/12"
+    },
+    {
+      "id": "apple:album:6839968294",
+      "date": "2026-12-18",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://music.apple.com/jp/album/いきなり-ベスト/6839968294"
     }
   ]
 }
