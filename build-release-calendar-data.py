@@ -1,6 +1,8 @@
 """Build a portable release-calendar snapshot from the verified collection JSON."""
 import argparse,datetime,json,pathlib
 
+EXCLUDED_RELEASE_IDS = {'spotify:album:2jHocXDXI9yBAVqu07Ghat'}
+
 def apply_release_credits(snapshot):
     overrides = json.loads(pathlib.Path(__file__).with_name('release-credit-overrides.json').read_text(encoding='utf-8'))
     artists = {row['name']: row for row in snapshot['artists']}
@@ -25,6 +27,8 @@ def build(source):
     overrides={r['id']:r for r in json.loads(override_file.read_text(encoding='utf-8'))['entries']} if override_file.exists() else {}
     rows=[]
     for r in data['releases']:
+        if any(v['uri'] in EXCLUDED_RELEASE_IDS for v in r['versions']):
+            continue
         date=datetime.date.fromisoformat(r['release_date'])
         if date.year not in (2025,2026):raise ValueError('Unexpected release year')
         if not r['groups']:raise ValueError('Release without a classified artist')

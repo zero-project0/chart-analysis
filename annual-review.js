@@ -686,7 +686,7 @@
   $('reviewStatus').textContent = 'グループ一覧を読み込み中…';
   Promise.all([
     json('artists-registry.json'),
-    json('release-calendar-data.json?v=20261219-spotify'),
+    json('release-calendar-data.json?v=20261220'),
     json('data/annual-review-hot100-2026.json')
   ]).then(([registry, releases, totals]) => {
     calendar = releases;
