@@ -1,7 +1,12 @@
 /* Explicit artist aliases; merge histories before scope, search and record views. */
 (()=>{
  'use strict';
- const canonical=name=>String(name||'').normalize('NFKC')==='SMAP'?'SMAP':name;
+ const canonical=name=>{
+  const normalized=String(name||'').normalize('NFKC');
+  if(normalized==='SMAP')return 'SMAP';
+  if(normalized==='Hey!Say!JUMP')return 'Hey! Say! JUMP';
+  return name;
+ };
  const completed=new WeakSet();
  function normalize(data){
   if(!data||completed.has(data))return data;

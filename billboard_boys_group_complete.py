@@ -2356,10 +2356,13 @@ def write_dashboard_assets(directory, assets):
 
 
 def build_site_dashboards(matched_by_chart, collections_by_chart):
-    canonical_name = "超ときめき♡宣伝部"
     name_aliases = {
-        normalize_artist_name(alias): canonical_name
-        for alias in GIRLS_GROUP_ALIASES[canonical_name]
+        normalize_artist_name(alias): name
+        for name, aliases in {
+            "超ときめき♡宣伝部": GIRLS_GROUP_ALIASES["超ときめき♡宣伝部"],
+            "Hey! Say! JUMP": ARTIST_ALIASES["Hey! Say! JUMP"],
+        }.items()
+        for alias in aliases
     }
     overall_entries_by_chart = {}
     for chart_code, chart_collections in collections_by_chart.items():
