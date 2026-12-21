@@ -1802,20 +1802,18 @@
     },
     {
       "artist": "FANTASTICS from EXILE TRIBE",
-      "spotifyName": "FANTASTICS",
-      "uri": "spotify:artist:162Ols90jU4CctXQz15NxS",
-      "url": "https://open.spotify.com/artist/162Ols90jU4CctXQz15NxS?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=c00fdbdc-806a-49f0-a437-57894472b2a6",
-      "image": "jacket-assets/artists/93401afd1f1a6c1ecbbef04b.jpg",
+      "uri": "user-image:artist:fantastics",
+      "image": "jacket-assets/artists/fantastics-user-provided.svg",
       "size": [
-        640,
-        640
+        952,
+        548
       ],
-      "sourceImageUrl": "https://i.scdn.co/image/ab6761610000e5ebbecfd8b8232f28f1b8400765",
-      "verifiedAt": "2026-11-16",
-      "verification": "catalog-track-artist-id",
       "scopes": [
         "boys"
-      ]
+      ],
+      "source": "user-provided",
+      "verifiedAt": "2026-12-21",
+      "verification": "User-supplied photo. Display viewport excludes only the exterior side margins; embedded JPEG bytes are unchanged."
     },
     {
       "artist": "FES☆TIVE",
