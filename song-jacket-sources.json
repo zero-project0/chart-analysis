@@ -77029,6 +77029,72 @@
       "uri": "billboard-cover:jacket-assets/releases/f0a6ffbe5a3b5d0847dd3f42.jpg",
       "url": "https://www.billboard-japan.com/charts/detail?a=dlsongs&year=2026&month=12&day=21",
       "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "米津玄師",
+      "title": "春が灯り",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=28",
+      "sourceImage": "https://www.billboard-japan.com/scale/rankinfo/00000310/202x_image310636.jpg",
+      "image": "jacket-assets/releases/1b565366e12cac2d40fecf8d.jpg",
+      "album": "春が灯り",
+      "uri": "billboard-cover:jacket-assets/releases/1b565366e12cac2d40fecf8d.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=28",
+      "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "中島健人",
+      "title": "超☆HENSHIN",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=28",
+      "sourceImage": "https://www.billboard-japan.com/scale/jackets/00000169/202x_P2_H9017778W.JPG",
+      "image": "jacket-assets/releases/669f500cad920cd7cc110f5c.jpg",
+      "album": "超☆HENSHIN",
+      "uri": "billboard-cover:jacket-assets/releases/669f500cad920cd7cc110f5c.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=28",
+      "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "KO1KEYZ",
+      "title": "White Love",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=28",
+      "sourceImage": "https://www.billboard-japan.com/scale/rankinfo/00000310/202x_image310637.jpg",
+      "image": "jacket-assets/releases/750c80ed0d8d983ebd259acc.jpg",
+      "album": "White Love",
+      "uri": "billboard-cover:jacket-assets/releases/750c80ed0d8d983ebd259acc.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=12&day=28",
+      "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "Ryosuke Yamada & JEONGHAN",
+      "title": "Afterglow",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=dlsongs&year=2026&month=12&day=28",
+      "sourceImage": "https://www.billboard-japan.com/scale/rankinfo/00000310/202x_image310640.jpg",
+      "image": "jacket-assets/releases/c6c1a0cc88799e8dc043a58b.jpg",
+      "album": "Afterglow",
+      "uri": "billboard-cover:jacket-assets/releases/c6c1a0cc88799e8dc043a58b.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=dlsongs&year=2026&month=12&day=28",
+      "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "スヌープ・ドッグ,トリー・ケリー,藤原聡,Ado",
+      "title": "STRANGER THAN HEAVEN",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=dlsongs&year=2026&month=12&day=28",
+      "sourceImage": "https://www.billboard-japan.com/scale/rankinfo/00000310/202x_image310642.jpg",
+      "image": "jacket-assets/releases/1e03b1c1f25f4e98072f358a.jpg",
+      "album": "STRANGER THAN HEAVEN",
+      "uri": "billboard-cover:jacket-assets/releases/1e03b1c1f25f4e98072f358a.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=dlsongs&year=2026&month=12&day=28",
+      "source": "Billboard JAPAN"
+    },
+    {
+      "artist": "あいみょん",
+      "title": "オレンジジュース",
+      "sourceUrl": "https://www.billboard-japan.com/charts/detail?a=dlsongs&year=2026&month=12&day=28",
+      "sourceImage": "https://www.billboard-japan.com/scale/jackets/00000169/202x_P2_H9017308W.JPG",
+      "image": "jacket-assets/releases/33e6283ac41829e55d485afe.jpg",
+      "album": "オレンジジュース",
+      "uri": "billboard-cover:jacket-assets/releases/33e6283ac41829e55d485afe.jpg",
+      "url": "https://www.billboard-japan.com/charts/detail?a=dlsongs&year=2026&month=12&day=28",
+      "source": "Billboard JAPAN"
     }
   ]
 }

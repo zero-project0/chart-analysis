@@ -10,7 +10,7 @@
 9,DAOKO × 米津玄師,打上花火,60,2017-10-04,2018-11-21,False,63,1,2,True
 10,YOASOBI,アイドル,59,2023-04-19,2024-05-29,False,59,1,1,False
 11,米津玄師,IRIS OUT,57,2025-09-24,2026-10-21,False,57,1,1,False
-12,M!LK,好きすぎて滅!,52,2025-12-24,2026-12-16,True,55,2,3,False
+12,M!LK,好きすぎて滅!,53,2025-12-24,2026-12-23,True,56,2,3,False
 13,Creepy Nuts,Bling-Bang-Bang-Born,51,2024-01-24,2025-01-08,False,51,1,1,False
 14,Official髭男dism,宿命,48,2019-07-17,2020-06-10,False,48,2,1,False
 15,HANA,Blue Jeans,46,2025-07-23,2026-06-03,False,47,1,2,False
@@ -48,7 +48,7 @@
 47,あいみょん,愛を伝えたいだとか,25,2018-10-24,2019-04-10,False,27,4,2,False
 47,Official髭男dism,ミックスナッツ,25,2022-04-27,2022-10-12,False,42,1,3,False
 47,ロゼ & ブルーノ・マーズ,APT.,25,2024-11-06,2025-04-23,False,25,1,1,False
-50,EBiDAN,"Yes! 東京 (feat. 超特急,M!LK,SUPER★DRAGON,Sakurashimeji,ONE N' ONLY,原因は自分にある。,BUDDiiS,ICEx,Lienel)",24,2026-07-08,2026-12-16,True,24,1,1,False
+47,EBiDAN,"Yes! 東京 (feat. 超特急,M!LK,SUPER★DRAGON,Sakurashimeji,ONE N' ONLY,原因は自分にある。,BUDDiiS,ICEx,Lienel)",25,2026-07-08,2026-12-23,True,25,1,1,False
 51,菅田将暉,さよならエレジー,23,2018-02-28,2018-08-01,False,23,1,1,False
 51,あいみょん,裸の心,23,2020-06-24,2020-11-25,False,23,3,1,False
 51,LiSA,炎,23,2020-10-21,2021-03-24,False,23,1,1,False
@@ -79,7 +79,7 @@
 73,Ado,私は最強 (ウタ from ONE PIECE FILM RED),16,2022-08-17,2022-11-30,False,16,2,1,False
 73,ILLIT,Magnetic,16,2024-04-03,2024-07-17,False,16,2,1,False
 73,M!LK,爆裂愛してる,16,2026-02-18,2026-06-03,False,28,1,3,False
-73,ILLIT,It's Me,16,2026-06-17,2026-09-30,False,26,3,4,False
+73,ILLIT,It's Me,16,2026-06-17,2026-09-30,False,27,3,4,False
 82,TWICE,TT,15,2017-12-06,2018-03-14,False,15,2,1,False
 82,ONE OK ROCK,Change,15,2018-02-21,2018-05-30,False,21,2,3,False
 82,TWICE,What is Love?,15,2018-04-18,2018-07-25,False,16,1,2,False
@@ -112,16 +112,16 @@
 106,Da-iCE,I wonder,11,2024-06-12,2024-08-21,False,11,4,1,False
 106,こっちのけんと,はいよろこんで,11,2024-08-14,2024-10-23,False,16,6,3,False
 106,YAO,"ありふれた世界の果てに (feat. Awich, CHICO CARLITO, ONE OK ROCK & Paledusk)",11,2026-09-16,2026-11-25,False,11,1,1,False
-114,欅坂46,ガラスを割れ!,10,2018-03-14,2018-05-16,False,10,1,1,False
-114,ONE OK ROCK,Stand Out Fit In,10,2019-01-30,2019-04-03,False,15,3,2,False
-114,平井大,"Stand by me, Stand by you.",10,2020-10-21,2020-12-23,False,11,6,2,False
-114,Novelbright,愛とか恋とか,10,2022-06-08,2022-08-10,False,10,7,1,False
-114,Ado,逆光 (ウタ from ONE PIECE FILM RED),10,2022-08-17,2022-10-19,False,10,2,1,False
-114,Tani Yuuki,もう一度,10,2022-10-05,2022-12-07,False,10,7,1,False
-114,MY FIRST STORY,I'm a mess,10,2023-08-23,2023-10-25,False,13,5,2,False
-114,back number,ブルーアンバー,10,2025-05-07,2025-07-09,False,22,7,4,False
-114,Ayumu Imazu,結び,10,2026-10-14,2026-12-16,True,10,1,1,False
-114,Vaundy,しわあわせ,10,2026-10-14,2026-12-16,True,10,1,1,False
+106,Ayumu Imazu,結び,11,2026-10-14,2026-12-23,True,11,1,1,False
+106,Vaundy,しわあわせ,11,2026-10-14,2026-12-23,True,11,1,1,False
+116,欅坂46,ガラスを割れ!,10,2018-03-14,2018-05-16,False,10,1,1,False
+116,ONE OK ROCK,Stand Out Fit In,10,2019-01-30,2019-04-03,False,15,3,2,False
+116,平井大,"Stand by me, Stand by you.",10,2020-10-21,2020-12-23,False,11,6,2,False
+116,Novelbright,愛とか恋とか,10,2022-06-08,2022-08-10,False,10,7,1,False
+116,Ado,逆光 (ウタ from ONE PIECE FILM RED),10,2022-08-17,2022-10-19,False,10,2,1,False
+116,Tani Yuuki,もう一度,10,2022-10-05,2022-12-07,False,10,7,1,False
+116,MY FIRST STORY,I'm a mess,10,2023-08-23,2023-10-25,False,13,5,2,False
+116,back number,ブルーアンバー,10,2025-05-07,2025-07-09,False,23,7,4,False
 124,Nissy(西島隆弘),トリコ,9,2018-09-26,2018-11-21,False,10,2,2,False
 124,King Gnu,Teenager Forever,9,2020-01-15,2020-03-11,False,10,3,2,False
 124,King Gnu,カメレオン,9,2022-03-09,2022-05-04,False,9,1,1,False
@@ -141,31 +141,31 @@
 132,LE SSERAFIM,Perfect Night,7,2023-11-08,2023-12-20,False,8,6,2,False
 132,MISAMO,NEW LOOK,7,2024-10-23,2024-12-04,False,7,4,1,False
 132,米津玄師,烏,7,2026-06-24,2026-08-05,False,7,1,1,False
-143,Mrs.GREEN APPLE,WanteD! WanteD!,6,2017-10-04,2017-11-08,False,6,3,1,True
-143,AAA,LIFE,6,2017-10-25,2017-11-29,False,8,7,2,False
-143,TWICE,One More Time,6,2017-10-25,2017-11-29,False,6,3,1,False
-143,TWICE,Candy Pop,6,2018-02-14,2018-03-21,False,6,1,1,False
-143,西野カナ,アイラブユー,6,2018-04-25,2018-05-30,False,6,1,1,False
-143,BLACKPINK,DDU-DU DDU-DU,6,2018-06-27,2018-08-01,False,6,1,1,False
-143,TWICE,Dance The Night Away,6,2018-07-18,2018-08-22,False,7,2,2,False
-143,BTS (防弾少年団),Boy With Luv (feat. Halsey),6,2019-04-17,2019-05-22,False,6,2,1,False
-143,TWICE,FANCY,6,2019-05-01,2019-06-05,False,7,2,2,False
-143,YOASOBI,ハルジオン,6,2020-05-27,2020-07-01,False,7,8,2,False
-143,yama,春を告げる,6,2020-05-27,2020-07-01,False,6,7,1,False
-143,NiziU,Take a picture,6,2021-04-07,2021-05-12,False,6,1,1,False
-143,YOASOBI,もう少しだけ,6,2021-05-19,2021-06-23,False,6,4,1,False
-143,back number,怪盗,6,2021-06-02,2021-07-07,False,6,2,1,False
-143,INI,CALL 119,6,2022-03-30,2022-05-04,False,6,1,1,False
-143,NAYEON,POP!,6,2022-07-06,2022-08-10,False,6,5,1,False
-143,緑黄色社会,花になって,6,2023-12-27,2024-01-31,False,6,7,1,False
-143,SPYAIR,オレンジ,6,2024-02-28,2024-04-03,False,6,6,1,False
-143,Official髭男dism,Same Blue,6,2024-10-16,2024-11-20,False,6,4,1,False
-143,米津玄師,Plazma,6,2025-01-29,2025-03-05,False,6,3,1,False
-143,米津玄師,BOW AND ARROW,6,2025-03-12,2025-04-16,False,10,7,2,False
-143,Mrs.GREEN APPLE,天国,6,2025-05-14,2025-06-18,False,6,1,1,False
-143,HANA,BAD LOVE,6,2025-09-17,2025-10-22,False,6,1,1,False
-143,嵐,Five,6,2026-06-03,2026-07-08,False,11,1,2,False
-143,ILLIT,You're Under Arrest,6,2026-11-11,2026-12-16,True,6,3,1,False
+132,ILLIT,You're Under Arrest,7,2026-11-11,2026-12-23,True,7,3,1,False
+144,Mrs.GREEN APPLE,WanteD! WanteD!,6,2017-10-04,2017-11-08,False,6,3,1,True
+144,AAA,LIFE,6,2017-10-25,2017-11-29,False,8,7,2,False
+144,TWICE,One More Time,6,2017-10-25,2017-11-29,False,6,3,1,False
+144,TWICE,Candy Pop,6,2018-02-14,2018-03-21,False,6,1,1,False
+144,西野カナ,アイラブユー,6,2018-04-25,2018-05-30,False,6,1,1,False
+144,BLACKPINK,DDU-DU DDU-DU,6,2018-06-27,2018-08-01,False,6,1,1,False
+144,TWICE,Dance The Night Away,6,2018-07-18,2018-08-22,False,7,2,2,False
+144,BTS (防弾少年団),Boy With Luv (feat. Halsey),6,2019-04-17,2019-05-22,False,6,2,1,False
+144,TWICE,FANCY,6,2019-05-01,2019-06-05,False,7,2,2,False
+144,YOASOBI,ハルジオン,6,2020-05-27,2020-07-01,False,7,8,2,False
+144,yama,春を告げる,6,2020-05-27,2020-07-01,False,6,7,1,False
+144,NiziU,Take a picture,6,2021-04-07,2021-05-12,False,6,1,1,False
+144,YOASOBI,もう少しだけ,6,2021-05-19,2021-06-23,False,6,4,1,False
+144,back number,怪盗,6,2021-06-02,2021-07-07,False,6,2,1,False
+144,INI,CALL 119,6,2022-03-30,2022-05-04,False,6,1,1,False
+144,NAYEON,POP!,6,2022-07-06,2022-08-10,False,6,5,1,False
+144,緑黄色社会,花になって,6,2023-12-27,2024-01-31,False,6,7,1,False
+144,SPYAIR,オレンジ,6,2024-02-28,2024-04-03,False,6,6,1,False
+144,Official髭男dism,Same Blue,6,2024-10-16,2024-11-20,False,6,4,1,False
+144,米津玄師,Plazma,6,2025-01-29,2025-03-05,False,6,3,1,False
+144,米津玄師,BOW AND ARROW,6,2025-03-12,2025-04-16,False,10,7,2,False
+144,Mrs.GREEN APPLE,天国,6,2025-05-14,2025-06-18,False,6,1,1,False
+144,HANA,BAD LOVE,6,2025-09-17,2025-10-22,False,6,1,1,False
+144,嵐,Five,6,2026-06-03,2026-07-08,False,11,1,2,False
 168,TWICE,LIKEY,5,2017-11-08,2017-12-06,False,5,2,1,False
 168,SHISHAMO,明日も,5,2018-01-10,2018-02-07,False,5,5,1,False
 168,SEKAI NO OWARI,サザンカ,5,2018-02-14,2018-03-14,False,5,2,1,False
@@ -175,7 +175,7 @@
 168,TWICE,BDZ,5,2018-09-12,2018-10-10,False,6,3,2,False
 168,あいみょん,真夏の夜の匂いがする,5,2019-07-31,2019-08-28,False,5,8,1,False
 168,あいみょん,空の青さを知る人よ,5,2019-10-09,2019-11-06,False,6,8,2,False
-168,back number,クリスマスソング,5,2019-12-04,2020-01-01,False,20,7,8,False
+168,back number,クリスマスソング,5,2019-12-04,2020-01-01,False,21,7,8,False
 168,King Gnu,どろん,5,2020-02-26,2020-03-25,False,6,5,2,False
 168,SEKAI NO OWARI,silent,5,2020-12-09,2021-01-06,False,5,5,1,False
 168,米津玄師,Pale Blue,5,2021-06-09,2021-07-07,False,5,2,1,False
@@ -195,7 +195,7 @@
 168,米津玄師,1991,5,2025-10-22,2025-11-19,False,5,3,1,False
 168,BTS,SWIM,5,2026-04-01,2026-04-29,False,5,8,1,False
 168,スピッツ,見知らぬ糸,5,2026-08-26,2026-09-23,False,5,7,1,False
-168,INI,Present,5,2026-11-18,2026-12-16,True,5,5,1,False
+168,INI,Present,5,2026-11-18,2026-12-16,False,5,5,1,False
 198,テイラー・スウィフト,ルック・ホワット・ユー・メイド・ミー・ドゥ〜私にこんなマネ、させるなんて,4,2017-10-04,2017-10-25,False,4,5,1,True
 198,クリス・ハート,I LOVE YOU,4,2017-12-13,2018-01-03,False,7,1,3,False
 198,欅坂46,不協和音,4,2018-01-10,2018-01-31,False,4,4,1,False
@@ -346,137 +346,138 @@
 280,マカロニえんぴつ,運命さがし,2,2026-10-07,2026-10-14,False,2,8,1,False
 280,A2O LITE,NEON,2,2026-10-28,2026-11-04,False,2,4,1,False
 280,M!LK,ザッツ!超常,2,2026-11-04,2026-11-11,False,2,4,1,False
-348,カーリー・レイ・ジェプセン,カット・トゥ・ザ・フィーリング,1,2017-10-04,2017-10-04,False,1,10,1,True
-348,アリアナ・グランデ,ブレイク・フリー feat.ゼッド,1,2017-10-11,2017-10-11,False,1,10,1,False
-348,ジャスティン・ビーバー,ホワット・ドゥ・ユー・ミーン?,1,2017-10-18,2017-10-18,False,1,10,1,False
-348,Aimer(エメ),花の唄,1,2017-10-25,2017-10-25,False,1,8,1,False
-348,HIROOMI TOSAKA,DIAMOND SUNSET,1,2017-10-25,2017-10-25,False,1,6,1,False
-348,MISIA,Never Gonna Cry! Strings Overture,1,2017-11-01,2017-11-01,False,1,10,1,False
-348,DOBERMAN INFINITY,あの日のキミと今の僕に,1,2017-11-29,2017-11-29,False,1,7,1,False
-348,Uru,奇蹟,1,2017-12-06,2017-12-06,False,1,10,1,False
-348,宇多田ヒカル,Flavor Of Life,1,2017-12-20,2017-12-20,False,1,5,1,False
-348,BoA,メリクリ,1,2017-12-27,2017-12-27,False,1,5,1,False
-348,山下達郎,クリスマス・イブ,1,2017-12-27,2017-12-27,False,1,10,1,False
-348,三浦大知,EXCITE,1,2018-01-10,2018-01-10,False,1,9,1,False
-348,手嶌葵,明日への手紙,1,2018-02-21,2018-02-21,False,1,7,1,False
-348,レミオロメン,3月9日,1,2018-03-14,2018-03-14,False,1,7,1,False
-348,Little Glee Monster,ギュッと,1,2018-03-28,2018-03-28,False,1,10,1,False
-348,ケツメイシ,さくら,1,2018-04-04,2018-04-04,False,1,7,1,False
-348,アリアナ・グランデ,ノー・ティアーズ・レフト・トゥ・クライ,1,2018-05-02,2018-05-02,False,1,10,1,False
-348,アヴィーチー,ウェイク・ミー・アップ!,1,2018-05-02,2018-05-02,False,1,8,1,False
-348,MONGOL800,小さな恋のうた,1,2018-05-09,2018-05-09,False,1,10,1,False
-348,Mr.Children,Tomorrow Never Knows,1,2018-05-23,2018-05-23,False,1,10,1,False
-348,TWICE,Wake Me Up,1,2018-06-06,2018-06-06,False,1,7,1,False
-348,椎名林檎,長く短い祭,1,2018-06-06,2018-06-06,False,1,10,1,False
-348,三代目 J Soul Brothers from EXILE TRIBE,RAINBOW,1,2018-06-13,2018-06-13,False,1,2,1,False
-348,三代目 J Soul Brothers from EXILE TRIBE feat.イエロー・クロウ,RAINBOW,1,2018-06-20,2018-06-20,False,1,6,1,False
-348,BLACKPINK,FOREVER YOUNG,1,2018-06-27,2018-06-27,False,1,10,1,False
-348,MOMOLAND,Baam,1,2018-07-11,2018-07-11,False,1,7,1,False
-348,AAA,Tomorrow,1,2018-08-01,2018-08-01,False,1,7,1,False
-348,DJキャレド,"ノー・ブレイナー feat.ジャスティン・ビーバー,チャンス・ザ・ラッパー & クエヴォ",1,2018-08-08,2018-08-08,False,1,7,1,False
-348,Nissy(西島隆弘),Relax & Chill,1,2018-08-15,2018-08-15,False,1,10,1,False
-348,星野源,アイデア,1,2018-08-29,2018-08-29,False,1,7,1,False
-348,androp,Hikari,1,2018-09-19,2018-09-19,False,1,10,1,False
-348,IZ*ONE,La Vie en Rose,1,2018-12-19,2018-12-19,False,1,9,1,False
-348,Mrs.GREEN APPLE,僕のこと,1,2019-01-23,2019-01-23,False,1,8,1,False
-348,平井大,THE GIFT,1,2019-03-20,2019-03-20,False,1,10,1,False
-348,back number,高嶺の花子さん,1,2019-04-03,2019-04-03,False,2,8,2,False
-348,HIROOMI TOSAKA,BLUE SAPPHIRE,1,2019-04-24,2019-04-24,False,1,8,1,False
-348,テイラー・スウィフト,ME! feat. ブレンドン・ユーリー・オブ・パニック!アット・ザ・ディスコ,1,2019-05-08,2019-05-08,False,1,10,1,False
-348,FANTASTICS from EXILE TRIBE vs BALLISTIK BOYZ from EXILE TRIBE,SHOCK THE WORLD,1,2019-06-12,2019-06-12,False,1,7,1,False
-348,GENERATIONS from EXILE TRIBE vs THE RAMPAGE from EXILE TRIBE,SHOOT IT OUT,1,2019-06-12,2019-06-12,False,1,5,1,False
-348,THE RAMPAGE from EXILE TRIBE vs FANTASTICS from EXILE TRIBE,MIX IT UP,1,2019-06-19,2019-06-19,False,1,5,1,False
-348,WANIMA,シグナル,1,2019-07-03,2019-07-03,False,1,10,1,False
-348,菅田将暉,キスだけで feat. あいみょん,1,2019-07-10,2019-07-10,False,1,6,1,False
-348,TWICE,HAPPY HAPPY,1,2019-07-24,2019-07-24,False,1,8,1,False
-348,TWICE,Breakthrough,1,2019-07-31,2019-07-31,False,1,6,1,False
-348,三代目 J SOUL BROTHERS from EXILE TRIBE,SCARLET feat.Afrojack,1,2019-08-14,2019-08-14,False,1,10,1,False
-348,GENERATIONS from EXILE TRIBE,DREAMERS,1,2019-09-11,2019-09-11,False,1,10,1,False
-348,miwa,リブート,1,2019-09-11,2019-09-11,False,1,9,1,False
-348,三代目 J SOUL BROTHERS from EXILE TRIBE,Rat-tat-tat,1,2019-10-02,2019-10-02,False,1,9,1,False
-348,Official髭男dism,Stand By You,1,2019-11-27,2019-11-27,False,1,10,1,False
-348,Rin音,snow jam,1,2020-04-29,2020-04-29,False,1,10,1,False
-348,DISH//,猫 〜THE FIRST TAKE ver.〜,1,2020-06-17,2020-06-17,False,2,9,2,False
-348,BTS,Stay Gold,1,2020-07-01,2020-07-01,False,1,10,1,False
-348,BLACKPINK,How You Like That,1,2020-07-08,2020-07-08,False,1,5,1,False
-348,NiziU,Baby I'm a star,1,2020-07-08,2020-07-08,False,1,4,1,False
-348,NiziU,Boom Boom Boom,1,2020-07-08,2020-07-08,False,1,6,1,False
-348,NiziU,虹の向こうへ,1,2020-07-08,2020-07-08,False,1,9,1,False
-348,YOASOBI,たぶん,1,2020-07-29,2020-07-29,False,1,10,1,False
-348,三浦春馬,Night Diver,1,2020-08-05,2020-08-05,False,1,4,1,False
-348,米津玄師,PLACEBO + 野田洋次郎,1,2020-08-12,2020-08-12,False,1,9,1,False
-348,BLACKPINK,Lovesick Girls,1,2020-10-14,2020-10-14,False,1,9,1,False
-348,BTS,Life Goes On,1,2020-12-02,2020-12-02,False,1,9,1,False
-348,NiziU,Poppin' Shakin',1,2021-03-03,2021-03-03,False,1,6,1,False
-348,BLOOM VASE,Bluma to Lunch,1,2021-03-31,2021-03-31,False,3,10,3,False
-348,Kis-My-Ft2,A10TION,1,2021-08-18,2021-08-18,False,1,10,1,False
-348,BE:FIRST,Shining One,1,2021-08-25,2021-08-25,False,1,2,1,False
-348,YOASOBI,大正浪漫,1,2021-09-29,2021-09-29,False,1,8,1,False
-348,超特急,カチカジャ,1,2021-09-29,2021-09-29,False,1,7,1,False
-348,back number,黄色,1,2021-10-13,2021-10-13,False,1,9,1,False
-348,超特急,Yodelic Fire,1,2021-11-10,2021-11-10,False,1,4,1,False
-348,JO1,僕らの季節,1,2021-12-22,2021-12-22,False,1,9,1,False
-348,Da-iCE,CITRUS,1,2022-01-12,2022-01-12,False,1,9,1,False
-348,優里,シャッター,1,2022-02-16,2022-02-16,False,1,10,1,False
-348,優里,レオ,1,2022-02-23,2022-02-23,False,1,10,1,False
-348,ENHYPEN,Always,1,2022-03-02,2022-03-02,False,1,6,1,False
-348,原因は自分にある。,青、その他,1,2022-03-23,2022-03-23,False,1,5,1,False
-348,原因は自分にある。,結末は次のトラフィックライト,1,2022-03-30,2022-03-30,False,1,5,1,False
-348,JO1,Move The Soul,1,2022-04-13,2022-04-13,False,1,10,1,False
-348,SEVENTEEN,Darl+ing,1,2022-04-27,2022-04-27,False,1,10,1,False
-348,BE:FIRST,Betrayal Game,1,2022-05-04,2022-05-04,False,1,4,1,False
-348,LE SSERAFIM,FEARLESS,1,2022-05-18,2022-05-18,False,1,6,1,False
-348,SEVENTEEN,HOT,1,2022-06-08,2022-06-08,False,1,10,1,False
-348,BE:FIRST,Scream,1,2022-08-03,2022-08-03,False,1,2,1,False
-348,めいちゃん,Bouquet,1,2022-08-10,2022-08-10,False,1,5,1,False
-348,INI,Password,1,2022-08-17,2022-08-17,False,1,9,1,False
-348,Ado,世界のつづき (ウタ from ONE PIECE FILM RED),1,2022-08-24,2022-08-24,False,1,10,1,False
-348,IVE,After LIKE,1,2022-09-07,2022-09-07,False,1,9,1,False
-348,Vaundy,CHAINSAW BLOOD,1,2022-10-26,2022-10-26,False,1,9,1,False
-348,RADWIMPS,カナタハルカ,1,2022-12-07,2022-12-07,False,1,10,1,False
-348,TWICE,MOONLIGHT SUNRISE,1,2023-02-01,2023-02-01,False,1,5,1,False
-348,INI,New Day,1,2023-02-08,2023-02-08,False,1,8,1,False
-348,TREASURE,Here I Stand,1,2023-02-08,2023-02-08,False,1,5,1,False
-348,めいちゃん,スクワッド!,1,2023-02-15,2023-02-15,False,1,7,1,False
-348,BE:FIRST,Boom Boom Back,1,2023-02-22,2023-02-22,False,1,2,1,False
-348,IVE,I AM,1,2023-04-26,2023-04-26,False,1,8,1,False
-348,SEVENTEEN,Super,1,2023-05-03,2023-05-03,False,1,4,1,False
-348,悠馬,カーテン,1,2023-05-10,2023-05-10,False,1,10,1,False
-348,BUDDiiS,Magic,1,2023-05-24,2023-05-24,False,1,4,1,False
-348,超特急,Call My Name,1,2023-06-07,2023-06-07,False,1,8,1,False
-348,BTS,Take Two,1,2023-06-21,2023-06-21,False,1,8,1,False
-348,超特急,Lesson II,1,2023-10-11,2023-10-11,False,1,9,1,False
-348,藤井風,花,1,2023-11-15,2023-11-15,False,1,9,1,False
-348,Stray Kids,LALALALA,1,2023-11-22,2023-11-22,False,1,6,1,False
-348,ヨルシカ,晴る,1,2024-03-20,2024-03-20,False,1,10,1,False
-348,Stray Kids,Chk Chk Boom,1,2024-07-31,2024-07-31,False,1,8,1,False
-348,LE SSERAFIM,CRAZY,1,2024-09-11,2024-09-11,False,1,8,1,False
-348,ROSE & ブルーノ・マーズ,APT.,1,2024-10-30,2024-10-30,False,1,3,1,False
-348,櫻坂46,I want tomorrow to come,1,2024-10-30,2024-10-30,False,1,5,1,False
-348,CUTIE STREET,かわいいだけじゃだめですか?,1,2024-11-27,2024-11-27,False,2,10,2,False
-348,King Gnu,ねっこ,1,2025-01-01,2025-01-01,False,1,8,1,False
-348,BE:FIRST,Spacecraft,1,2025-02-12,2025-02-12,False,1,9,1,False
-348,ILLIT,Almond Chocolate,1,2025-04-09,2025-04-09,False,1,10,1,False
-348,BE:FIRST,GRIT,1,2025-06-04,2025-06-04,False,1,5,1,False
-348,藤井風,Prema,1,2025-09-17,2025-09-17,False,1,8,1,False
-348,BE:FIRST,Stare In Wonder,1,2025-10-15,2025-10-15,False,1,9,1,False
-348,櫻坂46,Unhappy birthday構文,1,2025-10-29,2025-10-29,False,1,10,1,False
-348,SEKAI NO OWARI,最大公約数,1,2025-11-26,2025-11-26,False,1,8,1,False
-348,ヨルシカ,DARMA GRAND PRIX,1,2025-11-26,2025-11-26,False,1,10,1,False
-348,米津玄師,トレモロ,1,2025-11-26,2025-11-26,False,1,7,1,False
-348,King & Prince,Theater,1,2025-12-31,2025-12-31,False,1,5,1,False
-348,back number,ヒロイン,1,2025-12-31,2025-12-31,False,1,9,1,False
-348,HANA,Cold Night,1,2026-02-11,2026-02-11,False,2,8,2,False
-348,HANA,ALL IN,1,2026-03-11,2026-03-11,False,1,10,1,False
-348,BE:FIRST,BE:FIRST ALL DAY,1,2026-03-25,2026-03-25,False,1,6,1,False
-348,櫻坂46,Lonesome rabbit,1,2026-05-27,2026-05-27,False,1,10,1,False
-348,嵐,A・RA・SHI,1,2026-06-10,2026-06-10,False,1,10,1,False
-348,嵐,Monster,1,2026-06-10,2026-06-10,False,1,8,1,False
-348,嵐,One Love,1,2026-06-10,2026-06-10,False,1,5,1,False
-348,back number,花束,1,2026-07-01,2026-07-01,False,1,10,1,False
-348,Snow Man,グッタイム,1,2026-07-15,2026-07-15,False,1,5,1,False
-348,米津玄師,夜鷹,1,2026-07-22,2026-07-22,False,1,3,1,False
-348,M!LK,罪と罰と雨とキス (佐野勇斗&吉田仁人),1,2026-08-12,2026-08-12,False,1,10,1,False
-348,=LOVE,恋、はじめました。,1,2026-09-09,2026-09-09,False,1,10,1,False
-348,原因は自分にある。,ラブリーズン,1,2026-10-28,2026-10-28,False,2,7,2,False
-348,Ayumu Imazu,告白,1,2026-12-16,2026-12-16,True,1,5,1,False
+280,Ayumu Imazu,告白,2,2026-12-16,2026-12-23,True,2,5,1,False
+349,カーリー・レイ・ジェプセン,カット・トゥ・ザ・フィーリング,1,2017-10-04,2017-10-04,False,1,10,1,True
+349,アリアナ・グランデ,ブレイク・フリー feat.ゼッド,1,2017-10-11,2017-10-11,False,1,10,1,False
+349,ジャスティン・ビーバー,ホワット・ドゥ・ユー・ミーン?,1,2017-10-18,2017-10-18,False,1,10,1,False
+349,Aimer(エメ),花の唄,1,2017-10-25,2017-10-25,False,1,8,1,False
+349,HIROOMI TOSAKA,DIAMOND SUNSET,1,2017-10-25,2017-10-25,False,1,6,1,False
+349,MISIA,Never Gonna Cry! Strings Overture,1,2017-11-01,2017-11-01,False,1,10,1,False
+349,DOBERMAN INFINITY,あの日のキミと今の僕に,1,2017-11-29,2017-11-29,False,1,7,1,False
+349,Uru,奇蹟,1,2017-12-06,2017-12-06,False,1,10,1,False
+349,宇多田ヒカル,Flavor Of Life,1,2017-12-20,2017-12-20,False,1,5,1,False
+349,BoA,メリクリ,1,2017-12-27,2017-12-27,False,1,5,1,False
+349,山下達郎,クリスマス・イブ,1,2017-12-27,2017-12-27,False,1,10,1,False
+349,三浦大知,EXCITE,1,2018-01-10,2018-01-10,False,1,9,1,False
+349,手嶌葵,明日への手紙,1,2018-02-21,2018-02-21,False,1,7,1,False
+349,レミオロメン,3月9日,1,2018-03-14,2018-03-14,False,1,7,1,False
+349,Little Glee Monster,ギュッと,1,2018-03-28,2018-03-28,False,1,10,1,False
+349,ケツメイシ,さくら,1,2018-04-04,2018-04-04,False,1,7,1,False
+349,アリアナ・グランデ,ノー・ティアーズ・レフト・トゥ・クライ,1,2018-05-02,2018-05-02,False,1,10,1,False
+349,アヴィーチー,ウェイク・ミー・アップ!,1,2018-05-02,2018-05-02,False,1,8,1,False
+349,MONGOL800,小さな恋のうた,1,2018-05-09,2018-05-09,False,1,10,1,False
+349,Mr.Children,Tomorrow Never Knows,1,2018-05-23,2018-05-23,False,1,10,1,False
+349,TWICE,Wake Me Up,1,2018-06-06,2018-06-06,False,1,7,1,False
+349,椎名林檎,長く短い祭,1,2018-06-06,2018-06-06,False,1,10,1,False
+349,三代目 J Soul Brothers from EXILE TRIBE,RAINBOW,1,2018-06-13,2018-06-13,False,1,2,1,False
+349,三代目 J Soul Brothers from EXILE TRIBE feat.イエロー・クロウ,RAINBOW,1,2018-06-20,2018-06-20,False,1,6,1,False
+349,BLACKPINK,FOREVER YOUNG,1,2018-06-27,2018-06-27,False,1,10,1,False
+349,MOMOLAND,Baam,1,2018-07-11,2018-07-11,False,1,7,1,False
+349,AAA,Tomorrow,1,2018-08-01,2018-08-01,False,1,7,1,False
+349,DJキャレド,"ノー・ブレイナー feat.ジャスティン・ビーバー,チャンス・ザ・ラッパー & クエヴォ",1,2018-08-08,2018-08-08,False,1,7,1,False
+349,Nissy(西島隆弘),Relax & Chill,1,2018-08-15,2018-08-15,False,1,10,1,False
+349,星野源,アイデア,1,2018-08-29,2018-08-29,False,1,7,1,False
+349,androp,Hikari,1,2018-09-19,2018-09-19,False,1,10,1,False
+349,IZ*ONE,La Vie en Rose,1,2018-12-19,2018-12-19,False,1,9,1,False
+349,Mrs.GREEN APPLE,僕のこと,1,2019-01-23,2019-01-23,False,1,8,1,False
+349,平井大,THE GIFT,1,2019-03-20,2019-03-20,False,1,10,1,False
+349,back number,高嶺の花子さん,1,2019-04-03,2019-04-03,False,2,8,2,False
+349,HIROOMI TOSAKA,BLUE SAPPHIRE,1,2019-04-24,2019-04-24,False,1,8,1,False
+349,テイラー・スウィフト,ME! feat. ブレンドン・ユーリー・オブ・パニック!アット・ザ・ディスコ,1,2019-05-08,2019-05-08,False,1,10,1,False
+349,FANTASTICS from EXILE TRIBE vs BALLISTIK BOYZ from EXILE TRIBE,SHOCK THE WORLD,1,2019-06-12,2019-06-12,False,1,7,1,False
+349,GENERATIONS from EXILE TRIBE vs THE RAMPAGE from EXILE TRIBE,SHOOT IT OUT,1,2019-06-12,2019-06-12,False,1,5,1,False
+349,THE RAMPAGE from EXILE TRIBE vs FANTASTICS from EXILE TRIBE,MIX IT UP,1,2019-06-19,2019-06-19,False,1,5,1,False
+349,WANIMA,シグナル,1,2019-07-03,2019-07-03,False,1,10,1,False
+349,菅田将暉,キスだけで feat. あいみょん,1,2019-07-10,2019-07-10,False,1,6,1,False
+349,TWICE,HAPPY HAPPY,1,2019-07-24,2019-07-24,False,1,8,1,False
+349,TWICE,Breakthrough,1,2019-07-31,2019-07-31,False,1,6,1,False
+349,三代目 J SOUL BROTHERS from EXILE TRIBE,SCARLET feat.Afrojack,1,2019-08-14,2019-08-14,False,1,10,1,False
+349,GENERATIONS from EXILE TRIBE,DREAMERS,1,2019-09-11,2019-09-11,False,1,10,1,False
+349,miwa,リブート,1,2019-09-11,2019-09-11,False,1,9,1,False
+349,三代目 J SOUL BROTHERS from EXILE TRIBE,Rat-tat-tat,1,2019-10-02,2019-10-02,False,1,9,1,False
+349,Official髭男dism,Stand By You,1,2019-11-27,2019-11-27,False,1,10,1,False
+349,Rin音,snow jam,1,2020-04-29,2020-04-29,False,1,10,1,False
+349,DISH//,猫 〜THE FIRST TAKE ver.〜,1,2020-06-17,2020-06-17,False,2,9,2,False
+349,BTS,Stay Gold,1,2020-07-01,2020-07-01,False,1,10,1,False
+349,BLACKPINK,How You Like That,1,2020-07-08,2020-07-08,False,1,5,1,False
+349,NiziU,Baby I'm a star,1,2020-07-08,2020-07-08,False,1,4,1,False
+349,NiziU,Boom Boom Boom,1,2020-07-08,2020-07-08,False,1,6,1,False
+349,NiziU,虹の向こうへ,1,2020-07-08,2020-07-08,False,1,9,1,False
+349,YOASOBI,たぶん,1,2020-07-29,2020-07-29,False,1,10,1,False
+349,三浦春馬,Night Diver,1,2020-08-05,2020-08-05,False,1,4,1,False
+349,米津玄師,PLACEBO + 野田洋次郎,1,2020-08-12,2020-08-12,False,1,9,1,False
+349,BLACKPINK,Lovesick Girls,1,2020-10-14,2020-10-14,False,1,9,1,False
+349,BTS,Life Goes On,1,2020-12-02,2020-12-02,False,1,9,1,False
+349,NiziU,Poppin' Shakin',1,2021-03-03,2021-03-03,False,1,6,1,False
+349,BLOOM VASE,Bluma to Lunch,1,2021-03-31,2021-03-31,False,3,10,3,False
+349,Kis-My-Ft2,A10TION,1,2021-08-18,2021-08-18,False,1,10,1,False
+349,BE:FIRST,Shining One,1,2021-08-25,2021-08-25,False,1,2,1,False
+349,YOASOBI,大正浪漫,1,2021-09-29,2021-09-29,False,1,8,1,False
+349,超特急,カチカジャ,1,2021-09-29,2021-09-29,False,1,7,1,False
+349,back number,黄色,1,2021-10-13,2021-10-13,False,1,9,1,False
+349,超特急,Yodelic Fire,1,2021-11-10,2021-11-10,False,1,4,1,False
+349,JO1,僕らの季節,1,2021-12-22,2021-12-22,False,1,9,1,False
+349,Da-iCE,CITRUS,1,2022-01-12,2022-01-12,False,1,9,1,False
+349,優里,シャッター,1,2022-02-16,2022-02-16,False,1,10,1,False
+349,優里,レオ,1,2022-02-23,2022-02-23,False,1,10,1,False
+349,ENHYPEN,Always,1,2022-03-02,2022-03-02,False,1,6,1,False
+349,原因は自分にある。,青、その他,1,2022-03-23,2022-03-23,False,1,5,1,False
+349,原因は自分にある。,結末は次のトラフィックライト,1,2022-03-30,2022-03-30,False,1,5,1,False
+349,JO1,Move The Soul,1,2022-04-13,2022-04-13,False,1,10,1,False
+349,SEVENTEEN,Darl+ing,1,2022-04-27,2022-04-27,False,1,10,1,False
+349,BE:FIRST,Betrayal Game,1,2022-05-04,2022-05-04,False,1,4,1,False
+349,LE SSERAFIM,FEARLESS,1,2022-05-18,2022-05-18,False,1,6,1,False
+349,SEVENTEEN,HOT,1,2022-06-08,2022-06-08,False,1,10,1,False
+349,BE:FIRST,Scream,1,2022-08-03,2022-08-03,False,1,2,1,False
+349,めいちゃん,Bouquet,1,2022-08-10,2022-08-10,False,1,5,1,False
+349,INI,Password,1,2022-08-17,2022-08-17,False,1,9,1,False
+349,Ado,世界のつづき (ウタ from ONE PIECE FILM RED),1,2022-08-24,2022-08-24,False,1,10,1,False
+349,IVE,After LIKE,1,2022-09-07,2022-09-07,False,1,9,1,False
+349,Vaundy,CHAINSAW BLOOD,1,2022-10-26,2022-10-26,False,1,9,1,False
+349,RADWIMPS,カナタハルカ,1,2022-12-07,2022-12-07,False,1,10,1,False
+349,TWICE,MOONLIGHT SUNRISE,1,2023-02-01,2023-02-01,False,1,5,1,False
+349,INI,New Day,1,2023-02-08,2023-02-08,False,1,8,1,False
+349,TREASURE,Here I Stand,1,2023-02-08,2023-02-08,False,1,5,1,False
+349,めいちゃん,スクワッド!,1,2023-02-15,2023-02-15,False,1,7,1,False
+349,BE:FIRST,Boom Boom Back,1,2023-02-22,2023-02-22,False,1,2,1,False
+349,IVE,I AM,1,2023-04-26,2023-04-26,False,1,8,1,False
+349,SEVENTEEN,Super,1,2023-05-03,2023-05-03,False,1,4,1,False
+349,悠馬,カーテン,1,2023-05-10,2023-05-10,False,1,10,1,False
+349,BUDDiiS,Magic,1,2023-05-24,2023-05-24,False,1,4,1,False
+349,超特急,Call My Name,1,2023-06-07,2023-06-07,False,1,8,1,False
+349,BTS,Take Two,1,2023-06-21,2023-06-21,False,1,8,1,False
+349,超特急,Lesson II,1,2023-10-11,2023-10-11,False,1,9,1,False
+349,藤井風,花,1,2023-11-15,2023-11-15,False,1,9,1,False
+349,Stray Kids,LALALALA,1,2023-11-22,2023-11-22,False,1,6,1,False
+349,ヨルシカ,晴る,1,2024-03-20,2024-03-20,False,1,10,1,False
+349,Stray Kids,Chk Chk Boom,1,2024-07-31,2024-07-31,False,1,8,1,False
+349,LE SSERAFIM,CRAZY,1,2024-09-11,2024-09-11,False,1,8,1,False
+349,ROSE & ブルーノ・マーズ,APT.,1,2024-10-30,2024-10-30,False,1,3,1,False
+349,櫻坂46,I want tomorrow to come,1,2024-10-30,2024-10-30,False,1,5,1,False
+349,CUTIE STREET,かわいいだけじゃだめですか?,1,2024-11-27,2024-11-27,False,2,10,2,False
+349,King Gnu,ねっこ,1,2025-01-01,2025-01-01,False,1,8,1,False
+349,BE:FIRST,Spacecraft,1,2025-02-12,2025-02-12,False,1,9,1,False
+349,ILLIT,Almond Chocolate,1,2025-04-09,2025-04-09,False,1,10,1,False
+349,BE:FIRST,GRIT,1,2025-06-04,2025-06-04,False,1,5,1,False
+349,藤井風,Prema,1,2025-09-17,2025-09-17,False,1,8,1,False
+349,BE:FIRST,Stare In Wonder,1,2025-10-15,2025-10-15,False,1,9,1,False
+349,櫻坂46,Unhappy birthday構文,1,2025-10-29,2025-10-29,False,1,10,1,False
+349,SEKAI NO OWARI,最大公約数,1,2025-11-26,2025-11-26,False,1,8,1,False
+349,ヨルシカ,DARMA GRAND PRIX,1,2025-11-26,2025-11-26,False,1,10,1,False
+349,米津玄師,トレモロ,1,2025-11-26,2025-11-26,False,1,7,1,False
+349,King & Prince,Theater,1,2025-12-31,2025-12-31,False,1,5,1,False
+349,back number,ヒロイン,1,2025-12-31,2025-12-31,False,1,9,1,False
+349,HANA,Cold Night,1,2026-02-11,2026-02-11,False,2,8,2,False
+349,HANA,ALL IN,1,2026-03-11,2026-03-11,False,1,10,1,False
+349,BE:FIRST,BE:FIRST ALL DAY,1,2026-03-25,2026-03-25,False,1,6,1,False
+349,櫻坂46,Lonesome rabbit,1,2026-05-27,2026-05-27,False,1,10,1,False
+349,嵐,A・RA・SHI,1,2026-06-10,2026-06-10,False,1,10,1,False
+349,嵐,Monster,1,2026-06-10,2026-06-10,False,1,8,1,False
+349,嵐,One Love,1,2026-06-10,2026-06-10,False,1,5,1,False
+349,back number,花束,1,2026-07-01,2026-07-01,False,1,10,1,False
+349,Snow Man,グッタイム,1,2026-07-15,2026-07-15,False,1,5,1,False
+349,米津玄師,夜鷹,1,2026-07-22,2026-07-22,False,1,3,1,False
+349,M!LK,罪と罰と雨とキス (佐野勇斗&吉田仁人),1,2026-08-12,2026-08-12,False,1,10,1,False
+349,=LOVE,恋、はじめました。,1,2026-09-09,2026-09-09,False,1,10,1,False
+349,原因は自分にある。,ラブリーズン,1,2026-10-28,2026-10-28,False,2,7,2,False
+349,米津玄師,春が灯り,1,2026-12-23,2026-12-23,True,1,3,1,False
