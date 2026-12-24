@@ -57,7 +57,7 @@ function beginPeriodShare(type) {
         sharePeriod = type === "artist" ? "recent" : "current";
         shareViewMode = "graph";
     }
-    document.getElementById("shareChartPicker").hidden = false;
+    document.getElementById("shareChartPicker").hidden = shareViewMode === "summary";
     document.querySelector("#shareDialog .share-copy").textContent = "全期間・今年を選ぶと、概要の数値とグラフの集計期間が切り替わります。対象チャートも変更できます。";
     syncShareViewPicker();
     syncSharePeriods();
@@ -106,6 +106,38 @@ function drawPeriodCumulative(context, artist) {
     context.textAlign = "right"; context.fillText(dates.at(-1) || "", area.x + area.width, 545);
 }
 
+let overviewJob;
+function showOverview() {
+    const target=currentShareTarget, period=sharePeriod, scope=shareDetailScope;
+    const canvas=document.getElementById('shareCard');
+    const copy=document.querySelector('#shareDialog .share-copy');
+    copy.textContent='Hot 100・Streaming Songs・Download Songsの実績を同じ期間で比較できます。';
+    canvas.dataset.shareDesign='loading';
+    canvas.width=900;canvas.height=1200;
+    const ctx=canvas.getContext('2d');
+    ctx.font='26px Meiryo';ctx.fillStyle='#646962';ctx.textAlign='center';
+    ctx.fillText('3チャートを読み込み中…',450,580);
+    const active=()=>currentShareTarget===target && shareViewMode==='summary';
+    overviewJob=(async()=>{
+        const sources=await Promise.all(['hot100','stsongs','dlsongs'].map(code=>loadDashboard(scope,code)));
+        if(!active())return false;
+        const api=window.SongJackets,item=target.data;
+        const art=target.type==='song'?api?.get(item.artist,item.title):api?.getArtistPhoto?.(item.artist);
+        if(art)await api.ensure([art]);
+        if(!active())return false;
+        window.paintThreeChartSummary(canvas,target,period,sources,art);
+        return true;
+    })().catch(error=>{
+        if(active()){
+            console.error(error);
+            canvas.width=900;canvas.height=1200;
+            ctx.font='24px Meiryo';ctx.textAlign='center';
+            ctx.fillText('3チャートを読み込めませんでした',450,580);
+            setShareStatus('概要を開き直してください。','error');
+        }
+        return false;
+    });
+}
 drawArtistShareCard = artist => {
     beginPeriodShare("artist");
     const source = shareDashboard(), selected = source.artistDetails.find(item => item.artist === artist.artist) || emptyArtistDetail(artist.artist);
@@ -114,6 +146,7 @@ drawArtistShareCard = artist => {
     document.querySelector("#shareDialog .share-copy").textContent = "直近3年は年ごとの累積推移を重ねて表示します。全期間・今年にも切り替えられます。";
     document.getElementById("shareTitle").textContent = selected.artist + "を共有・" + sharePeriodLabel();
     const metrics = shareArtistMetrics(selected);
+    if (shareViewMode === "summary") return showOverview();
     window.paintChosenArtistShare(document.getElementById("shareCard"), selected, metrics, source, sharePeriod, shareViewMode);
 };
 drawSongShareCard = song => {
@@ -124,6 +157,7 @@ drawSongShareCard = song => {
     currentShareTarget = {type: "song", data: {...selected, artist: song.artist}};
     syncSharePeriods();
     document.getElementById("shareTitle").textContent = song.title + "を共有・" + sharePeriodLabel();
+    if (shareViewMode === "summary") return showOverview();
     window.paintChosenSongShare(document.getElementById("shareCard"), metrics, source, sharePeriod, shareViewMode);
 };
 function redrawPeriodShare() {
@@ -144,7 +178,7 @@ document.getElementById("shareChartPicker").addEventListener("click", async even
     const revision = ++shareChartRevision;
     try {
         await loadDashboard(shareDetailScope, button.dataset.shareChart);
-        if (revision !== shareChartRevision || !document.getElementById("shareDialog").open) return;
+        if (shareViewMode === "summary" || revision !== shareChartRevision || !document.getElementById("shareDialog").open) return;
         artistShareChartCode = button.dataset.shareChart;
         redrawPeriodShare();
     } catch (error) { setShareStatus("チャートを読み込めませんでした。再試行してください。", "error"); }

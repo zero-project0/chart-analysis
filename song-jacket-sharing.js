@@ -44,7 +44,12 @@
     out.dataset.jacketCount=String(items.filter(i=>api.get(i.artist,i.title)).length);return out;
   };
   const originalCanvasBlob=canvasBlob;
-  canvasBlob=async function(){const target=currentShareTarget;await api.ensure(target?.type==='comparison'?comparisonArt():shareArtwork);if(currentShareTarget!==target)throw new Error('Share changed while loading artwork');if(target?.type==='comparison')repaintComparison();else if(target)redrawPeriodShare();return originalCanvasBlob();};
+  canvasBlob=async function(){const target=currentShareTarget;
+    if(['artist','song'].includes(target?.type)&&shareViewMode==='summary'){
+      if(!await overviewJob||currentShareTarget!==target)throw new Error('Overview unavailable');
+      return originalCanvasBlob();
+    }
+    await api.ensure(target?.type==='comparison'?comparisonArt():shareArtwork);if(currentShareTarget!==target)throw new Error('Share changed while loading artwork');if(target?.type==='comparison')repaintComparison();else if(target)redrawPeriodShare();return originalCanvasBlob();};
   const originalCompareShare=openComparisonShareDialog;
   openComparisonShareDialog=function(...args){const result=originalCompareShare(...args);const key=comparisonKey();api.ensure(comparisonArt()).then(()=>{if(comparisonKey()===key)repaintComparison();});return result;};
   const download=document.createElement('button');download.id='downloadJacketShare';download.className='button';download.type='button';download.textContent='PNGを保存';download.addEventListener('click',async()=>{download.disabled=true;try{const blob=await canvasBlob(),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='music-chart-jacket-share.png';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setShareStatus('PNG画像を保存しました。','success');}catch(error){setShareStatus('画像を保存できませんでした。','error');}finally{download.disabled=false;}});document.getElementById('shareWithImage')?.before(download);

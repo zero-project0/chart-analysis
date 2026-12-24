@@ -30,22 +30,101 @@
     do{draw.ctx.font='700 '+size+'px '+font;numberWidth=draw.ctx.measureText(parts[1]).width;if(numberWidth+(unit?64:0)<=width)break;size--;}while(size>20);
     draw.text(parts[1],x,y,size,color,true,width);if(unit)draw.text(unit,x+numberWidth+10,y+size-32,28,color,true,54);
   }
-  function chart(draw,series,area,{rank=false,axis=100,calendar=false,surface='#f7f4ed',tickSize=16,sparseDates=false}={}){
+  function chart(draw,series,area,{rank=false,axis=100,calendar=false,surface='#f7f4ed',tickSize=16,overview=false,interval=0,sparseDates=false}={}){
     const {ctx,text,line,rect}=draw;rect(area.x,area.y,area.w,area.h,surface);
     const yFor=value=>area.y+(rank?(value-1)/(axis-1):1-value/axis)*area.h;
-    const ticks=rank?(axis===10?[1,5,10]:[1,25,50,75,100]):[...new Set(Array.from({length:5},(_,i)=>Math.round(axis*i/4)))];
+    const ticks=rank?(axis===10?[1,5,10]:[1,25,50,75,100]):interval?Array.from({length:1+axis/interval},(_,i)=>i*interval):[...new Set(Array.from({length:5},(_,i)=>Math.round(axis*i/4)))];
     ticks.forEach(v=>{const y=yFor(v);line(area.x,y,area.x+area.w,y);text(String(v),area.x-15,y-tickSize/2,tickSize,muted,false,65,'right');});
     const all=series.flatMap(s=>s.points);if(!all.length){text('この期間の記録はありません',area.x+30,area.y+90,24,muted);return;}
     const min=Math.min(...all.map(p=>Date.parse(p.date))),max=Math.max(...all.map(p=>Date.parse(p.date))),span=Math.max(1,max-min);
     const singleWeek=min===max;
     const xFor=p=>singleWeek?area.x+area.w/2:calendar?area.x+(Date.parse(p.date)-Date.UTC(Number(p.date.slice(0,4)),0,1))/(Date.UTC(Number(p.date.slice(0,4))+1,0,1)-Date.UTC(Number(p.date.slice(0,4)),0,1))*area.w:area.x+(Date.parse(p.date)-min)/span*area.w;
     series.forEach(s=>{const ps=s.points;if(!ps.length)return;ctx.beginPath();ps.forEach((p,i)=>{const x=xFor(p),y=yFor(p.value),gap=i?Date.parse(p.date)-Date.parse(ps[i-1].date):0;if(!i||rank&&gap>9*86400000)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.strokeStyle=s.color;ctx.lineWidth=s.color===blue?4:3;ctx.lineJoin='round';ctx.stroke();if(!rank){const end=ps.at(-1);ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(xFor(end),yFor(end.value),4,0,Math.PI*2);ctx.fill();}});
-    if(rank)series.forEach(s=>s.points.forEach(p=>{ctx.beginPath();ctx.arc(xFor(p),yFor(p.value),4,0,Math.PI*2);ctx.fillStyle=p.value<=10?s.color:'#fff';ctx.strokeStyle=s.color;ctx.lineWidth=1.5;ctx.fill();ctx.stroke();}));
+    if(rank||overview&&all.length<240)series.forEach(s=>s.points.forEach(p=>{ctx.beginPath();ctx.arc(xFor(p),yFor(p.value),overview&&all.length>240?2:4,0,Math.PI*2);ctx.fillStyle=overview||p.value<=10?s.color:'#fff';ctx.strokeStyle=s.color;ctx.lineWidth=1.5;ctx.fill();ctx.stroke();}));
     if(singleWeek){const date=new Date(min);text((date.getUTCMonth()+1)+'/'+date.getUTCDate(),area.x+area.w/2,area.y+area.h+15,tickSize,muted,false,100,'center');}
+    else if(overview){
+      const dates=[...new Set(all.map(p=>p.date))].sort();
+      let previous=-Infinity;
+      for(let j=0;j<=4;j++){
+        const date=dates[Math.round((dates.length-1)*j/4)],x=xFor({date}),d=new Date(date);
+        if(x-previous<108||(j<4&&area.x+area.w-x<108))continue;
+        const label=span>365*86400000?d.getUTCFullYear()+'/'+(d.getUTCMonth()+1):(d.getUTCMonth()+1)+'/'+d.getUTCDate();
+        text(label,x,area.y+area.h+15,19,muted,false,106,'center');
+        previous=x;
+      }
+    }
     else if(sparseDates){const dates=[...new Set(all.map(p=>p.date))].sort(),indices=[...new Set([0,Math.floor((dates.length-1)/2),dates.length-1])];indices.forEach(i=>{const date=new Date(dates[i]),x=xFor({date:dates[i]});text((date.getUTCMonth()+1)+'/'+date.getUTCDate(),x,area.y+area.h+15,tickSize,muted,false,110,'center');});}
     else if(calendar)[1,4,7,10,12].forEach(month=>text(month+'月',area.x+(month-1)/12*area.w,area.y+area.h+15,16,muted));
     else{const totalMonths=(new Date(max).getUTCFullYear()-new Date(min).getUTCFullYear())*12+new Date(max).getUTCMonth()-new Date(min).getUTCMonth();if(totalMonths<15){const ticks=[];let date=new Date(min);date=new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,1));while(+date<max){ticks.push(+date);date=new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,1));}const every=Math.max(1,Math.ceil(ticks.length/3));text(new Date(min).getUTCMonth()+1+'月',area.x,area.y+area.h+15,16,muted);ticks.filter((_,i)=>i%every===every-1).forEach(v=>{const x=area.x+(v-min)/span*area.w;if(x<area.x+area.w-45)text(new Date(v).getUTCMonth()+1+'月',x,area.y+area.h+15,16,muted);});}else{for(let i=0;i<4;i++){const date=new Date(min+span*i/3);text(date.getUTCFullYear()+'/'+(date.getUTCMonth()+1),area.x+area.w*i/3,area.y+area.h+15,15,muted,false,100,i===3?'right':'left');}}}
   }
+  // The overview shares a single date scale across all three charts.
+  window.paintThreeChartSummary=(canvas,target,period,sources,art)=>{
+    const song=target.type==='song',item=target.data;
+    const latest=sources[0].latestDate,year=Number(latest.slice(0,4));
+    const label=period==='all'?'全期間':period==='recent'?(year-2)+'〜'+year+'年':year+'年';
+    const palette=['#0071ba','#0a807e','#af6329'],names=['Hot 100','Streaming','Download'];
+    const dates=new Set();
+    const columns=sources.map((source,i)=>{
+      if(source.latestDate!==latest)throw Error('Inconsistent chart dates');
+      const artist=source.artistDetails.find(a=>a.artist===item.artist);
+      const list=artist?.allSongs||artist?.songs||[];
+      const selected=song?list.find(s=>s.title===item.title):artist;
+      const stats=song?shareSongMetrics(selected||{}):shareArtistMetrics(selected||{});
+      const counts=new Map();
+      if(!song)for(const track of stats.songs)for(const p of track.history)counts.set(p.date,(counts.get(p.date)||0)+1);
+      let total=0;
+      const weeks=Object.values(source.publicationDates).flat().filter(date=>period==='all'||Number(date.slice(0,4))>=(period==='recent'?year-2:year)).sort();
+      weeks.forEach(date=>dates.add(date));
+      const points=!stats.appearances?[]:song?stats.history.map(p=>({date:p.date,value:p.rank})):
+        weeks.map(date=>({date,value:total+=counts.get(date)||0}));
+      const values=song?[stats.latestRank,stats.best,stats.weeks,stats.top10]:[stats.appearances,stats.weeks,stats.songs.length,stats.top10];
+      return {color:palette[i],points,values:stats.appearances?values:[null,null,null,null]};
+    });
+    const draw=setup(canvas,sources[0],''),{ctx,text,line,rect}=draw;
+    canvas.width=1350;canvas.height=1800;ctx.scale(1.5,1.5);ctx.textBaseline='top';
+    const dark='#171915',sub='#646962';
+    rect(0,0,900,1200,'#fff');rect(42,0,816,9,'#b8ff25');
+    text('MUSIC CHART ANALYSIS',42,38,24,dark,true,460);
+    text(latest.replaceAll('-','.')+' 公開分',858,39,21,sub,false,323,'right');
+    const x=art&&window.SongJackets.paint(ctx,art,42,98,148)?222:42;
+    text(label+'  /  '+(song?'楽曲':'アーティスト')+'概要',x,97,23,'#537300',true,858-x);
+    text(song?item.title:item.artist,x,141,52,dark,true,858-x);
+    text(song?item.artist:'Billboard JAPAN',x,209,26,sub,true,858-x);
+    line(42,265,858,265,'#dce1df',2);
+    const xs=[339,540,747];
+    text('チャート',58,288,22,sub,true);
+    names.forEach((n,i)=>text(n,xs[i],284,29,palette[i],true,198,'center'));
+    const labels=song?['最新順位','最高順位','登場週数','TOP10']:['累積登場数','登場週数','楽曲数','TOP10'];
+    const units=song?['位','位','週','週']:['回','週','曲','回'];
+    labels.forEach((name,j)=>{
+      const y=346+j*76;
+      if(!j)rect(40,y,820,76,'#efffcf',15);
+      if(j>1)line(42,y,858,y,'#dce1df');
+      text(name,58,y+23,24,dark,true);
+      columns.forEach(({values,color},i)=>{
+        const val=values[j],size=j?34:43;
+        if(val==null){text('—',xs[i],y+22,25,sub,false,120,'center');return;}
+        const digits=val.toLocaleString('ja-JP'),c=j?dark:color;
+        ctx.font='700 '+size+'px '+font;
+        const w=Math.min(148,ctx.measureText(digits).width);
+        text(digits,xs[i]-14,y+(j?17:12),size,c,true,148,'center');
+        text(units[j],xs[i]+w/2-8,y+31,19,c,true,30);
+      });
+    });
+    line(42,670,858,670,'#dce1df',2);
+    text(song?'週間順位の推移':'累積登場数の推移',42,699,29,dark,true);
+    text(song?'単位  位':'単位  回',857,706,19,sub,false,200,'right');
+    const max=Math.max(1,...columns.map(s=>s.values[0]||0));
+    const step=[1,2,5,10,20,50,100,200,500,1000,2000,5000].find(v=>v>=max/5)||10000;
+    chart(draw,columns,{x:112,y:778,w:705,h:260},{rank:song,interval:step,axis:song?100:Math.ceil(max/step)*step,surface:'#fff',tickSize:20,overview:true});
+    const ds=[...dates].sort(),range=ds.length?[ds[0],ds.at(-1)].map(d=>d.replaceAll('-','.')).join(' — '):label;
+    line(42,1103,858,1103,'#dce1df',2);
+    text(range+' 公開分',42,1120,20,sub,true,620);
+    text('出典  Billboard JAPAN   /   '+(song?'— は該当なし':'1曲 × 1週 ＝ 1回'),42,1156,18,sub,false,610);
+    ctx.resetTransform();window.drawImageSignature(ctx,{right:63,bottom:66,font:'400 33px '+font,color:sub});
+    canvas.dataset.shareDesign=target.type+'-three-chart';
+    canvas.dataset.shareMetrics=JSON.stringify({period,columns:columns.map(s=>s.values)});
+  };
   function metrics(draw,list){list.forEach(([label,value],i)=>{const x=64+i*270;draw.rect(x,335,250,142,'#f3f0e9',10);draw.rect(x,335,250,5,'#b8ff25');draw.text(label,x+18,360,18,muted,true,214);draw.text(value,x+18,403,37,ink,true,214);});}
   // Adopted Apple Design proposal: image and metrics are separate, facts lead.
   window.paintChosenArtistShare=(canvas,artist,selected,source,period,view)=>{
