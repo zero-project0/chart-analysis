@@ -319,6 +319,54 @@
       "date": "2026-12-18",
       "source": "domestic_digital_store",
       "sourceUrl": "https://music.apple.com/jp/album/いきなり-ベスト/6839968294"
+    },
+    {
+      "id": "spotify:album:6McxDOC2pwTHMWbSC6X4cD",
+      "date": "2026-12-23",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://w-inds.jp/news/detail/605"
+    },
+    {
+      "id": "spotify:album:3gxTZW7VI5df34qrmRjN4R",
+      "date": "2026-12-23",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://pc.goldenbomber.jp/contents/1137524"
+    },
+    {
+      "id": "spotify:album:6IqNTyrAFVsXyq99AWkxgQ",
+      "date": "2026-12-23",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://www.universal-music.co.jp/enjin/news/2026-12-22/"
+    },
+    {
+      "id": "spotify:album:61IxVXlwqWltALxWGAMlQA",
+      "date": "2026-12-23",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://m.tribe-m.jp/news/detail?news_id=56306"
+    },
+    {
+      "id": "spotify:album:1CxHp0x8ELlxsHK4tTj4tD",
+      "date": "2026-12-21",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://wmg.jp/number-i/discography/33982"
+    },
+    {
+      "id": "spotify:album:042vrnW0YMTPBihsRMiOoD",
+      "date": "2026-12-22",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://ototoy.jp/_/default/p/4605374"
+    },
+    {
+      "id": "spotify:album:7A70lgDFC96IERgUqhGRu8",
+      "date": "2026-12-14",
+      "source": "domestic_digital_store",
+      "sourceUrl": "https://music.amazon.co.jp/albums/B0HVDSD2T1"
+    },
+    {
+      "id": "spotify:album:1CfGfspnqD58I5TXsEIba6",
+      "date": "2026-12-23",
+      "source": "official_japan_streaming_release",
+      "sourceUrl": "https://www.jvcmusic.co.jp/-/Discography/A029410/VEATP-46194.html"
     }
   ]
 }
